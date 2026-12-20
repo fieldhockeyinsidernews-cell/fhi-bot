@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FHI · Today's post</title>
+<style>
+ body{margin:0;background:#0A0F1C;color:#fff;font:16px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+ header{padding:18px 16px 8px}
+ h1{margin:0;font-size:22px;letter-spacing:.02em}
+ .date{color:#D4FF3F;font-weight:700;font-size:14px;margin-top:2px}
+ .tip{color:#9AA3B8;font-size:13px;margin:8px 0 0}
+ .slides{display:grid;gap:12px;padding:12px 16px}
+ .slides img{width:100%;border-radius:10px;display:block}
+ .slides a{color:#9AA3B8;font-size:13px;text-decoration:none}
+ .cap{margin:8px 16px 40px;background:#111A2E;border-radius:12px;padding:14px}
+ .cap pre{white-space:pre-wrap;font:inherit;margin:0 0 12px}
+ button{background:#D4FF3F;color:#0A0F1C;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;width:100%}
+ .err{padding:16px;color:#9AA3B8}
+</style></head><body>
+<header><h1>FIELD HOCKEY INSIDER</h1><div class="date" id="d">Loading…</div>
+<p class="tip">On your phone: press and hold each slide → Save to Photos (in order 1–7). Then copy the caption and post as a carousel.</p></header>
+<div class="slides" id="s"></div>
+<div class="cap" id="c" hidden><pre id="t"></pre><button id="b">Copy caption</button></div>
+<script>
+fetch("latest.json?" + Date.now()).then(r => r.json()).then(p => {
+  document.getElementById("d").textContent = p.label;
+  const s = document.getElementById("s");
+  p.images.forEach((n, i) => {
+    const u = "posts/" + p.date + "/" + n;
+    const f = document.createElement("div");
+    f.innerHTML = '<img loading="lazy" alt="Slide ' + (i + 1) + '"><a download>Slide ' + (i + 1) + ' · download</a>';
+    f.querySelector("img").src = u; f.querySelector("a").href = u;
+    s.appendChild(f);
+  });
+  document.getElementById("t").textContent = p.caption;
+  document.getElementById("c").hidden = false;
+  document.getElementById("b").onclick = async () => {
+    try { await navigator.clipboard.writeText(p.caption); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById("t")); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand("copy"); }
+    document.getElementById("b").textContent = "Copied ✓";
+  };
+}).catch(() => { document.getElementById("d").textContent = "No post yet today — check back after 07:15."; });
+</script></body></html>

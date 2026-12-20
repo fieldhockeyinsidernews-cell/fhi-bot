@@ -37,7 +37,12 @@ def build():
     DAY_DIR.mkdir(parents=True, exist_ok=True)
     (DAY_DIR / "post.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
     render.main(DAY_DIR / "post.json", DAY_DIR, brand=False)
-    print("Built", sorted(p.name for p in DAY_DIR.glob("*.jpg")))
+    images = sorted(p.name for p in DAY_DIR.glob("*.jpg"))
+    # Pointer for docs/index.html, the "today's post" page you open on your phone.
+    (ROOT / "docs" / "latest.json").write_text(json.dumps(
+        {"date": TODAY.isoformat(), "label": label, "images": images, "caption": data["caption"]},
+        ensure_ascii=False, indent=1))
+    print("Built", images)
 
 
 def publish():

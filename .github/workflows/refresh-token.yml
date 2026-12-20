@@ -20,6 +20,8 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
+          if [ -z "$GH_TOKEN" ]; then echo "No GH_PAT secret set; nothing to do."; exit 0; fi
           NEW=$(python publish.py refresh)
+          if [ -z "$NEW" ]; then echo "Token never expires; nothing to refresh."; exit 0; fi
           echo "::add-mask::$NEW"
           gh secret set IG_ACCESS_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"

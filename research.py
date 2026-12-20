@@ -10,7 +10,7 @@ import re
 
 import anthropic
 
-MODEL = os.environ.get("FHI_MODEL", "claude-sonnet-5-5")
+MODEL = os.environ.get("FHI_MODEL") or "claude-sonnet-5-5"  # blank setting -> default
 WEB_SEARCH = {"type": "web_search_20260318", "name": "web_search", "max_uses": 25}
 
 SCHEMA = """{

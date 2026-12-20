@@ -2,18 +2,31 @@
 
 Needs IG_USER_ID and IG_ACCESS_TOKEN. Images must be public JPEG URLs.
 Docs: https://developers.facebook.com/docs/instagram-platform/content-publishing
+
+Works with both token types Meta issues:
+- Instagram Login tokens (start "IG...")  -> graph.instagram.com
+- Unified / Facebook Login tokens ("EAA...") -> graph.facebook.com
 """
 import os
 import time
 
 import requests
 
-API = f"https://graph.instagram.com/{os.environ.get('IG_API_VERSION', 'v27.0')}"
+VERSION = os.environ.get("IG_API_VERSION") or "v26.0"
+
+
+def _host():
+    tok = os.environ["IG_ACCESS_TOKEN"].strip()
+    return "graph.facebook.com" if tok.startswith("EAA") else "graph.instagram.com"
+
+
+def _api():
+    return f"https://{_host()}/{VERSION}"
 
 
 def _post(path, **params):
     params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
-    r = requests.post(f"{API}/{path}", data=params, timeout=60)
+    r = requests.post(f"{_api()}/{path}", data=params, timeout=60)
     if not r.ok:
         raise RuntimeError(f"Instagram API error on {path}: {r.status_code} {r.text}")
     return r.json()
@@ -21,7 +34,7 @@ def _post(path, **params):
 
 def _wait_ready(container_id, tries=30):
     for _ in range(tries):
-        r = requests.get(f"{API}/{container_id}",
+        r = requests.get(f"{_api()}/{container_id}",
                          params={"fields": "status_code", "access_token": os.environ["IG_ACCESS_TOKEN"]}, timeout=30)
         status = r.json().get("status_code")
         if status == "FINISHED":
@@ -63,7 +76,10 @@ def publish_carousel(image_urls, caption):
 
 
 def refresh_token():
-    """Long-lived tokens last 60 days; refreshing returns a new 60-day token."""
+    """Instagram Login tokens last 60 days; refreshing returns a new 60-day token.
+    System-user tokens (EAA...) never expire, so there is nothing to refresh: returns ""."""
+    if _host() == "graph.facebook.com":
+        return ""
     r = requests.get("https://graph.instagram.com/refresh_access_token",
                      params={"grant_type": "ig_refresh_token", "access_token": os.environ["IG_ACCESS_TOKEN"]},
                      timeout=30)
@@ -75,3 +91,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:] == ["refresh"]:
         print(refresh_token())
+    elif sys.argv[1:] == ["check"]:  # quick connection test, posts nothing
+        r = requests.get(f"{_api()}/{os.environ['IG_USER_ID']}",
+                         params={"fields": "username", "access_token": os.environ["IG_ACCESS_TOKEN"]}, timeout=30)
+        print(r.status_code, r.text)

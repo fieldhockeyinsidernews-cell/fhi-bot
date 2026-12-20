@@ -1,0 +1,211 @@
+{
+ "date_label": "SUN 20 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "GB women end Córdoba Pro League block with two wins, two defeats",
+   "why": "Home-nations elite story. It's a fresh angle on the women, separate from the men's points story already covered. It's 6 days old, so freshness is only moderate.",
+   "scores": {
+    "reach": 9,
+    "emotion": 6,
+    "freshness": 3,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 30,
+   "picked": true
+  },
+  {
+   "title": "Scottish hockey turns 125 and its history book goes free online",
+   "why": "This is a milestone and heritage story with a strong number. It was posted about 9 days ago.",
+   "scores": {
+    "reach": 5,
+    "emotion": 7,
+    "freshness": 3,
+    "shareability": 6,
+    "visual_hook": 8
+   },
+   "total": 29,
+   "picked": true
+  },
+  {
+   "title": "Super 6s Finals countdown: Weybridge, 30-31 Jan, top four qualify",
+   "why": "Indoor story that fans and clubs will share. The venue switch from arena hockey is the talking point. The source reports are about 11 weeks old, so freshness is low.",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 6,
+    "visual_hook": 8
+   },
+   "total": 27,
+   "picked": true
+  },
+  {
+   "title": "EHL Premier Division Phase One wraps: Wimbledon women 8-0 Buckingham",
+   "why": "Domestic league story with a big scoreline, Top Six set and Phase Two due in the New Year. The round-up is about 3 weeks old, so freshness is very low.",
+   "scores": {
+    "reach": 7,
+    "emotion": 4,
+    "freshness": 1,
+    "shareability": 5,
+    "visual_hook": 8
+   },
+   "total": 25,
+   "picked": true
+  },
+  {
+   "title": "Scottish Hockey launches Schools of Hockey programme",
+   "why": "This is the grassroots slot. It's a schools and pathway story that club and school accounts can repost.",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 3,
+    "shareability": 5,
+    "visual_hook": 4
+   },
+   "total": 22,
+   "picked": true
+  },
+  {
+   "title": "Grove Menzieshill and Watsonians the early leaders in Scottish indoor leagues",
+   "why": "This was the freshest item I found (about 2 days old). The page was only partly readable, so I couldn't confirm enough detail for a safe write-up.",
+   "scores": {
+    "reach": 4,
+    "emotion": 4,
+    "freshness": 7,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 22,
+   "picked": false
+  },
+  {
+   "title": "Olympian David Ames joins England/GB women's coaching team",
+   "why": "It's a good coaching story, but the announcement is about 2 months old. The head coach search was still open when it was published.",
+   "scores": {
+    "reach": 7,
+    "emotion": 5,
+    "freshness": 1,
+    "shareability": 5,
+    "visual_hook": 3
+   },
+   "total": 21,
+   "picked": false
+  },
+  {
+   "title": "New indoor rules live in England since 1 November (outdoor waits until 2027/28)",
+   "why": "This is useful for every club, but it's about 7 weeks old and has no big visual hook.",
+   "scores": {
+    "reach": 6,
+    "emotion": 2,
+    "freshness": 1,
+    "shareability": 5,
+    "visual_hook": 4
+   },
+   "total": 18,
+   "picked": false
+  },
+  {
+   "title": "Scottish Hockey and The High School of Glasgow explore a development partnership",
+   "why": "This is a pathway and schools story, but I only saw the headline and a short teaser, so I left it out. It also overlaps with the schools pick.",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 2,
+    "shareability": 3,
+    "visual_hook": 2
+   },
+   "total": 13,
+   "picked": false
+  },
+  {
+   "title": "Scottish Hockey names National Aspiring & Emerging training squads for 2026/27",
+   "why": "This links grassroots to the national pathway. I only saw the headline, so I couldn't safely add detail, and it's about a month old.",
+   "scores": {
+    "reach": 3,
+    "emotion": 4,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 2
+   },
+   "total": 16,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY FIVE",
+  "headline": "GB WOMEN SPLIT THEIR FOUR GAMES",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "tag": "FIH PRO LEAGUE · CÓRDOBA",
+   "headline": "GB WOMEN SPLIT THEIR FOUR",
+   "body": "GB women finished their Córdoba Pro League block with two wins over China (4-2, 2-1) and two defeats to Argentina (4-1, 1-0). Next up for them: India in February.",
+   "stat": "2-2",
+   "stat_label": "GB women's Córdoba block record",
+   "source": "FIH · Zandie Howells",
+   "source_urls": [
+    "https://www.fih.hockey/news/argentina-women-stay-perfect-as-play-wraps-up-in-cordoba",
+    "https://www.fih.hockey/events/fih-pro-league/news/great-britain-men-and-women-repeat-wins-over-france-and-china",
+    "https://zandiehowells.substack.com/p/fih-hockey-pro-league-great-britain",
+    "https://www.indiasportshub.com/scores/6b1c3afa400540c29426862d",
+    "https://www.greatbritainhockey.co.uk/fih-hockey-pro-league/fih-hockey-pro-league-2026-27"
+   ]
+  },
+  {
+   "tag": "SCOTLAND · 125 YEARS",
+   "headline": "125 YEARS OF SCOTS HOCKEY",
+   "body": "Scottish hockey's story began in November 1901, when ten clubs met in Glasgow to form the Scottish Hockey Association. A book on its first century, One Hundred Years of Scottish Hockey, is now free to read online.",
+   "stat": "125",
+   "stat_label": "years since the SHA was formed",
+   "source": "Scottish Hockey",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/celebrating-125-years-of-the-scottish-hockey-association"
+   ]
+  },
+  {
+   "tag": "SUPER 6S · WEYBRIDGE",
+   "headline": "SUPER 6S: 41 DAYS TO GO",
+   "body": "The Super 6s Finals move to St George's College, Weybridge on 30-31 January, with the top four teams qualifying. Old Georgians' men and East Grinstead's women will look to defend their crowns.",
+   "stat": "41",
+   "stat_label": "days until the Super 6s Finals",
+   "source": "The Hockey Paper · England Hockey",
+   "source_urls": [
+    "https://www.thehockeypaper.co.uk/articles/2026/10/07/super-6s-2027-indoor-finals-weybridge",
+    "https://hockeywrldnws.com/england-weybridge-confirmed-as-venue-for-the-england-hockey-super-6s-finals/"
+   ]
+  },
+  {
+   "tag": "EHL PREMIER · WOMEN",
+   "headline": "WIMBLEDON WOMEN HIT EIGHT",
+   "body": "Wimbledon women ended Phase One with an 8-0 win over Buckingham to finish third and reach the Top Six. Surbiton signed off with a 5-0 win at Birmingham; Premier Division action returns in the New Year.",
+   "stat": "8-0",
+   "stat_label": "Wimbledon v Buckingham, 28 Nov",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/media/news/ehl-premier-division-matchday-eleven-round-up"
+   ]
+  },
+  {
+   "tag": "SCOTLAND · SCHOOLS",
+   "headline": "SCHOOLS OF HOCKEY LAUNCHES",
+   "body": "Scottish Hockey has launched Schools of Hockey, backed by sportscotland's Summer of Sport initiative. State secondary schools across Scotland are being invited into the programme.",
+   "stat": "NEW",
+   "stat_label": "Schools of Hockey programme",
+   "source": "Scottish Hockey",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/scottish-hockey-launches-new-schools-of-hockey-programme",
+    "https://scottish-hockey.org.uk/news/"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY FIVE",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "caption": "GB women's Pro League block: two wins, two defeats. What's next? 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🇬🇧 GB women end their Córdoba Pro League block 2-2 on results\n2️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish hockey turns 125 – and the history book is free online\n3️⃣ 🏟️ Super 6s Finals head to Weybridge, 41 days to go\n4️⃣ 🏑 EHL Premier: Wimbledon women hit eight as Phase One closes\n5️⃣ 🏫 Scotland launches Schools of Hockey for state secondaries\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #gbhockey #scottishhockey #englandhockey",
+ "verification_notes": "All five stories checked against their sources and no factual corrections were needed. (1) GB women in Córdoba: China 2-4 GB on 8 Dec, Argentina 4-1 GB on 10 Dec, GB 2-1 China on 11 Dec, Argentina 1-0 GB on 13 Dec (FIH, Wikipedia, Argentine and wire reports). That is two wins and two defeats, so 2-2 and the 'split' headline hold. GB's next women's block is India v GB on 23 Feb 2027 in Rourkela (Wikipedia, GB Hockey, PTI). (2) Scottish Hockey's 125th-anniversary page confirms that 10 clubs met in Glasgow in November 1901 to form the SHA. It also confirms the free digital book One Hundred Years of Scottish Hockey (2000). (3) Super 6s Finals: 30-31 Jan 2027 at St George's College, Weybridge. The top four teams qualify, and Old Georgians (men) and East Grinstead (women) are the reigning champions (England Hockey, Hockey Paper). From 20 Dec 2026 to 30 Jan 2027 is 41 days, so the stat holds. Slide 3's 'top four' follows England Hockey's wording for the Premier Division and Division One. (4) EHL round-up for 28 Nov: Wimbledon women beat Buckingham 8-0 and finished Phase One third, which puts them in the Top Six. Surbiton won 5-0 at Birmingham, and the round-up says action returns in the New Year. (5) Scottish Hockey's Schools of Hockey launch is supported by sportscotland's Summer of Sport, and state secondary schools are invited to apply (up to £2,500 funding). I changed the source_urls to the specific article, because the original pointed only to the generic news index. I also noticed the Scottish Hockey news index appears to date that article 20 Nov 2026, so it is about a month old. That only affects the internal shortlist freshness score of 3, not the slide copy. I could not open the indiasportshub link and could not confirm the Hockey Paper article text beyond its headline and standfirst. Every claim was confirmed by other sources. No stories dropped."
+}

@@ -1,0 +1,206 @@
+{
+ "date_label": "MON 21 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "Surbiton to host EuroChamps27 Hockey ID opening rounds",
+   "why": "Home-soil Hockey ID story with Twickenham Stoop finals; announced in the past week",
+   "scores": {
+    "reach": 7,
+    "emotion": 6,
+    "freshness": 6,
+    "shareability": 7,
+    "visual_hook": 6
+   },
+   "total": 32,
+   "picked": true
+  },
+  {
+   "title": "Watsonians and Clydesdale Western lead Scottish women's indoor Div 1",
+   "why": "Freshest result found (20 Dec); Scottish indoor league",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 9,
+    "shareability": 6,
+    "visual_hook": 7
+   },
+   "total": 32,
+   "picked": true
+  },
+  {
+   "title": "Clifton Robinsons seven points clear in Women's Div One North",
+   "why": "EHL midseason round-up; regional/community slot with a big number",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 6,
+    "shareability": 7,
+    "visual_hook": 8
+   },
+   "total": 31,
+   "picked": true
+  },
+  {
+   "title": "GB Pro League block v India and Spain from 23 Feb",
+   "why": "Next GB fixtures confirmed on GB Hockey schedule; looks ahead after the Argentina block",
+   "scores": {
+    "reach": 8,
+    "emotion": 5,
+    "freshness": 3,
+    "shareability": 6,
+    "visual_hook": 7
+   },
+   "total": 29,
+   "picked": true
+  },
+  {
+   "title": "Junior Club Super 6s finals set for Derby Arena",
+   "why": "Juniors pathway story; area champions to national finals 23-24 Jan",
+   "scores": {
+    "reach": 6,
+    "emotion": 6,
+    "freshness": 4,
+    "shareability": 7,
+    "visual_hook": 6
+   },
+   "total": 29,
+   "picked": true
+  },
+  {
+   "title": "Struan Walker brace as Argentina edge GB men 3-2",
+   "why": "Strong GB story but 10 days old and overlaps with covered GB men's Argentina block",
+   "scores": {
+    "reach": 7,
+    "emotion": 6,
+    "freshness": 3,
+    "shareability": 6,
+    "visual_hook": 5
+   },
+   "total": 27,
+   "picked": false
+  },
+  {
+   "title": "National Hockey Fund Year One: more children into clubs",
+   "why": "Grassroots angle but published in October",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 1,
+    "shareability": 5,
+    "visual_hook": 6
+   },
+   "total": 22,
+   "picked": false
+  },
+  {
+   "title": "Surbiton players picked for England age-group squads",
+   "why": "Club-to-England link but mid-November",
+   "scores": {
+    "reach": 5,
+    "emotion": 6,
+    "freshness": 2,
+    "shareability": 6,
+    "visual_hook": 4
+   },
+   "total": 23,
+   "picked": false
+  },
+  {
+   "title": "David Ames named assistant coach of England and GB women",
+   "why": "Coaching news but around two months old",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 3
+   },
+   "total": 21,
+   "picked": false
+  },
+  {
+   "title": "Jon Bleby appointed GB and England Head of Talent Development",
+   "why": "Headline only seen; date unclear, low visual hook",
+   "scores": {
+    "reach": 5,
+    "emotion": 3,
+    "freshness": 3,
+    "shareability": 4,
+    "visual_hook": 2
+   },
+   "total": 17,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY FIVE",
+  "headline": "HOCKEY ID FINALS AT THE STOOP",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "tag": "EUROCHAMPS27 · SURBITON",
+   "headline": "HOCKEY ID: STOOP FINALS",
+   "body": "Surbiton will host the opening rounds of the EuroChamps27 Hockey ID Championship on 4-5 August 2027, with teams from across Europe. The finals then move to The Twickenham Stoop on Friday 6 August, the same venue as the men's and women's championship matches.",
+   "stat": "4-6 AUG",
+   "stat_label": "Hockey ID at EuroChamps27, 2027",
+   "source": "EuroHockey",
+   "source_urls": [
+    "https://eurohockey.org/surbiton-announced-as-venue-for-kettle-eurochamp27-hockey-id-championship"
+   ]
+  },
+  {
+   "tag": "INDOOR · SCOTLAND W DIV 1",
+   "headline": "TOP TWO ROLL ON",
+   "body": "Watsonians and Clydesdale Western kept their grip on Women's Indoor Division 1 on Sunday 20 December. Watsonians beat GHK by six goals, and Clydesdale beat Wildcats 6-1, with Steiger, Semple (two) and Justice among the scorers.",
+   "stat": "+6",
+   "stat_label": "Watsonians' winning margin v GHK",
+   "source": "Scottish Hockey",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/watsonians-and-clydesdale-western-still-rule-the-roost-in-the-womens-indoor-division-1/"
+   ]
+  },
+  {
+   "tag": "EHL · WOMEN'S DIV 1 NORTH",
+   "headline": "SEVEN POINTS CLEAR",
+   "body": "Clifton Robinsons have won nine of their first ten Women's Division One North games to sit on 27 points. Bowdon 2s are second on 20, with Leeds third on 17.",
+   "stat": "27",
+   "stat_label": "points from 10 games, Clifton Robinsons",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/",
+    "https://www.fieldhockey.com/"
+   ]
+  },
+  {
+   "tag": "GB HOCKEY · PRO LEAGUE",
+   "headline": "GB'S PRO LEAGUE RETURNS",
+   "body": "Great Britain's men and women are back in FIH Pro League action on 23 February, facing India and Spain. Each team has four games in the block, which runs through to 27 February.",
+   "stat": "23 FEB",
+   "stat_label": "GB v India, Pro League returns",
+   "source": "Great Britain Hockey",
+   "source_urls": [
+    "https://www.greatbritainhockey.co.uk/fih-hockey-pro-league/fih-hockey-pro-league-2026-27"
+   ]
+  },
+  {
+   "tag": "JUNIORS · DERBY ARENA",
+   "headline": "JUNIOR SUPER 6S FINALS",
+   "body": "The Junior Club Super 6s national finals are at Derby Arena on 23-24 January 2027, with U16s on Saturday and U18s on Sunday. One team comes through from each of the eight Area Championships.",
+   "stat": "23-24",
+   "stat_label": "January, Derby Arena",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/competitions-and-events/championships/super-6s/junior-club-super-6s"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY FIVE",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "caption": "Hockey ID finals at the Twickenham Stoop? It's coming in 2027 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🏟️ Hockey ID finals head to The Twickenham Stoop at EuroChamps27\n2️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Watsonians and Clydesdale Western roll on in Scottish women's indoor\n3️⃣ 🏑 Clifton Robinsons are seven points clear in Women's Division One North\n4️⃣ 🇬🇧 GB's Pro League returns on 23 February against India and Spain\n5️⃣ 🏆 Junior Super 6s finals set for Derby Arena\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #englandhockey #scottishhockey #indoorhockey",
+ "verification_notes": "All five stories were checked against their sources, and none was dropped. (1) EuroChamps27 Hockey ID: confirmed on the EuroHockey page. The opening rounds are at Surbiton on 4-5 Aug 2027, and the finals are at the Twickenham Stoop on Friday 6 Aug. I reworded 'alongside the main championship matches' to match the source, which says it is the same venue as the men's and women's championship matches. (2) Scottish women's indoor Div 1: the Scottish Hockey report is dated 20 Dec 2026, which was a Sunday. Watsonians won by six goals v GHK, so the +6 stat is correct. The old body line implied Clydesdale's win was an unnamed match. It was a 6-1 win v Wildcats, and the scorers named in the report are Kayleigh Justice, Steiger, Fiona Semple (two) and Marg Justice. The report does not name the scorer of Clydesdale's second goal. I corrected the body to say Clydesdale beat Wildcats 6-1, with Steiger, Semple (two) and Justice among the scorers. (3) Clifton Robinsons: the England Hockey 'Across the EHL | Midseason Round-Up' of 18 Dec 2026 gives these numbers. I read it on the fieldhockey.com aggregator, not on englandhockey.co.uk. Clifton Robinsons lead Women's Div One North by seven points, won nine of their first ten games, and have 27 points. Bowdon 2s are second on 20 and Leeds third on 17, and the league table I found shows the same. The englandhockey.co.uk homepage link is not a specific article, so I added the fieldhockey.com page as a second source. Replace it with the direct round-up URL before publishing if you can. (4) GB Pro League: the GB Hockey fixture list shows Block 2 on 23, 24, 26 and 27 Feb. GB v India is on 23 and 26 Feb and GB v Spain on 24 and 27 Feb, for both the men and the women. That is four games each, ending 27 Feb, so the story is correct as written. The matches are played in Rourkela, India. (5) Junior Club Super 6s: the England Hockey page confirms Derby Arena, U16s on Sat 23 Jan 2027, U18s on Sun 24 Jan, and one qualifier from each of eight Area Championships. The date label MON 21 DEC 2026 is correct. The caption lines match the corrected stories and needed no change. I did not re-verify the shortlist items that were not picked, such as Struan Walker's brace, the National Hockey Fund and the staff appointments."
+}

@@ -32,13 +32,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Download brand fonts
+        run: |
+          mkdir -p fonts
+          curl -fsSL -o fonts/anton-latin-400-normal.woff2 https://cdn.jsdelivr.net/npm/@fontsource/anton@5.3.1/files/anton-latin-400-normal.woff2
+          for w in 500 600 700 800 900; do
+            curl -fsSL -o fonts/inter-latin-$w-normal.woff2 https://cdn.jsdelivr.net/npm/@fontsource/inter@5.3.2/files/inter-latin-$w-normal.woff2
+          done
       - name: Check the WordPress login
         run: python wordpress.py check
       - name: Post
         run: |
           if [ -z "$DATES" ]; then DATES=$(python -c "import json;print(json.load(open('docs/latest.json'))['date'])"); fi
-          for d in $DATES; do python wordpress.py "docs/posts/$d"; done
+          for d in $DATES; do
+            [ -f "docs/posts/$d/feature.jpg" ] || python feature.py "docs/posts/$d/post.json" "docs/posts/$d/feature.jpg"
+            python wordpress.py "docs/posts/$d"
+          done
       - name: Remember what was posted
         run: |
           git config user.name "fhi-bot"

@@ -1,0 +1,48 @@
+name: Post to website
+
+# Run by hand: checks the WordPress connection, then posts the chosen day(s) as articles.
+# Leave "dates" empty for the latest Daily Five, or give dates like: 2026-12-20 2026-12-21
+on:
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: "Dates to post (YYYY-MM-DD, space separated). Empty = latest."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-five
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      WP_URL: ${{ vars.WP_URL }}
+      WP_USER: ${{ vars.WP_USER }}
+      WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+      WP_STATUS: ${{ vars.WP_STATUS }}
+      PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+      DATES: ${{ inputs.dates }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Check the WordPress login
+        run: python wordpress.py check
+      - name: Post
+        run: |
+          if [ -z "$DATES" ]; then DATES=$(python -c "import json;print(json.load(open('docs/latest.json'))['date'])"); fi
+          for d in $DATES; do python wordpress.py "docs/posts/$d"; done
+      - name: Remember what was posted
+        run: |
+          git config user.name "fhi-bot"
+          git config user.email "fhi-bot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Website posts"
+          git push

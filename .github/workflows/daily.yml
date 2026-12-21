@@ -56,6 +56,16 @@ jobs:
       - name: Post to Instagram
         run: python run_daily.py publish
 
+      - name: Post to the website
+        if: ${{ vars.WP_URL != '' }}
+        continue-on-error: true
+        env:
+          WP_URL: ${{ vars.WP_URL }}
+          WP_USER: ${{ vars.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          WP_STATUS: ${{ vars.WP_STATUS }}
+        run: python run_daily.py website
+
       - name: Save history
         run: |
           git add history.json docs

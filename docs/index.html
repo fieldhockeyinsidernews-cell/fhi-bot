@@ -15,9 +15,16 @@
  .cap pre{white-space:pre-wrap;font:inherit;margin:0 0 12px}
  button{background:#D4FF3F;color:#0A0F1C;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;width:100%}
  .err{padding:16px;color:#9AA3B8}
+ .reel{margin:4px 16px 12px;background:#111A2E;border-radius:12px;padding:14px}
+ .reel video{width:100%;border-radius:10px;display:block;background:#000}
+ .reel a{display:block;color:#D4FF3F;font-weight:700;margin:12px 0;text-decoration:none}
+ .reel pre{white-space:pre-wrap;font:inherit;font-size:14px;color:#DCE1EC;margin:0 0 12px}
 </style></head><body>
 <header><h1>FIELD HOCKEY INSIDER</h1><div class="date" id="d">Loading…</div>
-<p class="tip">On your phone: press and hold each slide → Save to Photos (in order 1–7). Then copy the caption and post as a carousel.</p></header>
+<p class="tip">Carousel: press and hold each slide → Save to Photos (in order 1–7), copy the caption, post. Reel: download the video, post it as a Reel and add music in the app.</p></header>
+<div class="reel" id="r" hidden><video id="rv" controls playsinline muted loop></video>
+<a id="ra" download>Download today's Reel (15s video)</a>
+<pre id="rt"></pre><button id="rb">Copy Reel caption</button></div>
 <div class="slides" id="s"></div>
 <div class="cap" id="c" hidden><pre id="t"></pre><button id="b">Copy caption</button></div>
 <script>
@@ -31,6 +38,16 @@ fetch("latest.json?" + Date.now()).then(r => r.json()).then(p => {
     f.querySelector("img").src = u; f.querySelector("a").href = u;
     s.appendChild(f);
   });
+  if (p.reel) {
+    const u = "posts/" + p.date + "/" + p.reel;
+    document.getElementById("rv").src = u; document.getElementById("ra").href = u;
+    document.getElementById("rt").textContent = p.reel_caption || "";
+    document.getElementById("r").hidden = false;
+    document.getElementById("rb").onclick = async () => {
+      try { await navigator.clipboard.writeText(p.reel_caption || ""); } catch (e) {}
+      document.getElementById("rb").textContent = "Copied ✓";
+    };
+  }
   document.getElementById("t").textContent = p.caption;
   document.getElementById("c").hidden = false;
   document.getElementById("b").onclick = async () => {

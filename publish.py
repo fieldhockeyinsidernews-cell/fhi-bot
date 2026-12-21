@@ -32,7 +32,7 @@ def _post(path, **params):
     return r.json()
 
 
-def _wait_ready(container_id, tries=30):
+def _wait_ready(container_id, tries=30):  # 30 x 5s; videos get longer
     for _ in range(tries):
         r = requests.get(f"{_api()}/{container_id}",
                          params={"fields": "status_code", "access_token": os.environ["IG_ACCESS_TOKEN"]}, timeout=30)
@@ -52,7 +52,8 @@ def wait_until_public(urls, timeout=600):
         while True:
             try:
                 r = requests.head(u, timeout=20)
-                if r.ok and "image/jpeg" in r.headers.get("content-type", ""):
+                ctype = r.headers.get("content-type", "")
+                if r.ok and ("image/jpeg" in ctype or "video/mp4" in ctype):
                     break
             except requests.RequestException:
                 pass
@@ -73,6 +74,14 @@ def publish_carousel(image_urls, caption):
     _wait_ready(carousel["id"])
     post = _post(f"{ig}/media_publish", creation_id=carousel["id"])
     return post["id"]
+
+
+def publish_reel(video_url, caption):
+    """Post a Reel (also shown in the main grid). Videos take a minute or two to process."""
+    ig = os.environ["IG_USER_ID"]
+    c = _post(f"{ig}/media", media_type="REELS", video_url=video_url, caption=caption, share_to_feed="true")
+    _wait_ready(c["id"], tries=72)
+    return _post(f"{ig}/media_publish", creation_id=c["id"])["id"]
 
 
 def refresh_token():

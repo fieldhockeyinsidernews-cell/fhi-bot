@@ -23,6 +23,15 @@ def load_history():
     return json.loads(HISTORY.read_text()) if HISTORY.exists() else []
 
 
+def reel_caption(caption):
+    """Short caption for the Reel: the hook line, a pointer to the carousel, and the same 5 hashtags."""
+    lines = [l for l in caption.splitlines() if l.strip()]
+    tags = next((l for l in reversed(lines) if l.startswith("#")), "#hockey #fieldhockeyinsider")
+    return (f"{lines[0]}\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\n"
+            f"Full stories in today's carousel on our page 👆\n\n"
+            f"➕ Follow @fieldhockeyinsider for the Daily Five every morning\n\n{tags}")
+
+
 def build():
     import render
     import research
@@ -37,10 +46,18 @@ def build():
     DAY_DIR.mkdir(parents=True, exist_ok=True)
     (DAY_DIR / "post.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
     render.main(DAY_DIR / "post.json", DAY_DIR, brand=False)
-    images = sorted(p.name for p in DAY_DIR.glob("*.jpg"))
+    images = sorted(p.name for p in DAY_DIR.glob("*.jpg") if p.name[0].isdigit())
+    reel_name = None
+    try:  # the Reel is a bonus: never let it block the carousel
+        import reel
+        reel.main(DAY_DIR / "post.json", DAY_DIR)
+        reel_name = "reel.mp4"
+    except Exception as e:  # noqa: BLE001
+        print("Reel failed (carousel unaffected):", e)
     # Pointer for docs/index.html, the "today's post" page you open on your phone.
     (ROOT / "docs" / "latest.json").write_text(json.dumps(
-        {"date": TODAY.isoformat(), "label": label, "images": images, "caption": data["caption"]},
+        {"date": TODAY.isoformat(), "label": label, "images": images, "caption": data["caption"],
+         "reel": reel_name, "reel_caption": reel_caption(data["caption"]) if reel_name else None},
         ensure_ascii=False, indent=1))
     print("Built", images)
 
@@ -52,7 +69,7 @@ def publish():
         print("Already handled today")
         return
     base = os.environ["PAGES_BASE_URL"].rstrip("/")
-    urls = [f"{base}/posts/{TODAY.isoformat()}/{p.name}" for p in sorted(DAY_DIR.glob("*.jpg"))]
+    urls = [f"{base}/posts/{TODAY.isoformat()}/{p.name}" for p in sorted(DAY_DIR.glob("*.jpg")) if p.name[0].isdigit()]
     if os.environ.get("DRY_RUN", "").lower() == "true":
         # Warm-up week: you post by hand, but still log the stories so tomorrow doesn't repeat them.
         print("DRY_RUN: not posting. Slides:", *urls, "\nCaption:\n" + data["caption"], sep="\n")
@@ -61,6 +78,15 @@ def publish():
         ig.wait_until_public(urls)
         data["published_id"] = ig.publish_carousel(urls, data["caption"])
         print("Published", data["published_id"])
+        reel_file = DAY_DIR / "reel.mp4"
+        if os.environ.get("POST_REEL", "").lower() == "true" and reel_file.exists():
+            try:
+                rurl = f"{base}/posts/{TODAY.isoformat()}/reel.mp4"
+                ig.wait_until_public([rurl])
+                data["reel_id"] = ig.publish_reel(rurl, reel_caption(data["caption"]))
+                print("Published Reel", data["reel_id"])
+            except Exception as e:  # noqa: BLE001
+                print("Reel not posted (carousel is live):", e)
     (DAY_DIR / "post.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
     history = load_history() + [{"date": TODAY.isoformat(), "headline": s["headline"], "body": s["body"]}
                                 for s in data["stories"]]

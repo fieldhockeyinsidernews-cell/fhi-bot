@@ -5,7 +5,7 @@
 Env: WP_URL (e.g. https://fieldhockeyinsider.co.uk), WP_USER (WordPress username),
      WP_APP_PASSWORD (Users > Profile > Application Passwords), WP_STATUS (publish|draft, default publish),
      PAGES_BASE_URL (where the slide images are hosted).
-Each article: SEO-friendly title, cover slide as featured image, every story with its source links,
+Each article: SEO-friendly title, 1920x1080 featured image (feature.py), every story with its source links,
 the carousel slides, a follow box, and tags. Uses WordPress's own REST API.
 """
 import datetime as dt
@@ -92,11 +92,30 @@ def article(d, day, slide_urls):
     return "\n".join(parts)
 
 
+def _upload_image(api, s, path, day):
+    r = s.post(f"{api}/media", data=path.read_bytes(), timeout=120, headers={
+        "Content-Disposition": f'attachment; filename="fhi-daily-five-{day.isoformat()}.jpg"', "Content-Type": "image/jpeg"})
+    r.raise_for_status()
+    media_id = r.json()["id"]
+    s.post(f"{api}/media/{media_id}", json={"alt_text": f"Field Hockey Insider Daily Five, {day.strftime('%-d %B %Y')}"}, timeout=30)
+    return media_id
+
+
 def post_day(day_dir):
     day_dir = pathlib.Path(day_dir)
     d = json.loads((day_dir / "post.json").read_text())
+    feature = day_dir / "feature.jpg"
     if d.get("wp_id"):
-        print("Already on the website:", d.get("wp_link"))
+        if feature.exists() and not d.get("wp_feature"):   # upgrade an existing post to the landscape image
+            api, s = _api()
+            day = dt.date.fromisoformat(day_dir.name)
+            mid = _upload_image(api, s, feature, day)
+            s.post(f"{api}/posts/{d['wp_id']}", json={"featured_media": mid}, timeout=30).raise_for_status()
+            d["wp_feature"] = True
+            (day_dir / "post.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
+            print("Updated featured image:", d.get("wp_link"))
+        else:
+            print("Already on the website:", d.get("wp_link"))
         return d["wp_link"]
     day = dt.date.fromisoformat(day_dir.name)
     api, s = _api()
@@ -105,13 +124,9 @@ def post_day(day_dir):
     slide_urls = [f"{base}/posts/{day_dir.name}/{n}" for n in slides] if base else []
 
     media_id = None
-    cover = day_dir / slides[0] if slides else None
-    if cover:
-        r = s.post(f"{api}/media", data=cover.read_bytes(), timeout=120, headers={
-            "Content-Disposition": f'attachment; filename="fhi-daily-five-{day_dir.name}.jpg"', "Content-Type": "image/jpeg"})
-        r.raise_for_status()
-        media_id = r.json()["id"]
-        s.post(f"{api}/media/{media_id}", json={"alt_text": f"Field Hockey Insider Daily Five, {day.strftime('%-d %B %Y')}"}, timeout=30)
+    image = feature if feature.exists() else (day_dir / slides[0] if slides else None)
+    if image:
+        media_id = _upload_image(api, s, image, day)
 
     cat = _term(api, s, "categories", CATEGORY)
     tag_names = {"Daily Five"}
@@ -131,6 +146,7 @@ def post_day(day_dir):
     r.raise_for_status()
     p = r.json()
     d["wp_id"], d["wp_link"] = p["id"], p["link"]
+    d["wp_feature"] = feature.exists()
     (day_dir / "post.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
     print("Website post:", p["status"], p["link"])
     return p["link"]

@@ -47,6 +47,11 @@ def build():
     (DAY_DIR / "post.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
     render.main(DAY_DIR / "post.json", DAY_DIR, brand=False)
     images = sorted(p.name for p in DAY_DIR.glob("*.jpg") if p.name[0].isdigit())
+    try:  # landscape image for the website article
+        import feature
+        feature.main(DAY_DIR / "post.json", DAY_DIR / "feature.jpg")
+    except Exception as e:  # noqa: BLE001
+        print("Website image failed (carousel unaffected):", e)
     reel_name = None
     try:  # the Reel is a bonus: never let it block the carousel
         import reel

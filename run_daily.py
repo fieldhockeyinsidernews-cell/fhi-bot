@@ -93,5 +93,14 @@ def publish():
     HISTORY.write_text(json.dumps(history, ensure_ascii=False, indent=1))
 
 
+def website():
+    """Publish today's Daily Five as an article on the WordPress site (independent of Instagram)."""
+    if not (os.environ.get("WP_URL") and os.environ.get("WP_APP_PASSWORD")):
+        print("No WordPress settings; skipping the website.")
+        return
+    import wordpress
+    wordpress.post_day(DAY_DIR)
+
+
 if __name__ == "__main__":
-    {"build": build, "publish": publish}[sys.argv[1]]()
+    {"build": build, "publish": publish, "website": website}[sys.argv[1]]()

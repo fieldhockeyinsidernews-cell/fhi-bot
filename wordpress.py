@@ -153,6 +153,37 @@ def post_day(day_dir):
     return p["link"]
 
 
+def post_article(path):
+    """Post a hand-written article (e.g. an OPINION piece) from a JSON file under articles/.
+
+    JSON keys: title, slug, category, tags, status, excerpt, content (HTML); optional feature.jpg next to it
+    (same name with .jpg). Posting again updates the same article instead of adding another.
+    """
+    path = pathlib.Path(path)
+    a = json.loads(path.read_text())
+    api, s = _api()
+    image = path.with_suffix(".jpg")
+    body = {"title": a["title"], "slug": a["slug"], "content": a["content"], "excerpt": a.get("excerpt", ""),
+            "status": a.get("status") or os.environ.get("WP_STATUS") or "publish",
+            "categories": [_term(api, s, "categories", a.get("category", "Opinion"))],
+            "tags": [_term(api, s, "tags", t) for t in a.get("tags", [])]}
+    if image.exists():
+        r = s.post(f"{api}/media", data=image.read_bytes(), timeout=120, headers={
+            "Content-Disposition": f'attachment; filename="{a["slug"]}.jpg"', "Content-Type": "image/jpeg"})
+        r.raise_for_status()
+        mid = r.json()["id"]
+        s.post(f"{api}/media/{mid}", json={"alt_text": a["title"]}, timeout=30)
+        body["featured_media"] = mid
+    target = f"{api}/posts/{a['wp_id']}" if a.get("wp_id") else f"{api}/posts"
+    r = s.post(target, json=body, timeout=60)
+    r.raise_for_status()
+    p = r.json()
+    a["wp_id"], a["wp_link"] = p["id"], p["link"]
+    path.write_text(json.dumps(a, ensure_ascii=False, indent=1))
+    print("Article:", p["status"], p["link"])
+    return p["link"]
+
+
 def check():
     api, s = _api()
     r = s.get(f"{api}/users/me", params={"context": "edit"}, timeout=30)
@@ -162,6 +193,9 @@ def check():
 if __name__ == "__main__":
     if sys.argv[1:] == ["check"]:
         check()
+    elif sys.argv[1:2] == ["article"]:
+        for a in sys.argv[2:]:
+            post_article(a)
     else:
         for a in sys.argv[1:]:
             post_day(a)

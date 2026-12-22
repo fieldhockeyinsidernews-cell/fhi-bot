@@ -142,7 +142,8 @@ def post_day(day_dir):
             "slug": f"daily-five-{day.strftime('%-d-%B-%Y').lower()}"}
     if media_id:
         body["featured_media"] = media_id
-    r = s.post(f"{api}/posts", json=body, timeout=60)
+    target = f"{api}/posts/{d['wp_replace_id']}" if d.get("wp_replace_id") else f"{api}/posts"  # rebuild: update in place
+    r = s.post(target, json=body, timeout=60)
     r.raise_for_status()
     p = r.json()
     d["wp_id"], d["wp_link"] = p["id"], p["link"]

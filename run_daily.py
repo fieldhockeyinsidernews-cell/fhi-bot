@@ -35,14 +35,24 @@ def reel_caption(caption):
 def build():
     import render
     import research
+    replace_id = None
     if (DAY_DIR / "post.json").exists():
-        print("Already built today")
-        return
+        if os.environ.get("REBUILD", "").lower() != "true":
+            print("Already built today")
+            return
+        # Rebuild by hand: start the day again, but update the same website article instead of adding another.
+        old = json.loads((DAY_DIR / "post.json").read_text())
+        replace_id = old.get("wp_id") or old.get("wp_replace_id")
+        for f in DAY_DIR.iterdir():
+            f.unlink()
+        print("Rebuilding today; website article to replace:", replace_id)
     history = load_history()
     label = TODAY.strftime("%a %d %b %Y").upper()
     data = research.research(label, history)
     data["date_label"] = label
     data["handle"] = "@fieldhockeyinsider"
+    if replace_id:
+        data["wp_replace_id"] = replace_id
     DAY_DIR.mkdir(parents=True, exist_ok=True)
     (DAY_DIR / "post.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
     render.main(DAY_DIR / "post.json", DAY_DIR, brand=False)

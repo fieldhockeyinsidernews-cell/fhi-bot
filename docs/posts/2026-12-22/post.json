@@ -1,0 +1,207 @@
+{
+ "date_label": "TUE 22 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "Newbold's double sinks France",
+   "why": "Fred Newbold, named among three men hoping for a first GB cap, scored twice (4th minute and the final minute) in GB's 4-2 Pro League win over France in Córdoba on 11 Dec. The sources are 10+ days old. I could not find anything fresher.",
+   "scores": {
+    "reach": 8,
+    "emotion": 8,
+    "freshness": 3,
+    "shareability": 7,
+    "visual_hook": 7
+   },
+   "total": 33,
+   "picked": true
+  },
+  {
+   "title": "Bowdon raise £50,868 for new pitch",
+   "why": "Grassroots slot. 160 supporters plus a £180,000 Pitch Together loan paid for the pitch. Olton & West Warwicks also fundraised (£37,765). I could not confirm the 17 Sep date for the Crowdfunder piece.",
+   "scores": {
+    "reach": 7,
+    "emotion": 7,
+    "freshness": 1,
+    "shareability": 8,
+    "visual_hook": 9
+   },
+   "total": 32,
+   "picked": true
+  },
+  {
+   "title": "Wildcats edge seven-goal Scottish Cup tie",
+   "why": "Western Wildcats beat Watsonians at Auchenhowie, and Hillhead won 9-0. The Scottish Hockey round-up is dated 9 Nov.",
+   "scores": {
+    "reach": 6,
+    "emotion": 7,
+    "freshness": 1,
+    "shareability": 6,
+    "visual_hook": 8
+   },
+   "total": 28,
+   "picked": true
+  },
+  {
+   "title": "Old Georgians hit Cardiff for eight",
+   "why": "An 8-1 Premier Division result on 21 Nov. Wimbledon won 6-0 against Beeston and Surbiton won 5-0 at Reading the same evening (Flashscore, England Hockey).",
+   "scores": {
+    "reach": 6,
+    "emotion": 6,
+    "freshness": 1,
+    "shareability": 5,
+    "visual_hook": 9
+   },
+   "total": 27,
+   "picked": true
+  },
+  {
+   "title": "Super 6s finals move to Weybridge",
+   "why": "After 15 years at arenas, the 2027 Premier Division finals go to St George's College. Old Georgians defend on home turf. The Hockey Paper piece is dated 7 Oct.",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 1,
+    "shareability": 6,
+    "visual_hook": 7
+   },
+   "total": 25,
+   "picked": true
+  },
+  {
+   "title": "GB name squads with possible first caps",
+   "why": "Eight players could earn first GB caps in Argentina. Wales' Betsan Thomas is in her first GB squad since joining the centralised programme. Dated mid-Nov, and it overlaps with the covered Pro League stories.",
+   "scores": {
+    "reach": 7,
+    "emotion": 6,
+    "freshness": 1,
+    "shareability": 6,
+    "visual_hook": 5
+   },
+   "total": 25,
+   "picked": false
+  },
+  {
+   "title": "EuroChamps27 Social Impact Plan launched",
+   "why": "England Hockey's plan to use the 2027 Euros to widen access, including Flyerz disability hockey. It is too close to the covered 'Euros are coming to London' story.",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 1,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 18,
+   "picked": false
+  },
+  {
+   "title": "Scottish Hockey and High School of Glasgow explore pilot partnership",
+   "why": "A one-year development pilot, 20 Nov. I only read the headline.",
+   "scores": {
+    "reach": 4,
+    "emotion": 4,
+    "freshness": 1,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 16,
+   "picked": false
+  },
+  {
+   "title": "Scottish Aspiring & Emerging squads named",
+   "why": "National Aspiring & Emerging Training Squads for 2026/27 announced 19 Nov. I only read the headline.",
+   "scores": {
+    "reach": 4,
+    "emotion": 4,
+    "freshness": 1,
+    "shareability": 4,
+    "visual_hook": 2
+   },
+   "total": 15,
+   "picked": false
+  },
+  {
+   "title": "Uddingston HC seeks full-time club manager",
+   "why": "The Scottish club is recruiting a full-time Hockey Club Manager (16 Nov listing). I read very little detail.",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 1,
+    "shareability": 3,
+    "visual_hook": 2
+   },
+   "total": 12,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY FIVE",
+  "headline": "NEWBOLD'S DOUBLE FOR GB",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "tag": "PRO LEAGUE · CÓRDOBA",
+   "headline": "NEWBOLD'S DOUBLE SINKS FRANCE",
+   "body": "Fred Newbold, one of three men in the squad hoping for a first GB cap, scored in the 4th minute and again in the final minute as GB beat France 4-2 in Córdoba on 11 December. His second was GB's fourth goal.",
+   "stat": "4-2",
+   "stat_label": "GB beat France, Newbold bags two",
+   "source": "FIH · GB Hockey",
+   "source_urls": [
+    "https://www.fih.hockey/events/fih-pro-league/news/great-britain-men-and-women-repeat-wins-over-france-and-china",
+    "https://www.greatbritainhockey.co.uk/latest/news/great-britain-name-squads-for-argentina-pro-league-opener"
+   ]
+  },
+  {
+   "tag": "GRASSROOTS · BOWDON",
+   "headline": "BOWDON RAISE £50K",
+   "body": "160 supporters raised £50,868 for Bowdon's new pitch, topped up by a £180,000 Pitch Together loan, and it's open for 2026/27. Olton & West Warwicks also raised £37,765 to resurface theirs.",
+   "stat": "£50.9K",
+   "stat_label": "raised by 160 Bowdon supporters",
+   "source": "Crowdfunder",
+   "source_urls": [
+    "https://www.crowdfunder.co.uk/stories/hockey-clubs-theres-a-new-way-to-fund-your-pitch"
+   ]
+  },
+  {
+   "tag": "SCOTTISH CUP · SCOTLAND",
+   "headline": "WILDCATS WIN A THRILLER",
+   "body": "Western Wildcats edged a seven-goal tie with Watsonians at Auchenhowie to reach the quarter-finals. Elsewhere, Hillhead beat Granite City Wanderers 9-0, with Matt Carder scoring three.",
+   "stat": "9-0",
+   "stat_label": "Hillhead v Granite City Wanderers",
+   "source": "Scottish Hockey",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/some-highlights-from-scottish-cup-matches/"
+   ]
+  },
+  {
+   "tag": "EHL PREMIER DIVISION",
+   "headline": "OLD GEORGIANS HIT EIGHT",
+   "body": "Old Georgians beat Cardiff 8-1 in the Premier Division on 21 November. The same evening Wimbledon won 6-0 against Beeston and Surbiton won 5-0 at Reading.",
+   "stat": "8-1",
+   "stat_label": "Old Georgians v Cardiff",
+   "source": "Flashscore · England Hockey",
+   "source_urls": [
+    "https://www.flashscore.co.uk/field-hockey/england/premier-division/",
+    "https://www.englandhockey.co.uk/media/news/ehl-premier-division-matchday-ten-round-up"
+   ]
+  },
+  {
+   "tag": "SUPER 6S · WEYBRIDGE",
+   "headline": "SUPER 6S GOES TO WEYBRIDGE",
+   "body": "After 15 years at Wembley Arena, the Copper Box and Derby Arena, the 2027 Premier Division finals move to St George's College, Weybridge. Old Georgians will defend their men's title on home turf.",
+   "stat": "15",
+   "stat_label": "years of arena finals end",
+   "source": "The Hockey Paper",
+   "source_urls": [
+    "https://www.thehockeypaper.co.uk/articles/2026/10/07/super-6s-2027-indoor-finals-weybridge"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY FIVE",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "caption": "Newbold's double and £50K for a new pitch 🏑 Today's top stories inside 👇\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🇬🇧 Fred Newbold's double helps GB beat France 4-2\n2️⃣ 🏟️ Bowdon supporters raise £50,868 for a new pitch\n3️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Western Wildcats edge a seven-goal Scottish Cup thriller\n4️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Old Georgians hit Cardiff for eight\n5️⃣ 🏑 Super 6s finals head to Weybridge\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #gbhockey #englandhockey #grassrootshockey",
+ "verification_notes": "All five stories verified; none dropped. Story 1 (corrected): FIH match report says Newbold's first goal came in the 4th minute (not 5th), and his second was GB's fourth goal in the final minute. The first goal was not late, so I removed 'late' from the story headline, cover headline, caption and shortlist title. The match date is 11 Dec 2026 and the 4-2 score is confirmed. GB Hockey confirms Royden-Turner, Austin and Newbold were the three men aiming for first caps. Story 2: £50,868, 160 supporters, £180,000 Pitch Together loan, new pitch open for 2026/27 and Olton & West Warwicks' £37,765 all confirmed on Crowdfunder. In the shortlist note I removed the unsourced Shepton Mallet claim and the unconfirmed 17 Sep date. Story 3: Scottish Hockey round-up dated 9 Nov 2026 confirms Wildcats won the seven-goal tie with Watsonians at Auchenhowie and reached the quarter-finals (4-3 on the match narrative). It also confirms Hillhead 9-0 Granite City Wanderers with Matt Carder scoring three. Story 4: Old Georgians 8-1 Cardiff & Met on 21 Nov confirmed by England Hockey and Flashscore (Round 10). Wimbledon 6-0 Beeston is confirmed by Flashscore (21 Nov 18:00) and England Hockey. Surbiton 5-0 at Reading is confirmed by The Hockey Paper (24 Nov) and Flashscore's Reading v Surbiton listing for 21 Nov. I added the England Hockey round-up as a source. Story 5: The Hockey Paper confirms 15 years at Wembley Arena, the Copper Box Arena and Derby Arena, the move to St George's College, Weybridge, and Old Georgians defending on home turf. England Hockey lists the finals as 30-31 Jan 2027. The article is dated 7 Oct in its URL. Caption lines match the corrected facts. Freshness caveat: all stories are 3 to 15 weeks old."
+}

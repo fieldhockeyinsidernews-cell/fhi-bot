@@ -6,7 +6,12 @@ on:
     - cron: "7 5 * * *"   # three tries each morning: GitHub's timer can run late or skip.
     - cron: "7 6 * * *"   # Whichever runs first builds the day's post; the others see it's done and stop.
     - cron: "7 7 * * *"
-  workflow_dispatch: {}   # lets you press "Run workflow" by hand
+  workflow_dispatch:      # lets you press "Run workflow" by hand
+    inputs:
+      rebuild:
+        description: "Rebuild today's post from scratch (replaces today's slides and website article)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,6 +32,7 @@ jobs:
       DRY_RUN: ${{ vars.DRY_RUN }}
       FHI_MODEL: ${{ vars.FHI_MODEL }}
       POST_REEL: ${{ vars.POST_REEL }}
+      REBUILD: ${{ inputs.rebuild }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

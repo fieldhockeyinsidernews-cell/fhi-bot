@@ -3,6 +3,8 @@ name: Daily Five
 on:
   schedule:
     # 07:07 UTC every day = 07:07 UK in winter, 08:07 in summer: the morning commute.
+    - cron: "7 5 * * *"   # three tries each morning: GitHub's timer can run late or skip.
+    - cron: "7 6 * * *"   # Whichever runs first builds the day's post; the others see it's done and stop.
     - cron: "7 7 * * *"
   workflow_dispatch: {}   # lets you press "Run workflow" by hand
 

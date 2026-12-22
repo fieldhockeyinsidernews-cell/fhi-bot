@@ -4,9 +4,11 @@ then a second pass fact-checks every claim before anything is rendered.
 
 Needs ANTHROPIC_API_KEY. Model can be overridden with FHI_MODEL.
 """
+import datetime as dt
 import json
 import os
 import re
+from zoneinfo import ZoneInfo
 
 import anthropic
 
@@ -19,7 +21,9 @@ SCHEMA = """{
   "shortlist": [ {"title": "...", "why": "...", "scores": {"reach":0-10,"emotion":0-10,"freshness":0-10,"shareability":0-10,"visual_hook":0-10}, "total": 0-50, "picked": true|false} ],   // exactly 10
   "cover": {"kicker": "THE DAILY FIVE", "headline": "<=32 chars, the single most clickable story as a hook", "sub": "+ 4 more stories British hockey is talking about"},
   "stories": [   // exactly 5, best first
-    {"tag": "COMPETITION · PLACE (<=26 chars, uppercase)",
+    {"kind": "news" | "feature",
+     "event_date": "YYYY-MM-DD: the day the result happened or the news was first announced (NOT the day an article about it was written)",
+     "tag": "COMPETITION · PLACE (<=26 chars, uppercase). Features start with FEATURE, PREVIEW, COUNTDOWN, EXPLAINER or ON THIS DAY",
      "headline": "<=26 chars, punchy, uppercase",
      "body": "<=230 chars, 2 sentences, plain English, every fact from your sources",
      "stat": "<=6 chars, e.g. 0-4, ₹58L, 48-2",
@@ -49,15 +53,30 @@ EDITORIAL RULES
   British fans will care about, and tag them "WORLD".
 - British English spelling. Friendly, punchy, never mocking players or clubs.
 
+FRESHNESS (the most important rule)
+- This is a DAILY news channel. A "news" story (a result, signing, selection, appointment, announcement, injury,
+  record, fundraising total, decision) MUST have happened or been first announced on or after {cutoff}
+  ({window}). event_date is when it HAPPENED, not when someone wrote about it: a 4 December match written up on
+  20 December is a 4 December story and is NOT allowed.
+- A "feature" story is evergreen: a preview of an upcoming event, a countdown, an explainer, a profile, "on this day",
+  or a "what we know" round-up. Use at most 2 features a day, only when there isn't enough fresh news, and never
+  dress an old result up as new: if a feature mentions a past result, say when it happened.
+- Quiet days (e.g. the Christmas break) are normal: fill them with good features (fixtures to look forward to,
+  countdowns, explainers), not with old results.
+
 STEPS
-1. Search widely for news from the last 72 hours, newest first. Good sources: englandhockey.co.uk,
+1. Search for news from {window}, newest first. Good sources: englandhockey.co.uk,
    greatbritainhockey.co.uk, scottish-hockey.org.uk, hockeywales.org.uk, thehockeypaper.co.uk, fih.hockey,
-   eurohockey.org, BBC Sport, club and county association sites, local newspapers.
+   eurohockey.org, BBC Sport, club and county association sites, local newspapers. Check the date of every
+   result or announcement on the page itself.
 2. Shortlist exactly 10 distinct stories. Score each 0-10 on reach (how many UK fans care), emotion (drama, pride,
-   farewell, giant-killing), freshness (hours old), shareability (would a player send it to their team chat or a club
-   repost it?), visual_hook (a big number or score that can headline a slide).
-3. Pick the 5 with the highest total, keeping the grassroots slot and at most 3 stories from one competition.
-4. NEVER repeat a story already covered: {history}
+   farewell, giant-killing), freshness (hours old; anything before {cutoff} scores 0 and cannot be news),
+   shareability (would a player send it to their team chat or a club repost it?), visual_hook (a big number or
+   score that can headline a slide).
+3. Pick the 5 with the highest total, keeping the grassroots slot, at most 2 features and at most 3 stories
+   from one competition. Put a fresh news story first: it is the cover.
+4. NEVER repeat a story or topic covered in the last 14 days unless there is a genuinely new development since
+   (then say what is new). Already covered, with dates: {history}
 5. Every fact (scores, names, money, dates) must come from a page you actually read. If unsure, leave it out.
    Write in your own words; never copy sentences from articles.
 6. Caption rules: hook line under 110 chars that teases story 1 (this shows before "more"), then
@@ -74,8 +93,11 @@ Reply with ONLY one JSON object, no markdown fences, matching this schema:
 {schema}"""
 
 VERIFY_PROMPT = """Fact-check this Instagram news carousel about field hockey before it is published.
-For EACH story, open its source_urls (and search if needed) and confirm every number, name, score,
-date and claim in headline, body, stat and stat_label, and in the caption line for that story.
+Today is {today}. For EACH story, open its source_urls (and search if needed) and confirm every number, name,
+score, date and claim in headline, body, stat and stat_label, and in the caption line for that story.
+Also confirm event_date: the day the result happened or the news was first announced, from the source itself.
+Correct event_date if it is wrong. A story marked "news" whose real event_date is before {cutoff} is stale:
+set "drop": true on it and explain in verification_notes.
 - If something is wrong, correct it from the sources.
 - If a story cannot be verified at all, set "drop": true on it.
 Return ONLY the corrected JSON object (same schema, plus an optional "drop" field per story and a
@@ -103,18 +125,69 @@ def _parse_json(text):
     return json.loads(text[start:end + 1])
 
 
-def research(today_label, history_titles):
+FEATURE_TAGS = ("FEATURE", "PREVIEW", "COUNTDOWN", "EXPLAINER", "ON THIS DAY", "WHAT WE KNOW")
+
+
+def news_window(today):
+    """News must be from yesterday or today; on Mondays, from Friday (covers weekend fixtures)."""
+    days = 3 if today.weekday() == 0 else 1
+    cutoff = today - dt.timedelta(days=days)
+    words = "Friday, the weekend or today" if days == 3 else "yesterday or today"
+    return cutoff, f"{words}, i.e. {cutoff.strftime('%-d %B')} onwards"
+
+
+def stale_or_invalid(stories, cutoff):
+    """Code-level check so a stale result can never slip through, whatever the model says."""
+    problems = []
+    features = 0
+    for s in stories:
+        kind = (s.get("kind") or "news").lower()
+        if kind == "feature" or s.get("tag", "").upper().startswith(FEATURE_TAGS):
+            features += 1
+            continue
+        try:
+            d = dt.date.fromisoformat(str(s.get("event_date", ""))[:10])
+        except ValueError:
+            problems.append(f"'{s.get('headline')}' has no valid event_date")
+            continue
+        if d < cutoff:
+            problems.append(f"'{s.get('headline')}' is from {d.isoformat()}, older than {cutoff.isoformat()}")
+    if features > 2:
+        problems.append(f"{features} features; the most allowed is 2")
+    return problems
+
+
+def research(today_label, history):
+    """history: list of {"date","headline"} dicts (or plain headline strings, older format)."""
     client = anthropic.Anthropic()
-    hist = "; ".join(history_titles[-60:]) or "(nothing yet)"
-    draft = _ask(client, RESEARCH_PROMPT.format(today=today_label, history=hist, schema=SCHEMA))
-    checked = _ask(client, VERIFY_PROMPT.format(payload=json.dumps(draft, ensure_ascii=False, indent=1)))
-    dropped = [s for s in checked["stories"] if s.get("drop")]
-    checked["stories"] = [s for s in checked["stories"] if not s.get("drop")]
-    if dropped:
-        raise RuntimeError(
-            f"{len(dropped)} stories failed fact-check ({[s['headline'] for s in dropped]}); not publishing today.")
-    if len(checked["stories"]) != 5:
-        raise RuntimeError(f"Expected 5 stories, got {len(checked['stories'])}")
-    if len(re.findall(r"(?<!\S)#[A-Za-z]\w*", checked["caption"])) > 5:
-        raise RuntimeError("Caption has more than 5 hashtags")
-    return checked
+    today = dt.datetime.now(ZoneInfo("Europe/London")).date()
+    cutoff, window = news_window(today)
+    recent = []
+    for h in history[-120:]:
+        if isinstance(h, dict):
+            if h.get("date", "") >= (today - dt.timedelta(days=14)).isoformat():
+                recent.append(f"{h['date']}: {h['headline']}")
+        else:
+            recent.append(str(h))
+    hist = "; ".join(recent) or "(nothing yet)"
+    prompt = RESEARCH_PROMPT.format(today=today_label, history=hist, schema=SCHEMA,
+                                    cutoff=cutoff.strftime("%-d %B %Y"), window=window)
+    feedback = ""
+    for attempt in range(3):
+        draft = _ask(client, prompt + feedback)
+        checked = _ask(client, VERIFY_PROMPT.format(payload=json.dumps(draft, ensure_ascii=False, indent=1),
+                                                    today=today_label, cutoff=cutoff.strftime("%-d %B %Y")))
+        dropped = [s for s in checked["stories"] if s.get("drop")]
+        checked["stories"] = [s for s in checked["stories"] if not s.get("drop")]
+        problems = [f"'{s['headline']}' failed fact-check or is stale" for s in dropped]
+        problems += stale_or_invalid(checked["stories"], cutoff)
+        if len(checked["stories"]) != 5:
+            problems.append(f"Expected 5 stories, got {len(checked['stories'])}")
+        if len(re.findall(r"(?<!\S)#[A-Za-z]\w*", checked["caption"])) > 5:
+            problems.append("Caption has more than 5 hashtags")
+        if not problems:
+            return checked
+        print(f"Attempt {attempt + 1} rejected:", *problems, sep="\n - ")
+        feedback = ("\n\nYOUR PREVIOUS ATTEMPT WAS REJECTED for these reasons, so replace those stories with fresh "
+                    "news (or honest features, max 2) and keep everything else that was fine:\n- " + "\n- ".join(problems))
+    raise RuntimeError("Could not build a fresh, verified Daily Five today: " + "; ".join(problems))

@@ -40,7 +40,7 @@ def build():
         return
     history = load_history()
     label = TODAY.strftime("%a %d %b %Y").upper()
-    data = research.research(label, [h["headline"] for h in history])
+    data = research.research(label, history)
     data["date_label"] = label
     data["handle"] = "@fieldhockeyinsider"
     DAY_DIR.mkdir(parents=True, exist_ok=True)

@@ -3,129 +3,129 @@
  "handle": "@fieldhockeyinsider",
  "shortlist": [
   {
-   "title": "Newbold's double sinks France",
-   "why": "Fred Newbold, named among three men hoping for a first GB cap, scored twice (4th minute and the final minute) in GB's 4-2 Pro League win over France in Córdoba on 11 Dec. The sources are 10+ days old. I could not find anything fresher.",
+   "title": "East Grinstead U13 girls win Cup and Plate at the Tony Smith Tournament (Surbiton)",
+   "why": "Fresh grassroots junior success, announced 21 Dec, with a link to a top club hosting.",
    "scores": {
-    "reach": 8,
+    "reach": 5,
     "emotion": 8,
-    "freshness": 3,
-    "shareability": 7,
-    "visual_hook": 7
+    "freshness": 9,
+    "shareability": 8,
+    "visual_hook": 6
    },
-   "total": 33,
+   "total": 36,
    "picked": true
   },
   {
-   "title": "Bowdon raise £50,868 for new pitch",
-   "why": "Grassroots slot. 160 supporters plus a £180,000 Pitch Together loan paid for the pitch. Olton & West Warwicks also fundraised (£37,765). I could not confirm the 17 Sep date for the Crowdfunder piece.",
+   "title": "GB women's 2027 Pro League dates: India on 23 Feb, then Spain, then June blocks",
+   "why": "Feature countdown for the GB women's next fixtures.",
    "scores": {
-    "reach": 7,
-    "emotion": 7,
-    "freshness": 1,
-    "shareability": 8,
-    "visual_hook": 9
+    "reach": 8,
+    "emotion": 5,
+    "freshness": 5,
+    "shareability": 6,
+    "visual_hook": 8
    },
    "total": 32,
    "picked": true
   },
   {
-   "title": "Wildcats edge seven-goal Scottish Cup tie",
-   "why": "Western Wildcats beat Watsonians at Auchenhowie, and Hillhead won 9-0. The Scottish Hockey round-up is dated 9 Nov.",
+   "title": "Road to LA 2028: Pro League and Olympic qualification",
+   "why": "Explainer on what the Pro League means for GB.",
+   "scores": {
+    "reach": 8,
+    "emotion": 5,
+    "freshness": 5,
+    "shareability": 5,
+    "visual_hook": 7
+   },
+   "total": 30,
+   "picked": true
+  },
+  {
+   "title": "Surbiton's perfect 16 from 16 in the 2025-26 Premier Division regular season",
+   "why": "Evergreen benchmark for the league's winter break, clearly dated to last season.",
    "scores": {
     "reach": 6,
-    "emotion": 7,
-    "freshness": 1,
+    "emotion": 5,
+    "freshness": 5,
     "shareability": 6,
     "visual_hook": 8
    },
-   "total": 28,
+   "total": 30,
    "picked": true
   },
   {
-   "title": "Old Georgians hit Cardiff for eight",
-   "why": "An 8-1 Premier Division result on 21 Nov. Wimbledon won 6-0 against Beeston and Surbiton won 5-0 at Reading the same evening (Flashscore, England Hockey).",
-   "scores": {
-    "reach": 6,
-    "emotion": 6,
-    "freshness": 1,
-    "shareability": 5,
-    "visual_hook": 9
-   },
-   "total": 27,
-   "picked": true
-  },
-  {
-   "title": "Super 6s finals move to Weybridge",
-   "why": "After 15 years at arenas, the 2027 Premier Division finals go to St George's College. Old Georgians defend on home turf. The Hockey Paper piece is dated 7 Oct.",
-   "scores": {
-    "reach": 6,
-    "emotion": 5,
-    "freshness": 1,
-    "shareability": 6,
-    "visual_hook": 7
-   },
-   "total": 25,
-   "picked": true
-  },
-  {
-   "title": "GB name squads with possible first caps",
-   "why": "Eight players could earn first GB caps in Argentina. Wales' Betsan Thomas is in her first GB squad since joining the centralised programme. Dated mid-Nov, and it overlaps with the covered Pro League stories.",
+   "title": "Christmas break: adult league hockey pauses until 2027",
+   "why": "Explainer that fits a quiet Christmas week.",
    "scores": {
     "reach": 7,
-    "emotion": 6,
-    "freshness": 1,
-    "shareability": 6,
+    "emotion": 4,
+    "freshness": 5,
+    "shareability": 5,
     "visual_hook": 5
    },
-   "total": 25,
+   "total": 26,
+   "picked": true
+  },
+  {
+   "title": "East Grinstead weekend round-up, 12-13 December",
+   "why": "Club results from before 21 December, so not news. Only used as background.",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 0,
+    "shareability": 3,
+    "visual_hook": 3
+   },
+   "total": 12,
    "picked": false
   },
   {
-   "title": "EuroChamps27 Social Impact Plan launched",
-   "why": "England Hockey's plan to use the 2027 Euros to widen access, including Flyerz disability hockey. It is too close to the covered 'Euros are coming to London' story.",
+   "title": "Carmarthen HC community outreach impact",
+   "why": "Nice Hockey Wales grassroots piece, but about 12 days old and I couldn't read the full page.",
    "scores": {
-    "reach": 5,
+    "reach": 3,
     "emotion": 5,
-    "freshness": 1,
-    "shareability": 4,
-    "visual_hook": 3
-   },
-   "total": 18,
-   "picked": false
-  },
-  {
-   "title": "Scottish Hockey and High School of Glasgow explore pilot partnership",
-   "why": "A one-year development pilot, 20 Nov. I only read the headline.",
-   "scores": {
-    "reach": 4,
-    "emotion": 4,
-    "freshness": 1,
-    "shareability": 4,
-    "visual_hook": 3
-   },
-   "total": 16,
-   "picked": false
-  },
-  {
-   "title": "Scottish Aspiring & Emerging squads named",
-   "why": "National Aspiring & Emerging Training Squads for 2026/27 announced 19 Nov. I only read the headline.",
-   "scores": {
-    "reach": 4,
-    "emotion": 4,
-    "freshness": 1,
+    "freshness": 0,
     "shareability": 4,
     "visual_hook": 2
+   },
+   "total": 14,
+   "picked": false
+  },
+  {
+   "title": "Euro Hockey League Finals 2027 return to Oranje-Rood at Easter",
+   "why": "Relevant to UK clubs, but I couldn't read the page and can't confirm the British angle.",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 0,
+    "shareability": 3,
+    "visual_hook": 3
    },
    "total": 15,
    "picked": false
   },
   {
-   "title": "Uddingston HC seeks full-time club manager",
-   "why": "The Scottish club is recruiting a full-time Hockey Club Manager (16 Nov listing). I read very little detail.",
+   "title": "Netherlands 4-3 Spain in the men's Pro League (20 Dec)",
+   "why": "No British involvement and not eligible as WORLD news.",
    "scores": {
-    "reach": 3,
+    "reach": 2,
+    "emotion": 4,
+    "freshness": 5,
+    "shareability": 2,
+    "visual_hook": 6
+   },
+   "total": 19,
+   "picked": false
+  },
+  {
+   "title": "Scottish Hockey indoor season starts",
+   "why": "Dated about 4 December, so too old.",
+   "scores": {
+    "reach": 4,
     "emotion": 3,
-    "freshness": 1,
+    "freshness": 0,
     "shareability": 3,
     "visual_hook": 2
    },
@@ -135,65 +135,75 @@
  ],
  "cover": {
   "kicker": "THE DAILY FIVE",
-  "headline": "NEWBOLD'S DOUBLE FOR GB",
+  "headline": "U13 GIRLS WIN CUP AND PLATE",
   "sub": "+ 4 more stories British hockey is talking about"
  },
  "stories": [
   {
-   "tag": "PRO LEAGUE · CÓRDOBA",
-   "headline": "NEWBOLD'S DOUBLE SINKS FRANCE",
-   "body": "Fred Newbold, one of three men in the squad hoping for a first GB cap, scored in the 4th minute and again in the final minute as GB beat France 4-2 in Córdoba on 11 December. His second was GB's fourth goal.",
-   "stat": "4-2",
-   "stat_label": "GB beat France, Newbold bags two",
-   "source": "FIH · GB Hockey",
+   "kind": "news",
+   "event_date": "2026-12-21",
+   "tag": "JUNIORS · SURBITON",
+   "headline": "EG U13S WIN CUP AND PLATE",
+   "body": "East Grinstead's U13 girls claimed both the Cup and Plate titles at the annual Tony Smith Tournament, hosted by Surbiton. The club says it was a first, and shared the news on 21 December.",
+   "stat": "2",
+   "stat_label": "titles: Cup and Plate",
+   "source": "East Grinstead HC",
    "source_urls": [
-    "https://www.fih.hockey/events/fih-pro-league/news/great-britain-men-and-women-repeat-wins-over-france-and-china",
-    "https://www.greatbritainhockey.co.uk/latest/news/great-britain-name-squads-for-argentina-pro-league-opener"
+    "https://eghockey.co.uk/news/"
    ]
   },
   {
-   "tag": "GRASSROOTS · BOWDON",
-   "headline": "BOWDON RAISE £50K",
-   "body": "160 supporters raised £50,868 for Bowdon's new pitch, topped up by a £180,000 Pitch Together loan, and it's open for 2026/27. Olton & West Warwicks also raised £37,765 to resurface theirs.",
-   "stat": "£50.9K",
-   "stat_label": "raised by 160 Bowdon supporters",
-   "source": "Crowdfunder",
+   "kind": "feature",
+   "event_date": "2026-12-22",
+   "tag": "COUNTDOWN · PRO LEAGUE",
+   "headline": "GB WOMEN: 23 FEB IS NEXT",
+   "body": "GB women's next Pro League game is v India in Rourkela on 23 February, with Spain following on 24 and 27 February. June brings Belgium (12-13 June), the Netherlands (15-16), Australia (19-20) and Germany (26-27) as the season wraps up on 27 June.",
+   "stat": "23 FEB",
+   "stat_label": "GB women v India, 63 days away",
+   "source": "GB Hockey · Wikipedia",
    "source_urls": [
-    "https://www.crowdfunder.co.uk/stories/hockey-clubs-theres-a-new-way-to-fund-your-pitch"
+    "https://www.greatbritainhockey.co.uk/fih-hockey-pro-league/fih-hockey-pro-league-2026-27",
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Women's_FIH_Pro_League"
    ]
   },
   {
-   "tag": "SCOTTISH CUP · SCOTLAND",
-   "headline": "WILDCATS WIN A THRILLER",
-   "body": "Western Wildcats edged a seven-goal tie with Watsonians at Auchenhowie to reach the quarter-finals. Elsewhere, Hillhead beat Granite City Wanderers 9-0, with Matt Carder scoring three.",
-   "stat": "9-0",
-   "stat_label": "Hillhead v Granite City Wanderers",
-   "source": "Scottish Hockey",
+   "kind": "feature",
+   "event_date": "2026-12-22",
+   "tag": "EXPLAINER · PRO LEAGUE",
+   "headline": "ROAD TO LA 2028",
+   "body": "This season's Pro League has vital Olympic qualification for LA 2028 on the line. GB have already played in Argentina and still travel to India, Belgium, the Netherlands and Germany to chase it.",
+   "stat": "LA28",
+   "stat_label": "Olympic qualification up for grabs",
+   "source": "GB Hockey",
    "source_urls": [
-    "https://scottish-hockey.org.uk/some-highlights-from-scottish-cup-matches/"
+    "https://www.greatbritainhockey.co.uk/fih-hockey-pro-league/fih-hockey-pro-league-2026-27"
    ]
   },
   {
-   "tag": "EHL PREMIER DIVISION",
-   "headline": "OLD GEORGIANS HIT EIGHT",
-   "body": "Old Georgians beat Cardiff 8-1 in the Premier Division on 21 November. The same evening Wimbledon won 6-0 against Beeston and Surbiton won 5-0 at Reading.",
-   "stat": "8-1",
-   "stat_label": "Old Georgians v Cardiff",
-   "source": "Flashscore · England Hockey",
+   "kind": "feature",
+   "event_date": "2026-12-22",
+   "tag": "EXPLAINER · EHL BREAK",
+   "headline": "HOCKEY'S CHRISTMAS BREAK",
+   "body": "Adult hockey is off for Christmas: East Grinstead's round-up of 12-13 December called it the final Saturday of adult hockey in 2026. The EHL has a winter break between December and February.",
+   "stat": "BREAK",
+   "stat_label": "EHL winter pause, Dec to Feb",
+   "source": "East Grinstead HC · Wikipedia",
    "source_urls": [
-    "https://www.flashscore.co.uk/field-hockey/england/premier-division/",
-    "https://www.englandhockey.co.uk/media/news/ehl-premier-division-matchday-ten-round-up"
+    "https://eghockey.co.uk/news/",
+    "https://en.wikipedia.org/wiki/Men's_England_Hockey_League"
    ]
   },
   {
-   "tag": "SUPER 6S · WEYBRIDGE",
-   "headline": "SUPER 6S GOES TO WEYBRIDGE",
-   "body": "After 15 years at Wembley Arena, the Copper Box and Derby Arena, the 2027 Premier Division finals move to St George's College, Weybridge. Old Georgians will defend their men's title on home turf.",
-   "stat": "15",
-   "stat_label": "years of arena finals end",
-   "source": "The Hockey Paper",
+   "kind": "feature",
+   "event_date": "2026-12-22",
+   "tag": "FEATURE · PREMIER DIV",
+   "headline": "SURBITON'S PERFECT 16",
+   "body": "While the league rests, here's a benchmark: Surbiton's men won all 16 games of the 2025-26 Premier Division regular season. They finished on 48 points, 12 clear of Wimbledon.",
+   "stat": "16-0",
+   "stat_label": "Surbiton 2025-26 regular season",
+   "source": "Wikipedia",
    "source_urls": [
-    "https://www.thehockeypaper.co.uk/articles/2026/10/07/super-6s-2027-indoor-finals-weybridge"
+    "https://en.wikipedia.org/wiki/2025%E2%80%9326_Men's_England_Hockey_League_season"
    ]
   }
  ],
@@ -202,10 +212,7 @@
   "question": "Which story are you most hyped about? Comment 1–5",
   "follow": "Follow for the five biggest stories in British hockey, every day."
  },
- "caption": "Newbold's double and £50K for a new pitch 🏑 Today's top stories inside 👇\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🇬🇧 Fred Newbold's double helps GB beat France 4-2\n2️⃣ 🏟️ Bowdon supporters raise £50,868 for a new pitch\n3️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Western Wildcats edge a seven-goal Scottish Cup thriller\n4️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Old Georgians hit Cardiff for eight\n5️⃣ 🏑 Super 6s finals head to Weybridge\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #gbhockey #englandhockey #grassrootshockey",
- "verification_notes": "All five stories verified; none dropped. Story 1 (corrected): FIH match report says Newbold's first goal came in the 4th minute (not 5th), and his second was GB's fourth goal in the final minute. The first goal was not late, so I removed 'late' from the story headline, cover headline, caption and shortlist title. The match date is 11 Dec 2026 and the 4-2 score is confirmed. GB Hockey confirms Royden-Turner, Austin and Newbold were the three men aiming for first caps. Story 2: £50,868, 160 supporters, £180,000 Pitch Together loan, new pitch open for 2026/27 and Olton & West Warwicks' £37,765 all confirmed on Crowdfunder. In the shortlist note I removed the unsourced Shepton Mallet claim and the unconfirmed 17 Sep date. Story 3: Scottish Hockey round-up dated 9 Nov 2026 confirms Wildcats won the seven-goal tie with Watsonians at Auchenhowie and reached the quarter-finals (4-3 on the match narrative). It also confirms Hillhead 9-0 Granite City Wanderers with Matt Carder scoring three. Story 4: Old Georgians 8-1 Cardiff & Met on 21 Nov confirmed by England Hockey and Flashscore (Round 10). Wimbledon 6-0 Beeston is confirmed by Flashscore (21 Nov 18:00) and England Hockey. Surbiton 5-0 at Reading is confirmed by The Hockey Paper (24 Nov) and Flashscore's Reading v Surbiton listing for 21 Nov. I added the England Hockey round-up as a source. Story 5: The Hockey Paper confirms 15 years at Wembley Arena, the Copper Box Arena and Derby Arena, the move to St George's College, Weybridge, and Old Georgians defending on home turf. England Hockey lists the finals as 30-31 Jan 2027. The article is dated 7 Oct in its URL. Caption lines match the corrected facts. Freshness caveat: all stories are 3 to 15 weeks old.",
- "dry_run_logged": true,
- "wp_id": 55,
- "wp_link": "https://fieldhockeyinsider.co.uk/daily-five-22-december-2026/",
- "wp_feature": true
+ "caption": "East Grinstead's U13 girls just won Cup AND Plate at the Tony Smith Tournament 🏆\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🏆 East Grinstead U13 girls win Cup and Plate at Surbiton's Tony Smith Tournament\n2️⃣ 🇬🇧 GB women's next Pro League date: India, 23 Feb\n3️⃣ 🥇 Road to LA 2028: what the Pro League means for GB\n4️⃣ ❄️ Christmas break: adult league hockey pauses until 2027\n5️⃣ 🔥 Surbiton's perfect 16 from 16 last season\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #grassrootshockey #gbhockey #fihproleague",
+ "verification_notes": "Story 1 (EG U13s): Confirmed on eghockey.co.uk/news. The post 'Double Delight for EG at the Tony Smith Tournament!' says the U13 girls won both Cup and Plate for the first time at the annual tournament hosted by Surbiton HC. In the page listing, dates sit above headlines (the 5–6 Dec round-up is dated 7 Dec, for example). That puts the post at 21 Dec 2026, so event_date 2026-12-21 stands and the story is not stale. The source gives no tournament date, so the body doesn't claim one. I shortened 'annual Tony Smith Tournament' wording only; no facts changed. Story 2 (GB women countdown): CORRECTED. The 27 Feb match v Spain is real, but it is not GB women's next game. GB Hockey, FIH and Wikipedia all list GB women v India on 23 Feb in Rourkela, then Spain on 24 Feb, India on 26 Feb and Spain on 27 Feb. The headline, body, stat, stat_label, caption line and shortlist title are changed to 23 Feb. '67 days away' was the day count to 27 Feb; 22 Dec to 23 Feb is 63 days. The June dates check out: Belgium 12-13 June (Wavre), Netherlands 15-16 June, Australia 19-20 June (Wavre; body now says 19-20, not just 20), Germany 26-27 June. The season ends 27 June. Story 3 (Road to LA 2028): GB Hockey confirms the vital Olympic qualification wording and the five host countries. GB have already played the Argentina leg (women went 2-2 in Córdoba), so 'are heading to Argentina' was out of date and the body now says they have already played there. FIH also says the Pro League winners secure a ticket to LA28. Story 4 (Christmas break): Wikipedia confirms the men's EHL has a winter break between December and February. The East Grinstead round-up of 12-13 Dec calls it the final Saturday of adult hockey in 2026. That is East Grinstead's own wording, so the body now attributes it to the club's round-up. Indoor Super 6s (adult indoor) restart on 9-10 Jan 2027, so 'pauses until 2027' holds for outdoor league hockey. Story 5 (Surbiton 16-0): Wikipedia's 2025-26 Men's EHL Premier Division table shows Surbiton P16 W16, 48 pts, with Wimbledon second on 36 pts, so '12 clear' is correct. Surbiton did not win the title: Old Georgians beat Wimbledon 3-2 in the finals. The story correctly says 'regular season'. No story is stale: story 1 is a 21 Dec news item and the other four are features. Shortlist score totals were re-added and are correct.",
+ "wp_replace_id": 55
 }

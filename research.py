@@ -59,8 +59,8 @@ FRESHNESS (the most important rule)
   ({window}). event_date is when it HAPPENED, not when someone wrote about it: a 4 December match written up on
   20 December is a 4 December story and is NOT allowed.
 - A "feature" story is evergreen: a preview of an upcoming event, a countdown, an explainer, a profile, "on this day",
-  or a "what we know" round-up. Use at most 2 features a day, only when there isn't enough fresh news, and never
-  dress an old result up as new: if a feature mentions a past result, say when it happened.
+  or a "what we know" round-up. Use every genuine fresh news story you find first, then fill the remaining slots
+  with features. Never dress an old result up as new: if a feature mentions a past result, say when it happened.
 - Quiet days (e.g. the Christmas break) are normal: fill them with good features (fixtures to look forward to,
   countdowns, explainers), not with old results.
 
@@ -73,8 +73,9 @@ STEPS
    farewell, giant-killing), freshness (hours old; anything before {cutoff} scores 0 and cannot be news),
    shareability (would a player send it to their team chat or a club repost it?), visual_hook (a big number or
    score that can headline a slide).
-3. Pick the 5 with the highest total, keeping the grassroots slot, at most 2 features and at most 3 stories
-   from one competition. Put a fresh news story first: it is the cover.
+3. Pick the 5 with the highest total: every fresh news story that is worth running comes before any feature.
+   Keep the grassroots slot and at most 3 stories from one competition. Put a fresh news story first (it is the
+   cover) unless there is none, in which case lead with the strongest feature.
 4. NEVER repeat a story or topic covered in the last 14 days unless there is a genuinely new development since
    (then say what is new). Already covered, with dates: {history}
 5. Every fact (scores, names, money, dates) must come from a page you actually read. If unsure, leave it out.
@@ -152,8 +153,6 @@ def stale_or_invalid(stories, cutoff):
             continue
         if d < cutoff:
             problems.append(f"'{s.get('headline')}' is from {d.isoformat()}, older than {cutoff.isoformat()}")
-    if features > 2:
-        problems.append(f"{features} features; the most allowed is 2")
     return problems
 
 
@@ -189,5 +188,5 @@ def research(today_label, history):
             return checked
         print(f"Attempt {attempt + 1} rejected:", *problems, sep="\n - ")
         feedback = ("\n\nYOUR PREVIOUS ATTEMPT WAS REJECTED for these reasons, so replace those stories with fresh "
-                    "news (or honest features, max 2) and keep everything else that was fine:\n- " + "\n- ".join(problems))
+                    "news or honest features (5 stories in total) and keep everything else that was fine:\n- " + "\n- ".join(problems))
     raise RuntimeError("Could not build a fresh, verified Daily Five today: " + "; ".join(problems))

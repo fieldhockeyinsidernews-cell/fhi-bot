@@ -1,0 +1,219 @@
+{
+ "date_label": "WED 23 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "Scotland and Wales share EuroChamps27 pools",
+   "why": "Feature, new angle on London 2027: Scotland v Wales in both men's and women's pools",
+   "scores": {
+    "reach": 8,
+    "emotion": 7,
+    "freshness": 6,
+    "shareability": 9,
+    "visual_hook": 7
+   },
+   "total": 37,
+   "picked": true
+  },
+  {
+   "title": "Scottish women's indoor season: seven sides",
+   "why": "Feature explainer from Scottish Hockey (4 Dec), grassroots-to-national flavour",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 5,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 27,
+   "picked": true
+  },
+  {
+   "title": "England age-group squads 2026/27",
+   "why": "Feature linking club and school hockey to England pathway",
+   "scores": {
+    "reach": 6,
+    "emotion": 6,
+    "freshness": 5,
+    "shareability": 7,
+    "visual_hook": 5
+   },
+   "total": 29,
+   "picked": true
+  },
+  {
+   "title": "GB's eight-game Pro League June block",
+   "why": "Preview with Olympic qualification at stake, 12-27 June",
+   "scores": {
+    "reach": 7,
+    "emotion": 5,
+    "freshness": 6,
+    "shareability": 6,
+    "visual_hook": 8
+   },
+   "total": 32,
+   "picked": true
+  },
+  {
+   "title": "Wales men: 15th at the World Cup, Euros next",
+   "why": "Feature with a clear look-ahead to EuroHockey in England (new head coach needed after Danny Newcombe's exit)",
+   "scores": {
+    "reach": 6,
+    "emotion": 6,
+    "freshness": 5,
+    "shareability": 6,
+    "visual_hook": 7
+   },
+   "total": 30,
+   "picked": true
+  },
+  {
+   "title": "Super 6s finals move to Weybridge",
+   "why": "Already covered on 22 Dec, no new development",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 0,
+    "shareability": 5,
+    "visual_hook": 5
+   },
+   "total": 21,
+   "picked": false
+  },
+  {
+   "title": "GB women's Pro League results in Argentina",
+   "why": "Already covered 20 Dec and 22 Dec; results from 8-13 Dec",
+   "scores": {
+    "reach": 7,
+    "emotion": 5,
+    "freshness": 0,
+    "shareability": 5,
+    "visual_hook": 6
+   },
+   "total": 23,
+   "picked": false
+  },
+  {
+   "title": "East Grinstead weekend round-up 12-13 Dec",
+   "why": "Old results, not news; club milestone angle already used",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 0,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 13,
+   "picked": false
+  },
+  {
+   "title": "Spain v Belgium and Netherlands v Germany Pro League (22 Dec)",
+   "why": "No British involvement",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 10,
+    "shareability": 2,
+    "visual_hook": 3
+   },
+   "total": 21,
+   "picked": false
+  },
+  {
+   "title": "Scottish Hockey 2026-31 strategy",
+   "why": "Announced 16 March 2026, old, low shareability",
+   "scores": {
+    "reach": 4,
+    "emotion": 3,
+    "freshness": 0,
+    "shareability": 3,
+    "visual_hook": 3
+   },
+   "total": 13,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY FIVE",
+  "headline": "SCOTLAND MEET WALES IN LONDON",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "kind": "feature",
+   "event_date": "2026-09-04",
+   "tag": "PREVIEW · EUROCHAMPS27",
+   "headline": "SCOTLAND v WALES, TWICE",
+   "body": "EuroHockey's pools for London 2027 put Scotland and Wales together: Pool D with Italy in the men's event, Pool C with Ukraine in the women's. It all runs from 28 July to 8 August 2027.",
+   "stat": "2",
+   "stat_label": "Scotland v Wales pool games",
+   "source": "EuroHockey · England Hockey",
+   "source_urls": [
+    "https://eurohockey.org/venues-announced-for-eurohockey-championships-2027-2",
+    "https://www.englandhockey.co.uk/international/eurochamps27"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-04",
+   "tag": "FEATURE · SCOTTISH INDOORS",
+   "headline": "SCOTLAND GOES INDOOR",
+   "body": "The women's indoor Division 1 season started in early December with seven sides after Uddingston's late withdrawal, so no automatic relegation: the bottom side goes into a play-off. Watsonians defend the title, with Clydesdale, GHK, Inverleith and Wildcats among the chasers.",
+   "stat": "7",
+   "stat_label": "Sides after Uddingston's exit",
+   "source": "Scottish Hockey",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/the-start-of-the-indoor-season-this-weekend/"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-11-17",
+   "tag": "FEATURE · ENGLAND PATHWAY",
+   "headline": "FROM CLUB TO ENGLAND",
+   "body": "England Hockey picked its 2026/27 age-group squads via the Talent Academy Cup, past involvement and open nominations. Clubs from Bowdon to Surbiton feature, and final squads are confirmed in January 2027.",
+   "stat": "JAN",
+   "stat_label": "Final age-group squads confirmed",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/media/news/england-age-group-squad-announcement-2026-27"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-11-09",
+   "tag": "PREVIEW · PRO LEAGUE JUNE",
+   "headline": "GB'S JUNE MARATHON",
+   "body": "GB's men and women each play eight Pro League games between 12 and 27 June 2027, two apiece against Belgium, the Netherlands, Australia and Germany. The 2026-27 Pro League winners earn direct qualification for LA28.",
+   "stat": "8",
+   "stat_label": "GB games each in June block",
+   "source": "Great Britain Hockey · FIH",
+   "source_urls": [
+    "https://www.greatbritainhockey.co.uk/fih-hockey-pro-league/fih-hockey-pro-league-2026-27",
+    "https://www.fih.hockey/events/fih-pro-league/news/one-month-to-go-the-fih-hockey-pro-league-returns-for-another-thrilling-season"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-08-28",
+   "tag": "FEATURE · WALES MEN",
+   "headline": "WALES: WHAT'S NEXT?",
+   "body": "Wales men ended their second World Cup 15th, beating Malaysia 2-1 in a shootout after a 2-2 draw in Wavre on 28 August 2026. Head coach Danny Newcombe has since stepped away, so Wales are looking for a new coach ahead of EuroHockey in England next summer.",
+   "stat": "15th",
+   "stat_label": "Wales' World Cup finish, Aug 2026",
+   "source": "BBC Sport · Hockey Wales",
+   "source_urls": [
+    "https://sports.yahoo.com/articles/wales-beat-malaysia-finish-15th-113430039.html",
+    "https://www.hockeywales.org.uk/post/senior-men-leave-world-cup-with-heads-held-high",
+    "https://www.hockeywales.org.uk/post/danny-newcombe-to-step-away-from-wales-men-s-programme"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY FIVE",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "caption": "Scotland v Wales, twice: the EuroChamps27 pools put the home nations together 🏴󠁧󠁢󠁳󠁣󠁴󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿\nToday's hockey news in 5 slides 🏑👇\n1️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿 Scotland and Wales share a pool at EuroChamps27\n2️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish women's indoor season: seven sides, no automatic relegation\n3️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England age-group squads: club hockey to England pathway\n4️⃣ 🇬🇧 GB's eight-game Pro League June block\n5️⃣ 🏴󠁧󠁢󠁷󠁬󠁳󠁿 Wales men: 15th at the World Cup, new coach and Euros next\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #eurochamps27 #scottishhockey #hockeywales",
+ "verification_notes": "No story dropped. All five are 'feature' stories, so the 22 December staleness rule does not apply. Several are older than the 'Daily Five' framing suggests. Story 1 (EuroChamps27 pools): Pools, teams and dates checked against EuroHockey, England Hockey, Hockey Wales and Wikipedia. Men's Pool D is Scotland, Wales and Italy. Women's Pool C is Scotland, Wales and Ukraine. The event runs 28 Jul-8 Aug 2027. There is one Scotland v Wales game in each event, so the stat of 2 is right. CORRECTED event_date from 2026-12-23 to 2026-09-04: the pools were announced on 4 Sept 2026, after the World Cup. I confirmed that date from Wikipedia and Hockey Wales coverage, not from the EuroHockey page itself, which is undated. The caption line 'your pools are out' implied fresh news, so I reworded it. Story 2 (Scottish indoors): The Scottish Hockey article is dated 4 Dec 2026. CORRECTED body: the 'seven sides after Uddingston's late withdrawal, no automatic relegation' point comes from the women's league paragraph. I inferred that from context and the men's Division 1 results, because the article text I could see is fragmentary. The men's Division 1 has at least nine sides in the early results. Watsonians are the defending WOMEN'S champions, as they won the 2026 women's final. The men's defending champions are Grove Menzieshill, who beat Inverleith in the 2026 final. The draft wrongly said it was the men's season, that Watsonians defended the men's title, and that Menzieshill, Inverleith and Wildcats were in the mix for that title. The bottom side plays off against the second-tier runners-up. I also changed the shortlist title and caption line to say 'women's'. Please re-check the full article text before publishing. Story 3 (England age groups): Verified. The selection routes, Bowdon and Surbiton clubs, and final squads confirmed in January 2027 match the England Hockey page. The Hockey Paper coverage is dated 17 Nov 2026, so event_date 2026-11-17 is correct. Story 4 (GB Pro League): The GB fixture list shows 8 games each for men and women between 12 and 27 June. Each side plays two against Belgium, the Netherlands, Australia and Germany, so the headline, stat and caption are correct. 'Olympic qualification is on the line' was loose. Per FIH, the 2026-27 winners secure direct LA28 qualification, so I reworded the body to say that. The GB page is undated. I changed event_date to 2026-11-09, the date of the earliest dated source I found (the FIH 'one month to go' article listing the June blocks). The schedule may have been announced earlier, which I could not confirm, and I had no search capacity left to check. Story 5 (Wales men): 15th place, the shootout win over Malaysia in Wavre, and 28 Aug 2026 are confirmed by BBC, FIH, Hockey Wales and Olympics.com. The match finished 2-2, with a 2-1 shootout. It is Wales' second World Cup, after 11th in 2023. CORRECTED: the draft said 'Next up for Danny Newcombe's side is EuroHockey'. Hockey Wales announced shortly after the World Cup that Newcombe is stepping away from the programme. It is now advertising for a new Senior Men head coach, with the 2027 EuroHockey Championship ahead. I rewrote the body and the caption line, and added the Hockey Wales sources."
+}

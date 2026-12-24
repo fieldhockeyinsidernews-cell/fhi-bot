@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hockey Word | Field Hockey Insider</title>
+<style>
+ @font-face{font-family:Anton;src:url(https://cdn.jsdelivr.net/npm/@fontsource/anton@5.3.1/files/anton-latin-400-normal.woff2) format('woff2')}
+ @font-face{font-family:Inter;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/inter@5.3.2/files/inter-latin-700-normal.woff2) format('woff2')}
+ @font-face{font-family:Inter;font-weight:900;src:url(https://cdn.jsdelivr.net/npm/@fontsource/inter@5.3.2/files/inter-latin-900-normal.woff2) format('woff2')}
+ :root{--ink:#0A0F1C;--navy:#111A2E;--turf:#1F5BFF;--ball:#D4FF3F;--muted:#9AA3B8;--miss:#2A3654}
+ html,body{margin:0;background:var(--ink);color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+ .wrap{max-width:480px;margin:0 auto;padding:14px 10px 24px}
+ .top{display:flex;justify-content:space-between;align-items:flex-end;margin:0 4px 14px}
+ .brand{font-weight:900;font-size:11px;letter-spacing:.3em;color:var(--muted)}
+ h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;margin:4px 0 0}
+ .streak{font-size:12px;color:var(--muted);text-align:right}
+ .streak b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;color:var(--ball)}
+ .how{font-size:13px;color:var(--muted);margin:0 4px 12px;line-height:1.5}
+ .k1,.k2,.k3{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 6px}
+ .k1{background:var(--ball)} .k2{background:var(--turf)} .k3{background:var(--miss)}
+ .grid{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(330px,88vw);margin:0 auto 16px}
+ .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+ .row.shake{animation:sh .35s}
+ @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+ .t{aspect-ratio:1;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:32px;border:2px solid var(--miss);border-radius:10px;background:var(--navy);text-transform:uppercase;transition:transform .25s}
+ .t.f{border-color:var(--muted)}
+ .t.g{background:var(--ball);border-color:var(--ball);color:var(--ink)}
+ .t.y{background:var(--turf);border-color:var(--turf)}
+ .t.n{background:var(--miss);border-color:var(--miss);color:var(--muted)}
+ .t.flip{transform:rotateX(90deg)}
+ .msg{text-align:center;min-height:24px;font-weight:700;margin:-4px 0 10px}
+ .kb{display:flex;flex-direction:column;gap:7px}
+ .kr{display:flex;gap:5px;justify-content:center}
+ .kb button{flex:1;max-width:44px;height:54px;border:0;border-radius:8px;background:#26324F;color:#fff;font:900 15px Inter,sans-serif;cursor:pointer;padding:0}
+ .kb button.wide{max-width:68px;flex:1.5;font-size:12px}
+ .kb button.g{background:var(--ball);color:var(--ink)} .kb button.y{background:var(--turf)} .kb button.n{background:#151D30;color:#566079}
+ .end{display:none;background:var(--navy);border-radius:14px;padding:16px;margin:0 4px 14px;text-align:center}
+ .end.on{display:block}
+ .end .w{font-family:Anton,Impact,sans-serif;font-size:38px;color:var(--ball);letter-spacing:.06em}
+ .end p{margin:6px 0 12px;color:#DCE1EC;font-size:14px;line-height:1.5}
+ .end .next{color:var(--muted);font-size:12px;margin-bottom:12px}
+ .end button{font:900 15px Inter,sans-serif;letter-spacing:.06em;border:0;border-radius:999px;padding:12px 26px;background:var(--ball);color:var(--ink);cursor:pointer}
+ .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:16px}
+ .foot a{color:var(--ball);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div><div class="brand">FIELD HOCKEY INSIDER</div><h1>HOCKEY WORD</h1></div>
+  <div class="streak">STREAK<b id="streak">0</b></div>
+ </div>
+ <p class="how">Guess today's 5-letter hockey word in 6 tries.<span class="k1"></span>right spot<span class="k2"></span>in the word<span class="k3"></span>not in it</p>
+ <div class="end" id="end">
+  <div class="w" id="ew"></div>
+  <p id="ep"></p>
+  <div class="next" id="next"></div>
+  <button id="share">SHARE RESULT</button>
+ </div>
+ <div class="grid" id="grid"></div>
+ <div class="msg" id="msg"></div>
+ <div class="kb" id="kb"></div>
+ <div class="foot">A new word every day at midnight.<br>Follow <a href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">@fieldhockeyinsider</a> for the Daily Five</div>
+</div>
+<script>
+(() => {
+ // Each word with what it means in hockey (shown once the game is over).
+ const WORDS = [
+  ["STICK", "Every hockey stick has a flat face on its left side and a rounded back. Only the flat side (and the edges) can be used to play the ball."],
+  ["FLICK", "A flick lifts the ball with a pushing wrist action, with no backswing. The drag flick from a penalty corner is the most feared shot in the game."],
+  ["DRIVE", "A drive is a hard hit with a full swing: the go-to for long passes and shots from the top of the circle."],
+  ["SCOOP", "A scoop gets the stick face under the ball and shovels it into the air, often to clear a crowded area."],
+  ["PITCH", "A full-size hockey pitch is 91.4m long and 55m wide, the same as 100 by 60 yards."],
+  ["ASTRO", "\"Astro\" is what UK players call an artificial turf pitch. Almost all hockey is now played on one."],
+  ["DODGE", "A dodge takes the ball past a defender: the Indian dribble, the spin and the 3D lift are all dodges."],
+  ["LUNGE", "A lunge is a stretching tackle with the stick held out at full reach, often with one hand."],
+  ["BLOCK", "A block tackle lays the stick flat along the ground to stop the ball dead."],
+  ["PRESS", "The press is a team's plan for winning the ball back high up the pitch, closing down passing lanes together."],
+  ["SWEEP", "A sweep is a hit with the stick swept low along the ground: great for crosses and for the penalty corner injection."],
+  ["TRAPS", "Trapping is stopping an incoming pass dead on the stick so you're ready to play."],
+  ["INNER", "Inner (inside forward) is an attacking position between the centre forward and the wing."],
+  ["SHOOT", "Goals only count when the ball is played by an attacker inside the shooting circle (the D)."],
+  ["SCORE", "Top-level hockey is four quarters of 15 minutes, so there's plenty of time to change the score."],
+  ["GLOVE", "Outfield players often wear a protective glove on the left hand. Keepers wear big hand protectors on both."],
+  ["SHORT", "\"Short corner\" is the everyday name for a penalty corner, awarded mainly for defending fouls inside the circle."],
+  ["BULLY", "The bully restarts play after some stoppages: two players tap sticks over the ball, then play on."],
+  ["FIELD", "In most countries it's just \"hockey\". \"Field hockey\" is used where ice hockey is the bigger sport."],
+  ["HACKS", "Hacking means hitting an opponent's stick instead of the ball. It's a foul."],
+  ["VIDEO", "At top level each team can use a video referral to challenge an umpire's decision."],
+  ["FEINT", "A feint (or dummy) sells a defender the wrong way before you go the other."],
+  ["SKILL", "Hockey skills are practised for years: the reverse stick and aerials are among the hardest to master."],
+  ["SQUAD", "International tournament squads are usually 16 or 18 players, with rolling substitutions throughout."],
+  ["CARDS", "Hockey uses green, yellow and red cards: two temporary suspensions and one permanent."],
+  ["CROSS", "A cross sends the ball across the face of goal for a team-mate to deflect in."],
+  ["CLUBS", "Club hockey is the heart of the game in Britain, with juniors, veterans and mixed teams at the same club."],
+  ["SAVES", "Keepers can use their whole body, including kickers and pads, to make saves inside their circle."],
+  ["KICKS", "Only the goalkeeper may play the ball with the feet, and only inside their own circle."],
+  ["GOALS", "A hockey goal is 3.66m wide and 2.14m high, with a backboard along the bottom."],
+  ["DRAGS", "Drag flickers specialise in penalty corners, slinging the ball goalwards at well over 100 km/h."],
+  ["BOARD", "The backboard along the bottom of the goal makes the famous \"thwack\" when a low shot goes in."],
+  ["EDGES", "Reverse edge shots, struck with the edge of the stick, have become a favourite of modern strikers."],
+  ["BENCH", "Hockey has rolling substitutions: players come on and off the bench as often as the coach likes."],
+  ["WINGS", "Wingers stay wide to stretch the defence and deliver the ball into the circle."],
+  ["LINKS", "Link players connect defence and attack in midfield, and usually cover the most distance."],
+  ["CHIPS", "A chip lifts the ball over a stick or a keeper. It's a skill fans love."],
+  ["MARKS", "Man-marking means sticking tight to one opponent so they never get the ball cleanly."],
+  ["AWAYS", "Away days: travelling to opponents' pitches across the country is a big part of club league life."]
+ ];
+ const START = Date.UTC(2026, 11, 24); // Hockey Word #1: Christmas Eve 2026
+ const dayNo = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4 - START) / 864e5);
+ // Shuffle once with a fixed seed so the order isn't alphabetical, then cycle through it.
+ const order = WORDS.map((_, i) => i);
+ let seed = 20261225;
+ for (let i = order.length - 1; i > 0; i--) { seed = (seed * 1103515245 + 12345) % 2147483648; const j = seed % (i + 1); [order[i], order[j]] = [order[j], order[i]]; }
+ const [ANSWER, MEANING] = WORDS[order[((dayNo % WORDS.length) + WORDS.length) % WORDS.length]];
+ const KEY = 'fhi_word_' + dayNo;
+
+ const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+ };
+ let guesses = store.get(KEY, []), cur = '', over = false;
+ const stats = store.get('fhi_word_stats', {streak: 0, last: null, played: 0, won: 0});
+ const $ = id => document.getElementById(id);
+ $('streak').textContent = stats.streak;
+
+ const grid = $('grid');
+ for (let r = 0; r < 6; r++) {
+  const row = document.createElement('div'); row.className = 'row';
+  for (let c = 0; c < 5; c++) { const t = document.createElement('div'); t.className = 't'; row.appendChild(t); }
+  grid.appendChild(row);
+ }
+ const rows = [...grid.children];
+ const kb = $('kb'), keys = {};
+ ['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-'].forEach(line => {
+  const kr = document.createElement('div'); kr.className = 'kr';
+  for (const ch of line) {
+   const b = document.createElement('button');
+   if (ch === '+') { b.textContent = 'ENTER'; b.className = 'wide'; b.onclick = submit; }
+   else if (ch === '-') { b.textContent = '⌫'; b.className = 'wide'; b.setAttribute('aria-label', 'Delete'); b.onclick = del; }
+   else { b.textContent = ch; b.onclick = () => type(ch); keys[ch] = b; }
+   kr.appendChild(b);
+  }
+  kb.appendChild(kr);
+ });
+
+ function score(g) {
+  const res = Array(5).fill('n'), left = {};
+  for (let i = 0; i < 5; i++) if (g[i] === ANSWER[i]) res[i] = 'g'; else left[ANSWER[i]] = (left[ANSWER[i]] || 0) + 1;
+  for (let i = 0; i < 5; i++) if (res[i] !== 'g' && left[g[i]]) { res[i] = 'y'; left[g[i]]--; }
+  return res;
+ }
+ const rank = {n: 1, y: 2, g: 3};
+ function paint(r, g, animate) {
+  const res = score(g);
+  [...rows[r].children].forEach((t, i) => {
+   const done = () => {
+    t.textContent = g[i]; t.className = 't ' + res[i];
+    const k = keys[g[i]], was = k.dataset.s;
+    if (!was || rank[res[i]] > rank[was]) { k.dataset.s = res[i]; k.className = res[i]; }
+   };
+   if (animate) { setTimeout(() => { t.classList.add('flip'); setTimeout(() => { done(); t.classList.remove('flip'); }, 200); }, i * 220); }
+   else done();
+  });
+  return res;
+ }
+ function drawCur() {
+  const r = guesses.length; if (r > 5) return;
+  [...rows[r].children].forEach((t, i) => { t.textContent = cur[i] || ''; t.className = 't' + (cur[i] ? ' f' : ''); });
+ }
+ function type(ch) { if (!over && cur.length < 5) { cur += ch; drawCur(); } }
+ function del() { if (!over) { cur = cur.slice(0, -1); drawCur(); } }
+ function say(t, ms) { $('msg').textContent = t; if (ms) setTimeout(() => { if ($('msg').textContent === t) $('msg').textContent = ''; }, ms); }
+ function submit() {
+  if (over) return;
+  if (cur.length < 5) { say('Five letters, please', 1400); const r = rows[guesses.length]; r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); return; }
+  guesses.push(cur); store.set(KEY, guesses);
+  const res = paint(guesses.length - 1, cur, true); cur = '';
+  const won = res.every(x => x === 'g');
+  if (won || guesses.length === 6) setTimeout(() => finish(won, true), 1300);
+ }
+ function finish(won, fresh) {
+  over = true;
+  if (fresh) {
+   stats.played++; if (won) stats.won++;
+   stats.streak = won ? (stats.last === dayNo - 1 ? stats.streak + 1 : 1) : 0;
+   stats.last = won ? dayNo : stats.last;
+   store.set('fhi_word_stats', stats); $('streak').textContent = stats.streak;
+  }
+  const praise = ['Unreal! 🔥', 'Brilliant 👏', 'Great stuff', 'Nice one', 'Solid', 'Phew! Just in time'];
+  say(won ? praise[guesses.length - 1] : 'Not today! Same time tomorrow?');
+  $('ew').textContent = ANSWER; $('ep').textContent = MEANING; $('end').classList.add('on');
+  tick(); setInterval(tick, 1000);
+ }
+ function tick() {
+  const n = new Date(), m = new Date(n); m.setHours(24, 0, 0, 0);
+  const s = Math.floor((m - n) / 1000);
+  $('next').textContent = `Next word in ${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+ }
+ $('share').onclick = async () => {
+  const won = guesses[guesses.length - 1] === ANSWER;
+  const em = {g: '🟩', y: '🟦', n: '⬛'};
+  const txt = `Hockey Word #${dayNo + 1} ${won ? guesses.length : 'X'}/6 🏑\n` + guesses.map(g => score(g).map(x => em[x]).join('')).join('\n') + `\nfieldhockeyinsider.co.uk @fieldhockeyinsider`;
+  try { if (navigator.share) await navigator.share({text: txt}); else { await navigator.clipboard.writeText(txt); $('share').textContent = 'COPIED ✓'; } } catch (e) {}
+ };
+ document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Enter') submit(); else if (e.key === 'Backspace') del();
+  else if (/^[a-z]$/i.test(e.key)) type(e.key.toUpperCase());
+ });
+
+ // Restore today's game if already started
+ guesses.forEach((g, r) => paint(r, g, false));
+ if (guesses.length && (guesses[guesses.length - 1] === ANSWER || guesses.length === 6)) finish(guesses[guesses.length - 1] === ANSWER, false);
+})();
+</script>
+</body>
+</html>

@@ -158,15 +158,18 @@ def post_article(path):
 
     JSON keys: title, slug, category, tags, status, excerpt, content (HTML); optional feature.jpg next to it
     (same name with .jpg). Posting again updates the same article instead of adding another.
+    Add "type": "page" to publish a standalone website page (e.g. a directory) instead of a post.
     """
     path = pathlib.Path(path)
     a = json.loads(path.read_text())
     api, s = _api()
     image = path.with_suffix(".jpg")
+    kind = "pages" if a.get("type") == "page" else "posts"
     body = {"title": a["title"], "slug": a["slug"], "content": a["content"], "excerpt": a.get("excerpt", ""),
-            "status": a.get("status") or os.environ.get("WP_STATUS") or "publish",
-            "categories": [_term(api, s, "categories", a.get("category", "Opinion"))],
-            "tags": [_term(api, s, "tags", t) for t in a.get("tags", [])]}
+            "status": a.get("status") or os.environ.get("WP_STATUS") or "publish"}
+    if kind == "posts":  # pages have no categories or tags
+        body["categories"] = [_term(api, s, "categories", a.get("category", "Opinion"))]
+        body["tags"] = [_term(api, s, "tags", t) for t in a.get("tags", [])]
     if image.exists():
         r = s.post(f"{api}/media", data=image.read_bytes(), timeout=120, headers={
             "Content-Disposition": f'attachment; filename="{a["slug"]}.jpg"', "Content-Type": "image/jpeg"})
@@ -174,13 +177,13 @@ def post_article(path):
         mid = r.json()["id"]
         s.post(f"{api}/media/{mid}", json={"alt_text": a["title"]}, timeout=30)
         body["featured_media"] = mid
-    target = f"{api}/posts/{a['wp_id']}" if a.get("wp_id") else f"{api}/posts"
+    target = f"{api}/{kind}/{a['wp_id']}" if a.get("wp_id") else f"{api}/{kind}"
     r = s.post(target, json=body, timeout=60)
     r.raise_for_status()
     p = r.json()
     a["wp_id"], a["wp_link"] = p["id"], p["link"]
     path.write_text(json.dumps(a, ensure_ascii=False, indent=1))
-    print("Article:", p["status"], p["link"])
+    print("Page:" if kind == "pages" else "Article:", p["status"], p["link"])
     return p["link"]
 
 

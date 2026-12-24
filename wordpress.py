@@ -170,9 +170,12 @@ def post_article(path):
     if kind == "posts":  # pages have no categories or tags
         body["categories"] = [_term(api, s, "categories", a.get("category", "Opinion"))]
         body["tags"] = [_term(api, s, "tags", t) for t in a.get("tags", [])]
+    # An image named exactly like the page steals its web address (page ends up as /slug-2/), so move any such image aside.
+    for m in s.get(f"{api}/media", params={"slug": a["slug"]}, timeout=30).json() or []:
+        s.post(f"{api}/media/{m['id']}", json={"slug": f"{a['slug']}-image-{m['id']}"}, timeout=30)
     if image.exists():
         r = s.post(f"{api}/media", data=image.read_bytes(), timeout=120, headers={
-            "Content-Disposition": f'attachment; filename="{a["slug"]}.jpg"', "Content-Type": "image/jpeg"})
+            "Content-Disposition": f'attachment; filename="{a["slug"]}-image.jpg"', "Content-Type": "image/jpeg"})
         r.raise_for_status()
         mid = r.json()["id"]
         s.post(f"{api}/media/{mid}", json={"alt_text": a["title"]}, timeout=30)

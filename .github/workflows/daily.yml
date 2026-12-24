@@ -57,7 +57,7 @@ jobs:
         run: |
           git config user.name "fhi-bot"
           git config user.email "fhi-bot@users.noreply.github.com"
-          git add docs
+          git add docs handles.json
           git diff --cached --quiet || git commit -m "Daily Five $(date -u +%F)"
           git push
 
@@ -76,6 +76,6 @@ jobs:
 
       - name: Save history
         run: |
-          git add history.json docs
+          git add history.json docs handles.json
           git diff --cached --quiet || git commit -m "Published $(date -u +%F)"
           git push

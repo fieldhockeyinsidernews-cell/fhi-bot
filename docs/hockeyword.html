@@ -35,6 +35,10 @@
  .kb button{flex:1;max-width:44px;height:54px;border:0;border-radius:8px;background:#26324F;color:#fff;font:900 15px Inter,sans-serif;cursor:pointer;padding:0}
  .kb button.wide{max-width:68px;flex:1.5;font-size:12px}
  .kb button.g{background:var(--ball);color:var(--ink)} .kb button.y{background:var(--turf)} .kb button.n{background:#151D30;color:#566079}
+ .hintbar{text-align:center;margin:-2px 0 12px}
+ .hintbar button{font:900 13px Inter,sans-serif;letter-spacing:.08em;border:2px solid var(--ball);background:transparent;color:var(--ball);border-radius:999px;padding:8px 18px;cursor:pointer}
+ .hintbar .clue{display:none;background:var(--navy);border-radius:12px;padding:10px 14px;margin:0 4px;font-weight:700;color:#fff}
+ .hintbar.on button{display:none} .hintbar.on .clue{display:block}
  .end{display:none;background:var(--navy);border-radius:14px;padding:16px;margin:0 4px 14px;text-align:center}
  .end.on{display:block}
  .end .w{font-family:Anton,Impact,sans-serif;font-size:38px;color:var(--ball);letter-spacing:.06em}
@@ -58,6 +62,7 @@
   <div class="next" id="next"></div>
   <button id="share">SHARE RESULT</button>
  </div>
+ <div class="hintbar" id="hb"><button id="hint">💡 HINT</button><div class="clue" id="clue"></div></div>
  <div class="grid" id="grid"></div>
  <div class="msg" id="msg"></div>
  <div class="kb" id="kb"></div>
@@ -107,6 +112,7 @@
   ["MARKS", "Man-marking means sticking tight to one opponent so they never get the ball cleanly."],
   ["AWAYS", "Away days: travelling to opponents' pitches across the country is a big part of club league life."]
  ];
+ const HINTS = {"STICK": "You can't play without one", "FLICK": "Lifts the ball with no backswing", "DRIVE": "A hard hit with a full swing", "SCOOP": "Shovel the ball into the air", "PITCH": "Where the game is played", "ASTRO": "UK players' name for the playing surface", "DODGE": "Take the ball past a defender", "LUNGE": "A stretching, full-reach tackle", "BLOCK": "Stick flat on the ground to stop the ball", "PRESS": "Win the ball back high up the pitch", "SWEEP": "A low hit, great for crosses", "TRAPS": "Stops the ball dead on the stick (plural)", "INNER": "An attacking position", "SHOOT": "What you do in the D", "SCORE": "What the scoreboard shows", "GLOVE": "Protects your hand", "SHORT": "____ corner", "BULLY": "A ____-off restarts play", "FIELD": "____ hockey (not ice)", "HACKS": "Fouls against an opponent's stick (plural)", "VIDEO": "____ referral", "FEINT": "Another word for a dummy", "SKILL": "Practised for years to master", "SQUAD": "The players picked for a tournament", "CARDS": "Green, yellow and red", "CROSS": "Ball across the face of goal", "CLUBS": "Where most of us play our hockey", "SAVES": "What keepers make", "KICKS": "Only the keeper can do these", "GOALS": "3.66m wide, 2.14m high (plural)", "DRAGS": "____ flicks win short corners (plural)", "BOARD": "Makes the thwack at the bottom of the goal", "EDGES": "Reverse ____ shots", "BENCH": "Where the subs sit", "WINGS": "Wide attackers play on the ____", "LINKS": "Midfield connectors (plural)", "CHIPS": "Little lifts over the keeper (plural)", "MARKS": "Man-____ing", "AWAYS": "Trips to other clubs' pitches (plural)"};
  const START = Date.UTC(2026, 11, 24); // Hockey Word #1: Christmas Eve 2026
  const dayNo = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4 - START) / 864e5);
  // Shuffle once with a fixed seed so the order isn't alphabetical, then cycle through it.
@@ -120,10 +126,13 @@
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
  };
- let guesses = store.get(KEY, []), cur = '', over = false;
+ let guesses = store.get(KEY, []), cur = '', over = false, hinted = store.get(KEY + '_hint', false);
  const stats = store.get('fhi_word_stats', {streak: 0, last: null, played: 0, won: 0});
  const $ = id => document.getElementById(id);
  $('streak').textContent = stats.streak;
+ const showHint = () => { $('clue').textContent = '💡 ' + HINTS[ANSWER]; $('hb').classList.add('on'); };
+ if (hinted) showHint();
+ $('hint').onclick = () => { hinted = true; store.set(KEY + '_hint', true); showHint(); };
 
  const grid = $('grid');
  for (let r = 0; r < 6; r++) {
@@ -201,7 +210,7 @@
  $('share').onclick = async () => {
   const won = guesses[guesses.length - 1] === ANSWER;
   const em = {g: '🟩', y: '🟦', n: '⬛'};
-  const txt = `Hockey Word #${dayNo + 1} ${won ? guesses.length : 'X'}/6 🏑\n` + guesses.map(g => score(g).map(x => em[x]).join('')).join('\n') + `\nfieldhockeyinsider.co.uk @fieldhockeyinsider`;
+  const txt = `Hockey Word #${dayNo + 1} ${won ? guesses.length : 'X'}/6 🏑${hinted ? ' 💡' : ''}\n` + guesses.map(g => score(g).map(x => em[x]).join('')).join('\n') + `\nfieldhockeyinsider.co.uk @fieldhockeyinsider`;
   try { if (navigator.share) await navigator.share({text: txt}); else { await navigator.clipboard.writeText(txt); $('share').textContent = 'COPIED ✓'; } } catch (e) {}
  };
  document.addEventListener('keydown', e => {

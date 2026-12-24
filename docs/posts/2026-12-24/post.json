@@ -1,0 +1,218 @@
+{
+ "date_label": "THU 24 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "Super 6s kicks off 9 Jan",
+   "why": "Indoor league phase start dates, 16 days away",
+   "scores": {
+    "reach": 8,
+    "emotion": 6,
+    "freshness": 2,
+    "shareability": 7,
+    "visual_hook": 8
+   },
+   "total": 31,
+   "picked": true
+  },
+  {
+   "title": "Who leads GB women next?",
+   "why": "Bleby's interim spell was due to run to Christmas, but GB Hockey now says he stays interim until the women's head coach recruitment is complete",
+   "scores": {
+    "reach": 8,
+    "emotion": 6,
+    "freshness": 2,
+    "shareability": 6,
+    "visual_hook": 5
+   },
+   "total": 27,
+   "picked": true
+  },
+  {
+   "title": "Scottish outdoor restarts 27 Feb: 65 days",
+   "why": "Countdown from Scottish Hockey calendar",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 6,
+    "visual_hook": 8
+   },
+   "total": 27,
+   "picked": true
+  },
+  {
+   "title": "East Grinstead junior Christmas camps",
+   "why": "Grassroots junior hockey at an EHL club",
+   "scores": {
+    "reach": 4,
+    "emotion": 6,
+    "freshness": 1,
+    "shareability": 6,
+    "visual_hook": 5
+   },
+   "total": 22,
+   "picked": true
+  },
+  {
+   "title": "Scotland aspiring and emerging squads",
+   "why": "Pathway to 4/6 Nations and U18 EuroHockey",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 0,
+    "shareability": 5,
+    "visual_hook": 5
+   },
+   "total": 20,
+   "picked": true
+  },
+  {
+   "title": "EuroChamps27 match schedule",
+   "why": "Covered 20 and 21 Dec, nothing new, so dropped",
+   "scores": {
+    "reach": 6,
+    "emotion": 4,
+    "freshness": 0,
+    "shareability": 4,
+    "visual_hook": 6
+   },
+   "total": 20,
+   "picked": false
+  },
+  {
+   "title": "Surbiton to host Premier Division Finals",
+   "why": "Announced 15 Dec, not enough detail read",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 0,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 16,
+   "picked": false
+  },
+  {
+   "title": "Super 6s finals moved to Weybridge",
+   "why": "Covered 22 Dec, dropped",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 0,
+    "shareability": 3,
+    "visual_hook": 4
+   },
+   "total": 16,
+   "picked": false
+  },
+  {
+   "title": "Wales men's £40,000 World Cup appeal",
+   "why": "Old story from summer, no fresh angle",
+   "scores": {
+    "reach": 4,
+    "emotion": 5,
+    "freshness": 0,
+    "shareability": 4,
+    "visual_hook": 5
+   },
+   "total": 18,
+   "picked": false
+  },
+  {
+   "title": "Wales Masters trials",
+   "why": "Past event, early December",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 0,
+    "shareability": 3,
+    "visual_hook": 3
+   },
+   "total": 12,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY FIVE",
+  "headline": "SUPER 6S: 16 DAYS TO GO",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "kind": "feature",
+   "event_date": "2026-12-24",
+   "tag": "PREVIEW · SUPER 6S INDOOR",
+   "headline": "SUPER 6S KICKS OFF 9 JAN",
+   "body": "Premier Division, Division One and Division Two South start on 9-10 January, with Division Two North following on 16-17 January. The top four in the Premier and Division One reach the Finals on 30-31 January.",
+   "stat": "16",
+   "stat_label": "Days until Super 6s starts (9 Jan)",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/competitions-and-events/championships/super-6s/adult-super-6s"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-11-02",
+   "tag": "FEATURE · GB WOMEN",
+   "headline": "WHO LEADS GB WOMEN NEXT?",
+   "body": "David Ralph's exit as England and GB women's head coach was announced on 30 September. Jon Bleby then stepped in as interim GB women's coach until Christmas, The Hockey Paper reported on 2 November. GB Hockey now says Bleby, still interim women's head coach, moves to a new Head of Talent Development role in early 2027, once recruitment for the women's head coach is complete.",
+   "stat": "EARLY 2027",
+   "stat_label": "When Bleby moves to his talent role, once a women's head coach is recruited",
+   "source": "The Hockey Paper · GB Hockey",
+   "source_urls": [
+    "https://www.thehockeypaper.co.uk/articles/2026/11/02/hockey-news-interim-jon-bleby-to-lead-gb-hockey-women-joel-rintala-ties-knot",
+    "https://www.greatbritainhockey.co.uk/latest/news/gb-and-england-hockey-appoints-jon-bleby-as-head-of-talent-development",
+    "https://www.englandhockey.co.uk/media/news/ralph-to-step-down-as-england-and-great-britain-women-s-head-coach"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-24",
+   "tag": "COUNTDOWN · SCOTS OUTDOOR",
+   "headline": "SCOTS OUTDOOR: 65 DAYS",
+   "body": "Scottish Hockey's calendar has outdoor hockey restarting on 27 February, 65 days from today. The indoor season builds to its finals on 30 January.",
+   "stat": "65",
+   "stat_label": "Days until outdoor hockey restarts",
+   "source": "Scottish Hockey",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/key-dates-for-the-2026-27-season/"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-22",
+   "tag": "FEATURE · EAST GRINSTEAD",
+   "headline": "EG'S CHRISTMAS CAMPS",
+   "body": "East Grinstead put on two days of junior Christmas camps, on 21 and 22 December, including what the club calls its most popular Performance Camp of the year. A Skills Clinic was scheduled for Wednesday 23 December.",
+   "stat": "2",
+   "stat_label": "Days of junior Christmas camps",
+   "source": "East Grinstead HC",
+   "source_urls": [
+    "https://eghockey.co.uk/news/",
+    "https://www.eghockey.co.uk/club-news/eghc-academy-2026-27-full-schedule"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-11-19",
+   "tag": "FEATURE · SCOTS PATHWAY",
+   "headline": "SCOTS PATHWAY SQUADS",
+   "body": "Scottish Hockey named its aspiring and emerging squads on 19 November, with all squads working towards selection for a 4/6 Nations at Easter. Aspiring squads then aim for U18 EuroHockey events in July.",
+   "stat": "4/6",
+   "stat_label": "Nations at Easter: pathway target",
+   "source": "Scottish Hockey",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/national-aspiring-emerging-training-squads-announced-for-the-2026-27-cycle"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY FIVE",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "caption": "Super 6s throws off in just 16 days 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🏑 Super 6s starts 9-10 Jan: 16 days to go\n2️⃣ 🇬🇧 Who leads GB women next? Bleby's interim spell was due to run to Christmas, but it now runs until a new head coach is recruited\n3️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish outdoor hockey restarts 27 Feb: 65 days\n4️⃣ 🎄 East Grinstead juniors' Christmas camps\n5️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland's pathway squads eye Easter 4/6 Nations\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #indoorhockey #gbhockey #scottishhockey",
+ "verification_notes": "No story dropped. All five are marked 'feature', so the 23 Dec stale-news rule does not apply. Three of them have source dates before 23 Dec: GB women (2 Nov), EG camps (22 Dec) and Scots pathway (19 Nov). Treat slides 2 and 5 as evergreen features, not breaking news.\n\nSTORY 1 (Super 6s): VERIFIED. The England Hockey page gives 9-10 Jan 2027 for the Premier Division, Division One and Division Two South. It gives 16-17 Jan for Division Two North and 30-31 Jan for the Finals, with the top four in the Premier and Division One qualifying. 24 Dec to 9 Jan is 16 days. The source page carries no publication date, so event_date stays 2026-12-24 as the countdown date. I could not find a first-announced date.\n\nSTORY 2 (GB women): CORRECTED. The Hockey Paper (2 Nov 2026) confirms Bleby as interim GB women's coach 'until Christmas'. A later GB Hockey article says Bleby is currently Interim Women's Head Coach and takes up his new Head of Talent Development role in early 2027, once recruitment for the Women's Head Coach is complete. So the 'XMAS' stat and its label ('when Bleby's interim spell ends') are wrong or outdated, and I replaced them. Ralph's exit was announced on 30 Sep 2026, per England Hockey and The Hockey Paper. I replaced the vague 'GB Hockey's site also lists' wording with that date and added the specific GB Hockey and England Hockey URLs. The GB Hockey article on Bleby's appointment is undated, so 'now' is used instead of a date. event_date stays 2 Nov, the date of the Hockey Paper report. The caption line and shortlist 'why' are updated to match.\n\nSTORY 3 (Scots outdoor): VERIFIED. The Scottish Hockey key dates page lists 27 Feb as 'Outdoor restarts' and the indoor finals on 30 Jan (the January entry; the page layout shows it oddly). 24 Dec to 27 Feb 2027 is 65 days. The page is undated (competition entry opened 17 June, so it was likely published around mid-June). event_date stays 2026-12-24 as the countdown date.\n\nSTORY 4 (East Grinstead): CORRECTED. The club news item confirms two days of Christmas camps, the 'most popular Performance Camp of the year', and a Skills Clinic 'still to come' on Wed 23 Dec. The club's academy schedule shows the Junior Camp on 21 Dec and the Performance Camp on 22 Dec, so I added those dates. 'A Skills Clinic followed' was unsupported, since the source only says it was still to come, so it now reads 'was scheduled for'. event_date stays 2026-12-22 (Performance Camp day). The news post itself is undated.\n\nSTORY 5 (Scots pathway): VERIFIED, with wording tightened. The article is dated 19 Nov 2026. The Scottish Hockey news index shows 16 Nov for the same item, and I kept the article's own date. The source says all squads are working towards selection for a 4/6 Nations at Easter. Emerging squads target a European 8 Nations this summer, and aspiring squads target U18 EuroHockey Championships in July. I changed the body to say 'all squads working towards selection'.\n\nShortlist: only the GB women 'why' was changed. The shortlist 'why' lines for Surbiton (announced 15 Dec) and the Weybridge move (covered 22 Dec) were not checked as they are not carousel stories. Public sources show the Weybridge venue was confirmed on 6 Oct 2026, and the Surbiton finals are listed for 1-2 May 2027."
+}

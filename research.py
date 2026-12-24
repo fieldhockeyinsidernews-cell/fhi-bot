@@ -29,9 +29,16 @@ SCHEMA = """{
      "stat": "<=6 chars, e.g. 0-4, ₹58L, 48-2",
      "stat_label": "<=34 chars",
      "source": "1-2 outlet names, e.g. FIH · NOS",
-     "source_urls": ["https://..."]}
+     "source_urls": ["https://..."],
+     "tag_accounts": [   // 0-4 accounts this story is about: clubs, players, county/league bodies, governing bodies
+       {"name": "Surbiton Hockey Club", "kind": "club" | "player" | "official" | "event",
+        "handle": "instagram handle without @, or \"\" if you didn't find it",
+        "handle_source": "the page where you SAW the link to instagram.com/<handle>, ideally the club's own website (not Instagram itself)"}]}
   ],
   "cta": {"headline": "THAT'S YOUR DAILY FIVE", "question": "Which story are you most hyped about? Comment 1–5", "follow": "Follow for the five biggest stories in British hockey, every day."},
+  "story_poll": {"question": "<=60 chars, a fun or debate question for an Instagram Story poll, tied to one of today's stories",
+                 "options": ["<=24 chars", "<=24 chars"],   // 2-4 short answers, e.g. "Stick in hand 🏑" / "Run it 🏃"
+                 "story": 1-5},
   "caption": "full Instagram caption, see rules"
 }"""
 
@@ -88,7 +95,15 @@ STEPS
    then a blank line and EXACTLY 5 hashtags (Instagram's limit): always #hockey and #fieldhockeyinsider, plus the 3 most
    relevant from: #gbhockey #englandhockey #scottishhockey #hockeywales #fihproleague #ehlhockey #grassrootshockey
    #indoorhockey #ukhockey #eurochamps27, or the club or event tag if it's the day's big story.
-7. Tag clubs and players in the caption line (@handle) only when you found their real Instagram handle.
+7. TAGGING (so clubs and players see and reshare the post): for every story, list in tag_accounts the clubs,
+   players, county or league bodies and governing bodies it is about (the grassroots story especially: name the
+   club). Known handles you can use as they are: {handles}. For anyone else, look for the Instagram link on their
+   OWN website (footer or contact page) and give that page as handle_source; never guess a handle. If you can't
+   find one, still list them with handle "" so we can DM them. Do NOT write @handles in the caption yourself:
+   the bot adds confirmed ones to each story line.
+8. STORY POLL: write one Instagram Story poll (story_poll) that fans will want to vote on: a debate, a prediction
+   or a "which would you rather", tied to today's strongest story. Never mocking, never about a player's
+   mistake or injury.
 
 Reply with ONLY one JSON object, no markdown fences, matching this schema:
 {schema}"""
@@ -101,6 +116,7 @@ Correct event_date if it is wrong. A story marked "news" whose real event_date i
 set "drop": true on it and explain in verification_notes.
 - If something is wrong, correct it from the sources.
 - If a story cannot be verified at all, set "drop": true on it.
+Keep tag_accounts and story_poll; remove a tag_accounts entry only if that person or club is not really in the story.
 Return ONLY the corrected JSON object (same schema, plus an optional "drop" field per story and a
 top-level "verification_notes" string). No markdown fences.
 
@@ -169,7 +185,10 @@ def research(today_label, history):
         else:
             recent.append(str(h))
     hist = "; ".join(recent) or "(nothing yet)"
-    prompt = RESEARCH_PROMPT.format(today=today_label, history=hist, schema=SCHEMA,
+    import tagging
+    book = tagging.load()
+    handles = ", ".join(f"{n} @{h}" for sec in ("official", "learned") for n, h in book.get(sec, {}).items()) or "(none yet)"
+    prompt = RESEARCH_PROMPT.format(today=today_label, history=hist, schema=SCHEMA, handles=handles,
                                     cutoff=cutoff.strftime("%-d %B %Y"), window=window)
     feedback = ""
     for attempt in range(3):

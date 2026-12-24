@@ -54,13 +54,13 @@
  const G = {l:170, r:830, t:150}; G.w = G.r - G.l; G.b = G.t + G.w * 2.14 / 3.66;
  const SPOT = {x:W/2, y:H-55};
  const SHOTS = 5;
- let shot, results, state, ball, keeper, target, best = 0, t0 = 0;
+ let seen = {}, shot, results, state, ball, keeper, target, best = 0, t0 = 0;
  try { best = +localStorage.getItem('fhi_penalty_best') || 0; } catch (e) {}
  const $ = id => document.getElementById(id);
  $('best').textContent = best + '/5';
 
  function reset() {
-  shot = 0; results = []; drawDots(); $('btns').hidden = true;
+  shot = 0; results = []; seen = {}; drawDots(); $('btns').hidden = true;
   $('msg').textContent = "Tap where you want to put it. The keeper's watching…";
   next();
  }
@@ -84,16 +84,22 @@
   let p = pt(e);
   target = {x:p.x, y:p.y};
   state = 'fly'; t0 = performance.now();
-  // Keeper reads the stroke: sharper (less error, quicker) with each shot
-  const skill = 0.38 + shot * 0.09;
+  // The keeper learns: the same area again is much easier to read
+  const zone = (target.x < G.l + G.w / 3 ? 0 : target.x < G.l + 2 * G.w / 3 ? 1 : 2) + (target.y < (G.t + G.b) / 2 ? 0 : 3);
+  const repeats = seen[zone] || 0; seen[zone] = repeats + 1;
+  const skill = Math.min(.92, 0.36 + shot * 0.08 + repeats * 0.22);
   const guessRight = Math.random() < skill;
-  // Corners are harder to reach even when the keeper reads it
-  const corner = Math.min(1, Math.abs(target.x - W/2) / (G.w / 2)) * Math.min(1, (G.b - target.y) / (G.b - G.t));
-  const err = guessRight ? (Math.random() - .5) * (60 + 140 * corner)
-                         : (Math.random() < .5 ? -1 : 1) * (180 + Math.random() * 200);
-  keeper.tx = Math.max(G.l + 70, Math.min(G.r - 70, target.x + err));
-  // A dive lifts the keeper a little, never off the line and out of the goal
-  keeper.ty = G.b - Math.min(70, Math.max(0, G.b - target.y - 150)) * (guessRight ? 1 : .4);
+  // Tight in the corner (near post AND bar) is hardest to reach even when the keeper reads it
+  const tight = Math.max(0, 1 - Math.min(target.x - G.l, G.r - target.x) / 90) * Math.max(0, 1 - (target.y - G.t) / 90);
+  const a = Math.random() * 6.283;
+  const r = guessRight ? Math.random() * (35 + 55 * tight) : 230 + Math.random() * 150;
+  const gx = guessRight ? target.x + Math.cos(a) * r : W - target.x + (Math.random() - .5) * 120;
+  const gy = guessRight ? target.y + Math.sin(a) * r * .7 : G.t + 40 + Math.random() * (G.b - G.t - 60);
+  keeper.gx = Math.max(G.l + 20, Math.min(G.r - 20, gx));   // where the keeper's hands go
+  keeper.gy = Math.max(G.t + 20, Math.min(G.b - 10, gy));
+  keeper.reach = 92 - 40 * tight;
+  keeper.tx = Math.max(G.l + 80, Math.min(G.r - 80, keeper.gx));
+  keeper.ty = G.b - Math.min(120, Math.max(0, G.b - keeper.gy - 150));  // a little spring, never out of the goal
   keeper.speed = 0.55 + shot * 0.06;
  }
  cv.addEventListener('mousedown', shoot);
@@ -101,9 +107,8 @@
 
  function settle() {
   const inGoal = target.x > G.l + 10 && target.x < G.r - 10 && target.y > G.t + 10 && target.y < G.b + 6;
-  // Keeper's reach: body plus stick and pads around their final position
-  const dx = (target.x - keeper.x) / 105, dy = (target.y - (keeper.y - 120)) / 145;
-  const saved = inGoal && dx * dx + dy * dy < 1;
+  // Saved if the keeper's dive got hands, stick or pads to the ball
+  const saved = inGoal && Math.hypot(target.x - keeper.gx, target.y - keeper.gy) < keeper.reach;
   const goal = inGoal && !saved;
   results.push(goal); drawDots();
   const lines = goal ? ['GOAL! 🏑', 'Top bins!', 'Buried it!', 'Keeper sent the wrong way!']
@@ -208,7 +213,9 @@
    const ke = 1 - Math.pow(1 - kt, 3);
    keeper.x += (keeper.tx - keeper.x) * ke * .35;
    keeper.y += (keeper.ty - keeper.y) * ke * .35;
-   keeper.lean = Math.max(-.5, Math.min(.5, (keeper.tx - W/2) / 600)) * ke;
+   // lean the whole body towards where the hands are going, so high corners show a full-stretch dive
+   const want = Math.atan2(keeper.gx - keeper.x, (keeper.y - 120) - keeper.gy + 120);
+   keeper.lean = Math.max(-1.25, Math.min(1.25, Math.abs(keeper.gx - keeper.x) < 60 && keeper.gy > keeper.y - 260 ? 0 : want)) * ke;
    if (t >= 1) { keeper.x = keeper.x; settle(); }
   }
   x.fillStyle = C.navy; x.fillRect(0, 0, W, H);

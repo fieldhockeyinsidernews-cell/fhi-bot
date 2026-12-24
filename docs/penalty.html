@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penalty Stroke Challenge | Field Hockey Insider</title>
+<style>
+ @font-face{font-family:Anton;src:url(https://cdn.jsdelivr.net/npm/@fontsource/anton@5.3.1/files/anton-latin-400-normal.woff2) format('woff2')}
+ @font-face{font-family:Inter;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/inter@5.3.2/files/inter-latin-700-normal.woff2) format('woff2')}
+ @font-face{font-family:Inter;font-weight:900;src:url(https://cdn.jsdelivr.net/npm/@fontsource/inter@5.3.2/files/inter-latin-900-normal.woff2) format('woff2')}
+ :root{--ink:#0A0F1C;--navy:#111A2E;--turf:#1F5BFF;--ball:#D4FF3F;--muted:#9AA3B8;--body:#DCE1EC}
+ html,body{margin:0;background:var(--ink);color:var(--body);font-family:Inter,system-ui,sans-serif}
+ .wrap{max-width:560px;margin:0 auto;padding:14px}
+ .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px}
+ .brand{font-weight:900;font-size:11px;letter-spacing:.3em;color:var(--muted)}
+ h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;margin:4px 0 0;color:#fff;letter-spacing:.01em}
+ .best{font-size:12px;color:var(--muted);text-align:right}
+ .best b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;color:var(--ball)}
+ canvas{display:block;width:100%;height:auto;border-radius:16px;background:var(--navy);touch-action:manipulation;cursor:crosshair}
+ .dots{display:flex;gap:8px;justify-content:center;margin:12px 0 6px}
+ .dot{width:16px;height:16px;border-radius:50%;border:2px solid #2A3654}
+ .dot.g{background:var(--ball);border-color:var(--ball)} .dot.s{background:#E5484D;border-color:#E5484D}
+ .msg{text-align:center;min-height:22px;font-weight:700;color:#fff}
+ .btns[hidden]{display:none}
+ .btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+ button{font:inherit;font-weight:900;letter-spacing:.06em;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+ .p{background:var(--ball);color:var(--ink)} .q{background:var(--turf);color:#fff}
+ .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+ .foot a{color:var(--ball);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div><div class="brand">FIELD HOCKEY INSIDER</div><h1>PENALTY STROKE CHALLENGE</h1></div>
+  <div class="best">BEST<b id="best">0/5</b></div>
+ </div>
+ <canvas id="c" width="1000" height="700" aria-label="Penalty stroke game: tap or click where you want to shoot in the goal"></canvas>
+ <div class="dots" id="dots"></div>
+ <div class="msg" id="msg">Tap where you want to put it. The keeper's watching…</div>
+ <div class="btns" id="btns" hidden>
+  <button class="p" id="again">PLAY AGAIN</button>
+  <button class="q" id="share">SHARE SCORE</button>
+ </div>
+ <div class="foot">Five strokes. The keeper gets sharper each time.<br>
+  Follow <a href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">@fieldhockeyinsider</a> for the Daily Five</div>
+</div>
+<script>
+(() => {
+ const C = {ink:'#0A0F1C', navy:'#111A2E', turf:'#1F5BFF', ball:'#D4FF3F', muted:'#9AA3B8', red:'#E5484D'};
+ const cv = document.getElementById('c'), x = cv.getContext('2d');
+ const W = cv.width, H = cv.height;
+ // Goal: 3.66m wide x 2.14m high, drawn to scale
+ const G = {l:170, r:830, t:150}; G.w = G.r - G.l; G.b = G.t + G.w * 2.14 / 3.66;
+ const SPOT = {x:W/2, y:H-55};
+ const SHOTS = 5;
+ let shot, results, state, ball, keeper, target, best = 0, t0 = 0;
+ try { best = +localStorage.getItem('fhi_penalty_best') || 0; } catch (e) {}
+ const $ = id => document.getElementById(id);
+ $('best').textContent = best + '/5';
+
+ function reset() {
+  shot = 0; results = []; drawDots(); $('btns').hidden = true;
+  $('msg').textContent = "Tap where you want to put it. The keeper's watching…";
+  next();
+ }
+ function next() {
+  state = 'aim'; ball = {x:SPOT.x, y:SPOT.y, r:14};
+  keeper = {x:W/2, y:G.b, tx:W/2, ty:G.b, dive:0, sway:Math.random()*6, lean:0};
+  target = null;
+ }
+ function drawDots() {
+  $('dots').innerHTML = Array.from({length:SHOTS}, (_, i) =>
+   `<div class="dot ${results[i] === true ? 'g' : results[i] === false ? 's' : ''}"></div>`).join('');
+ }
+ function pt(e) {
+  const r = cv.getBoundingClientRect();
+  const p = e.touches ? e.touches[0] : e;
+  return {x:(p.clientX - r.left) * W / r.width, y:(p.clientY - r.top) * H / r.height};
+ }
+ function shoot(e) {
+  if (state !== 'aim') return;
+  e.preventDefault();
+  let p = pt(e);
+  target = {x:p.x, y:p.y};
+  state = 'fly'; t0 = performance.now();
+  // Keeper reads the stroke: sharper (less error, quicker) with each shot
+  const skill = 0.38 + shot * 0.09;
+  const guessRight = Math.random() < skill;
+  // Corners are harder to reach even when the keeper reads it
+  const corner = Math.min(1, Math.abs(target.x - W/2) / (G.w / 2)) * Math.min(1, (G.b - target.y) / (G.b - G.t));
+  const err = guessRight ? (Math.random() - .5) * (60 + 140 * corner)
+                         : (Math.random() < .5 ? -1 : 1) * (180 + Math.random() * 200);
+  keeper.tx = Math.max(G.l + 70, Math.min(G.r - 70, target.x + err));
+  // A dive lifts the keeper a little, never off the line and out of the goal
+  keeper.ty = G.b - Math.min(70, Math.max(0, G.b - target.y - 150)) * (guessRight ? 1 : .4);
+  keeper.speed = 0.55 + shot * 0.06;
+ }
+ cv.addEventListener('mousedown', shoot);
+ cv.addEventListener('touchstart', shoot, {passive:false});
+
+ function settle() {
+  const inGoal = target.x > G.l + 10 && target.x < G.r - 10 && target.y > G.t + 10 && target.y < G.b + 6;
+  // Keeper's reach: body plus stick and pads around their final position
+  const dx = (target.x - keeper.x) / 105, dy = (target.y - (keeper.y - 120)) / 145;
+  const saved = inGoal && dx * dx + dy * dy < 1;
+  const goal = inGoal && !saved;
+  results.push(goal); drawDots();
+  const lines = goal ? ['GOAL! 🏑', 'Top bins!', 'Buried it!', 'Keeper sent the wrong way!']
+              : saved ? ['SAVED! 🧤', 'Great stop from the keeper', 'Read it all the way']
+              : ['WIDE!', 'Off target…', 'Over the bar!'];
+  $('msg').textContent = lines[Math.floor(Math.random() * lines.length)];
+  state = 'done';
+  setTimeout(() => {
+   shot++;
+   if (shot < SHOTS) { next(); $('msg').textContent = `Stroke ${shot + 1} of ${SHOTS}`; }
+   else finish();
+  }, 1100);
+ }
+ function finish() {
+  state = 'over';
+  const score = results.filter(Boolean).length;
+  if (score > best) { best = score; try { localStorage.setItem('fhi_penalty_best', best); } catch (e) {} }
+  $('best').textContent = best + '/5';
+  const verdict = ['The keeper had your number 😬', 'One for the highlights reel… just one', 'Room to improve 💪',
+                   'Solid striking 👏', 'Nerves of steel 🔥', 'PERFECT. England are calling 🏴󠁧󠁢󠁥󠁮󠁧󠁿'][score];
+  $('msg').textContent = `You scored ${score}/5. ${verdict}`;
+  $('btns').hidden = false;
+ }
+ $('again').onclick = reset;
+ $('share').onclick = async () => {
+  const score = results.filter(Boolean).length;
+  const txt = `I scored ${score}/5 in the Penalty Stroke Challenge ${results.map(r => r ? '🟢' : '🔴').join('')} Can you beat it? 🏑 fieldhockeyinsider.co.uk @fieldhockeyinsider`;
+  try { if (navigator.share) await navigator.share({text: txt}); else { await navigator.clipboard.writeText(txt); $('share').textContent = 'COPIED ✓'; } }
+  catch (e) {}
+ };
+
+ // ---------- drawing ----------
+ function goal() {
+  // net
+  x.fillStyle = '#0D1526'; x.fillRect(G.l, G.t, G.w, G.b - G.t);
+  x.strokeStyle = 'rgba(220,225,236,.13)'; x.lineWidth = 1.5;
+  for (let i = G.l; i <= G.r; i += 22) { x.beginPath(); x.moveTo(i, G.t); x.lineTo(i, G.b); x.stroke(); }
+  for (let j = G.t; j <= G.b; j += 22) { x.beginPath(); x.moveTo(G.l, j); x.lineTo(G.r, j); x.stroke(); }
+  // backboard
+  x.fillStyle = '#1B2742'; x.fillRect(G.l, G.b - 30, G.w, 30);
+  // posts and crossbar
+  x.fillStyle = '#F4F6FA';
+  x.fillRect(G.l - 14, G.t - 14, 14, G.b - G.t + 14); x.fillRect(G.r, G.t - 14, 14, G.b - G.t + 14);
+  x.fillRect(G.l - 14, G.t - 14, G.w + 28, 14);
+ }
+ function pitch() {
+  x.fillStyle = C.turf; x.fillRect(0, G.b, W, H - G.b);
+  x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 5;
+  x.beginPath(); x.moveTo(0, G.b); x.lineTo(W, G.b); x.stroke();
+  // penalty spot
+  x.fillStyle = '#fff'; x.beginPath(); x.ellipse(SPOT.x, SPOT.y + 16, 10, 5, 0, 0, 7); x.fill();
+ }
+ function drawKeeper(now) {
+  const k = keeper;
+  const kx = k.x, ky = k.y;
+  const tilt = k.lean;
+  x.save(); x.translate(kx, ky); x.rotate(tilt);
+  // pads / kickers
+  x.fillStyle = C.ball; x.strokeStyle = C.ink; x.lineWidth = 3;
+  rr(-58, -70, 44, 70, 10); rr(14, -70, 44, 70, 10);
+  // body
+  x.fillStyle = C.ink; rr(-55, -175, 110, 112, 26);
+  x.fillStyle = C.turf; rr(-46, -165, 92, 60, 18);
+  // arms and gloves (left hand protector, right stick glove)
+  x.strokeStyle = C.ink; x.lineWidth = 22; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(-50, -150); x.lineTo(-95, -115); x.stroke();
+  x.beginPath(); x.moveTo(50, -150); x.lineTo(92, -118); x.stroke();
+  x.fillStyle = C.ball; x.beginPath(); x.arc(-100, -112, 20, 0, 7); x.fill();
+  // stick
+  x.strokeStyle = '#F4F6FA'; x.lineWidth = 8;
+  x.beginPath(); x.moveTo(95, -125); x.lineTo(110, -20); x.stroke();
+  x.beginPath(); x.moveTo(110, -20); x.quadraticCurveTo(116, -4, 100, -4); x.stroke();
+  // helmet
+  x.fillStyle = '#F4F6FA'; x.beginPath(); x.arc(0, -205, 34, 0, 7); x.fill();
+  x.strokeStyle = C.ink; x.lineWidth = 3;
+  for (let i = -18; i <= 18; i += 9) { x.beginPath(); x.moveTo(i, -222); x.lineTo(i, -186); x.stroke(); }
+  x.beginPath(); x.moveTo(-24, -204); x.lineTo(24, -204); x.stroke();
+  x.restore();
+ }
+ function rr(a, b, w, h, r) { x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); x.stroke && x.lineWidth && x.stroke(); }
+ function drawBall() {
+  x.fillStyle = 'rgba(0,0,0,.25)';
+  x.beginPath(); x.ellipse(ball.x, Math.max(ball.y + ball.r, ball.shadowY || SPOT.y + 14), ball.r, ball.r * .35, 0, 0, 7); x.fill();
+  x.fillStyle = C.ball; x.beginPath(); x.arc(ball.x, ball.y, ball.r, 0, 7); x.fill();
+  x.fillStyle = 'rgba(10,15,28,.18)';
+  for (const [a, b] of [[-4,-4],[5,2],[-2,6],[4,-6]]) { x.beginPath(); x.arc(ball.x + a * ball.r / 14, ball.y + b * ball.r / 14, 2 * ball.r / 14, 0, 7); x.fill(); }
+ }
+ function frame(now) {
+  // keeper idle sway, then dive
+  if (state === 'aim') {
+   keeper.x = W/2 + Math.sin(now / 520 + keeper.sway) * 40; keeper.lean = Math.sin(now / 520 + keeper.sway) * .04;
+  }
+  if (state === 'fly') {
+   const T = 520 - shot * 25; // ball flight time
+   const t = Math.min(1, (now - t0) / T);
+   const e = 1 - Math.pow(1 - t, 2);
+   ball.x = SPOT.x + (target.x - SPOT.x) * e;
+   ball.y = SPOT.y + (target.y - SPOT.y) * e - Math.sin(t * Math.PI) * 40 * (target.y < G.b - 60 ? 1 : .3);
+   ball.r = 14 - 5 * e; ball.shadowY = SPOT.y + 14 + (G.b - SPOT.y - 14) * e;
+   // keeper reacts after a short delay
+   const kt = Math.max(0, Math.min(1, ((now - t0) / T - .12) / keeper.speed));
+   const ke = 1 - Math.pow(1 - kt, 3);
+   keeper.x += (keeper.tx - keeper.x) * ke * .35;
+   keeper.y += (keeper.ty - keeper.y) * ke * .35;
+   keeper.lean = Math.max(-.5, Math.min(.5, (keeper.tx - W/2) / 600)) * ke;
+   if (t >= 1) { keeper.x = keeper.x; settle(); }
+  }
+  x.fillStyle = C.navy; x.fillRect(0, 0, W, H);
+  // stadium glow
+  const g = x.createRadialGradient(W/2, 0, 50, W/2, 0, 700); g.addColorStop(0, 'rgba(31,91,255,.25)'); g.addColorStop(1, 'rgba(31,91,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  goal(); pitch();
+  const ballBehind = state !== 'aim' && ball.y < keeper.y - 40 && (state === 'done' || state === 'over');
+  if (ballBehind) drawBall();
+  drawKeeper(now);
+  if (!ballBehind) drawBall();
+  if (state === 'aim') {
+   x.fillStyle = 'rgba(212,255,63,.9)'; x.font = '900 26px Inter, sans-serif'; x.textAlign = 'center';
+   x.fillText(`STROKE ${shot + 1} OF ${SHOTS}`, W/2, 100);
+  }
+  requestAnimationFrame(frame);
+ }
+ reset();
+ requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

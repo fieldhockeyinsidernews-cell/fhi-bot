@@ -19,12 +19,27 @@
  .reel video{width:100%;border-radius:10px;display:block;background:#000}
  .reel a{display:block;color:#D4FF3F;font-weight:700;margin:12px 0;text-decoration:none}
  .reel pre{white-space:pre-wrap;font:inherit;font-size:14px;color:#DCE1EC;margin:0 0 12px}
+ .box{margin:4px 16px 12px;background:#111A2E;border-radius:12px;padding:14px}
+ .box h2{margin:0 0 4px;font-size:13px;letter-spacing:.12em;color:#D4FF3F}
+ .box .how{color:#9AA3B8;font-size:13px;margin:0 0 10px}
+ .q{font-weight:800;font-size:18px;margin:0 0 8px}
+ .opt{display:block;background:#0A0F1C;border-radius:999px;padding:8px 14px;margin:0 0 6px;color:#DCE1EC}
+ .dm{border-top:1px solid #1F2A44;padding:12px 0 4px}
+ .dm b{display:block}.dm small{color:#9AA3B8;display:block;margin:2px 0 8px}
+ .dm a{color:#D4FF3F;font-weight:700;text-decoration:none}
+ .sec{background:#1F5BFF;color:#fff;margin-top:6px}
 </style></head><body>
 <header><h1>FIELD HOCKEY INSIDER</h1><div class="date" id="d">Loading…</div>
 <p class="tip">Carousel: press and hold each slide → Save to Photos (in order 1–7), copy the caption, post. Reel: download the video, post it as a Reel and add music in the app.</p></header>
 <div class="reel" id="r" hidden><video id="rv" controls playsinline muted loop></video>
 <a id="ra" download>Download today's Reel (15s video)</a>
 <pre id="rt"></pre><button id="rb">Copy Reel caption</button></div>
+<div class="box" id="pl" hidden><h2>STORY POLL</h2>
+<p class="how">Share today's post to your Story, add the Poll sticker and copy this in.</p>
+<p class="q" id="pq"></p><div id="po"></div><button id="pb">Copy poll question</button></div>
+<div class="box" id="dl" hidden><h2>CLUBS &amp; PLAYERS TO DM</h2>
+<p class="how">Send each one a quick DM so they share today's post. Tagged accounts already get a notification.</p>
+<div id="dd"></div></div>
 <div class="slides" id="s"></div>
 <div class="cap" id="c" hidden><pre id="t"></pre><button id="b">Copy caption</button></div>
 <script>
@@ -47,6 +62,32 @@ fetch("latest.json?" + Date.now()).then(r => r.json()).then(p => {
       try { await navigator.clipboard.writeText(p.reel_caption || ""); } catch (e) {}
       document.getElementById("rb").textContent = "Copied ✓";
     };
+  }
+  const copy = async (txt, btn, label) => {
+    try { await navigator.clipboard.writeText(txt); } catch (e) {}
+    btn.textContent = label || "Copied ✓";
+  };
+  if (p.story_poll) {
+    document.getElementById("pq").textContent = p.story_poll.question;
+    document.getElementById("po").innerHTML = p.story_poll.options.map(o => '<span class="opt"></span>').join("");
+    document.querySelectorAll("#po .opt").forEach((el, i) => el.textContent = p.story_poll.options[i]);
+    document.getElementById("pb").onclick = e => copy(p.story_poll.question, e.target);
+    document.getElementById("pl").hidden = false;
+  }
+  if (p.dm_list && p.dm_list.length) {
+    const dd = document.getElementById("dd");
+    p.dm_list.forEach(d => {
+      const el = document.createElement("div"); el.className = "dm";
+      el.innerHTML = '<b></b><small></small><button>Copy DM</button>';
+      el.querySelector("b").textContent = d.name;
+      const sm = el.querySelector("small");
+      sm.textContent = "Story " + d.story + " · ";
+      if (d.handle) { const a = document.createElement("a"); a.href = "https://instagram.com/" + d.handle; a.textContent = "@" + d.handle + " (tagged) ↗"; sm.appendChild(a); }
+      else { sm.append("No Instagram found: search for them in the app"); }
+      el.querySelector("button").onclick = e => copy(d.message, e.target);
+      dd.appendChild(el);
+    });
+    document.getElementById("dl").hidden = false;
   }
   document.getElementById("t").textContent = p.caption;
   document.getElementById("c").hidden = false;

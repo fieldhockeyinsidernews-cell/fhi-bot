@@ -1,0 +1,19 @@
+[
+ {"id": "ehl-men-prem", "name": "England Hockey League Men's Premier Division", "region": "National (England & Wales)", "sex": "men", "url": "https://www.englandhockey.co.uk/competitions-and-events/open-men-s-hockey-league"},
+ {"id": "ehl-women-prem", "name": "England Hockey League Women's Premier Division", "region": "National (England & Wales)", "sex": "women", "url": "https://www.englandhockey.co.uk/competitions-and-events/womens-hockey-league"},
+ {"id": "super6s", "name": "Super 6s (indoor)", "region": "National (England & Wales)", "sex": "all", "url": "https://www.englandhockey.co.uk/competitions-and-events/championships/super-6s/adult-super-6s"},
+ {"id": "area-east", "name": "East Area leagues", "region": "East", "sex": "all", "note": "Area and county leagues", "url": "https://east.englandhockey.co.uk"},
+ {"id": "area-london", "name": "London Area leagues", "region": "London", "sex": "all", "note": "Area and county leagues", "url": "https://london.englandhockey.co.uk"},
+ {"id": "area-midlands", "name": "Midlands Area leagues", "region": "Midlands", "sex": "all", "note": "Area and county leagues", "url": "https://midlands.englandhockey.co.uk"},
+ {"id": "area-northwest", "name": "North West Area leagues", "region": "North West", "sex": "all", "note": "Area and county leagues", "url": "https://northwest.englandhockey.co.uk"},
+ {"id": "area-southcentral", "name": "South Central Area leagues", "region": "South Central", "sex": "all", "note": "Area and county leagues", "url": "https://southcentral.englandhockey.co.uk"},
+ {"id": "area-southeast", "name": "South East Area leagues", "region": "South East", "sex": "all", "note": "Area and county leagues", "url": "https://southeast.englandhockey.co.uk"},
+ {"id": "area-west", "name": "West Area leagues", "region": "West", "sex": "all", "note": "Area and county leagues", "url": "https://west.englandhockey.co.uk"},
+ {"id": "area-yne", "name": "Yorkshire & North East Area leagues", "region": "Yorkshire & North East", "sex": "all", "note": "Area and county leagues", "url": "https://yne.englandhockey.co.uk"},
+ {"id": "sco-men-prem", "name": "Scottish Men's Premiership", "region": "Scotland", "sex": "men", "url": "https://www.scottish-hockey.org.uk/latest-results/"},
+ {"id": "sco-women-prem", "name": "Scottish Women's Premiership", "region": "Scotland", "sex": "women", "url": "https://www.scottish-hockey.org.uk/latest-results/"},
+ {"id": "sco-national", "name": "Scottish National Leagues", "region": "Scotland", "sex": "all", "note": "Men's and women's National League and cups", "url": "https://www.scottish-hockey.org.uk/latest-results/"},
+ {"id": "wales", "name": "Hockey Wales leagues and cups", "region": "Wales", "sex": "all", "url": "https://www.hockeywales.org.uk/"},
+ {"id": "ulster-prem", "name": "Ulster Premier Leagues", "region": "Northern Ireland", "sex": "all", "note": "Men's and women's Ulster Hockey leagues", "url": "https://ulsterhockey.com/"},
+ {"id": "eyhl", "name": "EY Hockey League (all-Ireland)", "region": "Northern Ireland", "sex": "all", "note": "Includes Ulster clubs", "url": "https://hockey.ie/"}
+]

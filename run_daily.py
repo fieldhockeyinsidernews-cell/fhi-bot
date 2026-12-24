@@ -32,6 +32,12 @@ def reel_caption(caption):
             f"➕ Follow @fieldhockeyinsider for the Daily Five every morning\n\n{tags}")
 
 
+def dm_list(data):
+    """Who to message today, each with a ready-to-send DM."""
+    import tagging
+    return [dict(d, message=tagging.dm_message(d)) for d in data.get("dm_list") or []]
+
+
 def build():
     import render
     import research
@@ -51,6 +57,13 @@ def build():
     data = research.research(label, history)
     data["date_label"] = label
     data["handle"] = "@fieldhockeyinsider"
+    try:  # tags, DM list and story poll are extras: never let them block the post
+        import tagging
+        data["dm_list"] = tagging.resolve(data)
+        data["caption"] = tagging.tag_caption(data["caption"], data["stories"])
+        data["story_poll"] = tagging.poll(data)
+    except Exception as e:  # noqa: BLE001
+        print("Tagging step failed (post unaffected):", e)
     if replace_id:
         data["wp_replace_id"] = replace_id
     DAY_DIR.mkdir(parents=True, exist_ok=True)
@@ -72,7 +85,8 @@ def build():
     # Pointer for docs/index.html, the "today's post" page you open on your phone.
     (ROOT / "docs" / "latest.json").write_text(json.dumps(
         {"date": TODAY.isoformat(), "label": label, "images": images, "caption": data["caption"],
-         "reel": reel_name, "reel_caption": reel_caption(data["caption"]) if reel_name else None},
+         "reel": reel_name, "reel_caption": reel_caption(data["caption"]) if reel_name else None,
+         "story_poll": data.get("story_poll"), "dm_list": dm_list(data)},
         ensure_ascii=False, indent=1))
     print("Built", images)
 
@@ -91,7 +105,9 @@ def publish():
         data["dry_run_logged"] = True
     else:
         ig.wait_until_public(urls)
-        data["published_id"] = ig.publish_carousel(urls, data["caption"])
+        # Tag each story slide with its confirmed accounts (slide 1 is the cover, so story n is slide n+1).
+        slide_tags = {n: s.get("tags", []) for n, s in enumerate(data["stories"], start=1)}
+        data["published_id"] = ig.publish_carousel(urls, data["caption"], slide_tags)
         print("Published", data["published_id"])
         reel_file = DAY_DIR / "reel.mp4"
         if os.environ.get("POST_REEL", "").lower() == "true" and reel_file.exists():

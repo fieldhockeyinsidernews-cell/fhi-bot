@@ -1,0 +1,12 @@
+{
+ "_note": "Instagram handles the bot may tag. 'official' were checked on each organisation's own website (23 Dec 2026). 'learned' fills itself as the bot confirms club and player handles. Add or fix any by hand: name on the left, handle (no @) on the right.",
+ "official": {
+  "England Hockey": "englandhockey",
+  "GB Hockey": "gbhockey",
+  "Scottish Hockey": "scottishhockey",
+  "Hockey Wales": "hockey_wales",
+  "EuroHockey": "eurohockeyorg",
+  "FIH": "fihockey"
+ },
+ "learned": {}
+}

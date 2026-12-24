@@ -7,6 +7,7 @@ Works with both token types Meta issues:
 - Instagram Login tokens (start "IG...")  -> graph.instagram.com
 - Unified / Facebook Login tokens ("EAA...") -> graph.facebook.com
 """
+import json
 import os
 import time
 
@@ -62,11 +63,22 @@ def wait_until_public(urls, timeout=600):
             time.sleep(10)
 
 
-def publish_carousel(image_urls, caption):
+def publish_carousel(image_urls, caption, slide_tags=None):
+    """slide_tags: {slide index: [handles]} to tag people on those slides (bottom of the image)."""
     ig = os.environ["IG_USER_ID"]
     children = []
-    for url in image_urls:  # 2-10 items
-        c = _post(f"{ig}/media", image_url=url, is_carousel_item="true")
+    for i, url in enumerate(image_urls):  # 2-10 items
+        tags = (slide_tags or {}).get(i) or []
+        c = None
+        if tags:
+            spots = [{"username": h, "x": round(0.2 + 0.6 * k / max(1, len(tags) - 1), 2) if len(tags) > 1 else 0.5,
+                      "y": 0.88} for k, h in enumerate(tags[:5])]
+            try:
+                c = _post(f"{ig}/media", image_url=url, is_carousel_item="true", user_tags=json.dumps(spots))
+            except RuntimeError as e:  # a tag Instagram won't accept must never stop the post
+                print("Slide tags not accepted, posting this slide without them:", e)
+        if c is None:
+            c = _post(f"{ig}/media", image_url=url, is_carousel_item="true")
         children.append(c["id"])
     for c in children:
         _wait_ready(c)

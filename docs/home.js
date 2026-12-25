@@ -185,7 +185,7 @@
     // LATEST
     '<section class="latest"><div class="in">' +
     '<div class="head"><div><span class="k">LATEST FROM FHI</span><h2>NEWS &amp; OPINION</h2></div>' +
-    '<a class="btn b2" href="' + SITE + '/category/opinion/">Read the opinions \u2192</a></div>' +
+    '<div class="ctas" style="margin:0"><a class="btn b1" href="' + SITE + '/category/daily-five/">Read the news \u2192</a><a class="btn b2" href="' + SITE + '/category/opinion/">Read the opinions \u2192</a></div></div>' +
     '<div class="cards" id="cards">' + new Array(5).join('<div class="skel" style="height:300px"></div>') + '</div>' +
     '</div></section>' +
     // WATCH

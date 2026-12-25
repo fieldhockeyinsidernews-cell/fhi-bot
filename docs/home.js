@@ -94,6 +94,8 @@
     '.cd .tx{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}',
     '.chip{align-self:flex-start;font:800 10px/1 FHIInter,Inter,sans-serif;letter-spacing:.14em;padding:6px 9px;border-radius:6px;background:var(--ink);color:var(--ball);text-transform:uppercase}',
     '.chip.op{background:var(--ball);color:var(--ink)}',
+    '.chip.nw{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #D5DBE6}',
+    '.cd .im.nw{box-shadow:inset 0 0 0 1px #E3E7EE;background-color:#fff}',
     '.cd h3{font-size:19px}',
     '.cd p{font-size:13px;line-height:1.5;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}',
     '.cd time{margin-top:auto;font-size:12px;font-weight:800;color:#9aa1b0;letter-spacing:.04em}',
@@ -188,7 +190,7 @@
     // LATEST
     '<section class="latest"><div class="in">' +
     '<div class="head"><div><span class="k">LATEST FROM FHI</span><h2>NEWS &amp; OPINION</h2></div>' +
-    '<div class="ctas" style="margin:0"><a class="btn b1" href="' + SITE + '/category/daily-five/">Read the news \u2192</a><a class="btn b2" href="' + SITE + '/category/opinion/">Read the opinions \u2192</a></div></div>' +
+    '<div class="ctas" style="margin:0"><a class="btn b1" href="' + SITE + '/category/news/">Read the news \u2192</a><a class="btn b2" href="' + SITE + '/category/opinion/">Read the opinions \u2192</a></div></div>' +
     '<div class="cards" id="cards">' + new Array(5).join('<div class="skel" style="height:300px"></div>') + '</div>' +
     '</div></section>' +
     // WATCH
@@ -254,9 +256,10 @@
       var em = p._embedded || {};
       var img = em['wp:featuredmedia'] && em['wp:featuredmedia'][0] ? (em['wp:featuredmedia'][0].media_details && em['wp:featuredmedia'][0].media_details.sizes && em['wp:featuredmedia'][0].media_details.sizes.medium_large ? em['wp:featuredmedia'][0].media_details.sizes.medium_large.source_url : em['wp:featuredmedia'][0].source_url) : '';
       var cat = em['wp:term'] && em['wp:term'][0] && em['wp:term'][0][0] ? strip(em['wp:term'][0][0].name) : 'News';
+      var cls = /opinion/i.test(cat) ? ' op' : (/^news$/i.test(cat) ? ' nw' : '');
       var title = strip(p.title && p.title.rendered).replace(/\s*\|\s*The Daily Five.*$/, '');
-      return '<a class="cd" href="' + esc(p.link) + '"><div class="im"' + (img ? ' style="background-image:url(\'' + esc(img) + '\')"' : '') + '></div>' +
-        '<div class="tx"><span class="chip' + (/opinion/i.test(cat) ? ' op' : '') + '">' + esc(cat) + '</span><h3>' + esc(title) + '</h3>' +
+      return '<a class="cd" href="' + esc(p.link) + '"><div class="im' + cls + '"' + (img ? ' style="background-image:url(\'' + esc(img) + '\')"' : '') + '></div>' +
+        '<div class="tx"><span class="chip' + cls + '">' + esc(cat) + '</span><h3>' + esc(title) + '</h3>' +
         '<p>' + esc(strip(p.excerpt && p.excerpt.rendered)) + '</p><time>' + esc(ago(p.date)) + '</time></div></a>';
     }).join('');
   }).catch(function () {

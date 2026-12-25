@@ -54,6 +54,8 @@
     '.stat b{display:block;font:400 34px/1 FHIAnton,Anton,Impact,sans-serif;color:var(--ink)}',
     '.stat:nth-child(1){background:var(--ink)}.stat:nth-child(1) b{color:var(--ball)}.stat:nth-child(1) small{color:#c9d0de}',
     '.stat small{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--muted);margin-top:6px}',
+    '.stat.free{background:var(--ball)}.stat.free small{color:#2c3346}',
+    '.freeb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px!important;font-weight:800;color:var(--ink);margin-top:18px!important}.freeb b{font:800 12px/1 FHIInter,Inter,sans-serif;letter-spacing:.18em;background:var(--ball);color:var(--ink);padding:8px 12px;border-radius:999px}',
 
     /* today's five */
     '.five .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,3vw,40px);align-items:start}',
@@ -165,11 +167,12 @@
     '<section class="intro"><div class="in"><div class="grid"><div>' +
     '<span class="k">WELCOME TO FHI</span>' +
     '<h2>BRITISH HOCKEY.<br>FIVE STORIES.<br><span>EVERY MORNING.</span></h2>' +
-    '<p>Insights, stories, opinions and the five biggest stories in British hockey, from grassroots to GB. Independent, UK-first and free.</p>' +
+    '<p>Insights, stories, opinions and the five biggest stories in British hockey, from grassroots to GB. Independent and UK-first.</p>' +
+    '<p class="freeb"><b>ALWAYS FREE</b>No paywall. No subscriptions. Every story, game and tool on FHI is free for everyone, and always will be.</p>' +
     '</div><div class="stats">' +
     '<div class="stat"><b>5</b><small>Stories every day</small></div>' +
     '<div class="stat"><b>07:30</b><small>Daily drop</small></div>' +
-    '<div class="stat"><b>4</b><small>Home nations covered</small></div>' +
+    '<div class="stat free"><b>\u00a30</b><small>To read anything on FHI</small></div>' +
     '<div class="stat"><b>15s</b><small>Daily video round-up</small></div>' +
     '</div></div></div></section>' +
     // TODAY'S FIVE

@@ -1,0 +1,397 @@
+{
+ "date_label": "FRI 25 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "EHL FINALS 2027 countdown: Surbiton v Clydesdale Western, Old Georgians into the last eight",
+   "why": "Feature. The draw was made on 19 Oct and the Finals are 89 days away. UK clubs, including a Scottish club making its first appearance in Europe.",
+   "scores": {
+    "reach": 7,
+    "emotion": 7,
+    "freshness": 2,
+    "shareability": 8,
+    "visual_hook": 8
+   },
+   "total": 32,
+   "picked": true
+  },
+  {
+   "title": "Three British players in the Hockey India League 2027",
+   "why": "Feature. Mazarelo, Hooper and Walker were bought at the 7 Dec mini-auction, and the season starts in January.",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 25,
+   "picked": true
+  },
+  {
+   "title": "Indoor rule changes already in force",
+   "why": "Explainer. Indoor changes started on 1 Nov and outdoor changes wait until 2027/28.",
+   "scores": {
+    "reach": 6,
+    "emotion": 3,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 5
+   },
+   "total": 21,
+   "picked": true
+  },
+  {
+   "title": "Pitch Together: almost £1m into clubs in year one",
+   "why": "Grassroots feature. England Hockey marked the first year on 30 Oct.",
+   "scores": {
+    "reach": 6,
+    "emotion": 4,
+    "freshness": 2,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 24,
+   "picked": true
+  },
+  {
+   "title": "Portadown's new pitch and 75th anniversary",
+   "why": "Grassroots feature. Club milestone plus a new facility, opened 7 Nov.",
+   "scores": {
+    "reach": 5,
+    "emotion": 6,
+    "freshness": 2,
+    "shareability": 7,
+    "visual_hook": 6
+   },
+   "total": 26,
+   "picked": true
+  },
+  {
+   "title": "EuroChamps27 Social Impact Plan",
+   "why": "The plan launched on 12 Nov. The Euros are already covered on 20 Dec and there is no new development.",
+   "scores": {
+    "reach": 6,
+    "emotion": 4,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 3
+   },
+   "total": 20,
+   "picked": false
+  },
+  {
+   "title": "Edinburgh's historic Euro Hockey League debut",
+   "why": "Written up on 8 Oct, so too old to feature as news. Less of a hook than the Finals draw.",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 1,
+    "shareability": 5,
+    "visual_hook": 3
+   },
+   "total": 19,
+   "picked": false
+  },
+  {
+   "title": "Wales beat Malaysia to finish 15th at the World Cup",
+   "why": "Old result from the summer. Freshness 0, so it cannot run as news.",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 0,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 16,
+   "picked": false
+  },
+  {
+   "title": "Hockey clubs join forces as grassroots sport battles to survive",
+   "why": "The Hockey Paper headline only. I couldn't read the page, so no facts to use.",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 1,
+    "shareability": 4,
+    "visual_hook": 2
+   },
+   "total": 16,
+   "picked": false
+  },
+  {
+   "title": "Father and son fairytale at the Masters Hockey World Cup",
+   "why": "The Hockey Paper headline only. I couldn't read the page, so no facts to use.",
+   "scores": {
+    "reach": 4,
+    "emotion": 6,
+    "freshness": 1,
+    "shareability": 6,
+    "visual_hook": 3
+   },
+   "total": 20,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY FIVE",
+  "headline": "89 DAYS TO EHL FINALS",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "kind": "feature",
+   "event_date": "2026-10-19",
+   "tag": "COUNTDOWN · EHL FINALS",
+   "headline": "EHL FINALS: 89 DAYS",
+   "body": "In the 2027 draw, Surbiton's women meet Scottish newcomers Clydesdale Western, who are in Europe for the first time. Old Georgians go straight into the men's last eight, and the Finals run 24–29 March.",
+   "stat": "89",
+   "stat_label": "days until the EHL Finals begin",
+   "source": "The Hockey Paper · EuroHockey",
+   "source_urls": [
+    "https://www.thehockeypaper.co.uk/articles/2026/10/19/euro-hockey-league-eindhoven-2027",
+    "https://eurohockey.org/road-to-ehl-glory-revealed-as-finals-2027-draw-is-made"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Surbiton Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Clydesdale Western Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Old Georgians Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "EuroHockey",
+     "kind": "official",
+     "handle": "eurohockeyorg",
+     "handle_source": "provided by editor"
+    }
+   ],
+   "tags": [
+    "eurohockeyorg"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-07",
+   "tag": "PREVIEW · HIL 2027",
+   "headline": "BRITS IN THE HIL",
+   "body": "Three British players were snapped up at the Hockey India League mini-auction on 7 December: England's James Mazarelo (goalkeeper) and Sam Hooper (defender), and Scotland's Struan Walker (forward). The season is in Mohali in January.",
+   "stat": "₹15L",
+   "stat_label": "Mazarelo's auction price",
+   "source": "India Sports Hub",
+   "source_urls": [
+    "https://www.indiasportshub.com/articles/hockey-india-league-2027-complete-team-rosters-and-auctions"
+   ],
+   "tag_accounts": [
+    {
+     "name": "James Mazarelo",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Sam Hooper",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Struan Walker",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Hero Hockey India League",
+     "kind": "event",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-10-28",
+   "tag": "EXPLAINER · INDOOR RULES",
+   "headline": "INDOOR RULES HAVE CHANGED",
+   "body": "England Hockey confirmed that the 2027 FIH rule changes hit indoor hockey on 1 November 2026, with the Rule 14 changes held back for now. Outdoor stays on the current rules until the 2027/28 season, so indoor players are the first to adapt.",
+   "stat": "1 NOV",
+   "stat_label": "indoor rule changes took effect",
+   "source": "England Hockey · Hockey World News",
+   "source_urls": [
+    "https://hockeywrldnws.com/europe/england/",
+    "https://www.englandhockey.co.uk/media/news"
+   ],
+   "tag_accounts": [
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": "provided by editor"
+    },
+    {
+     "name": "FIH",
+     "kind": "official",
+     "handle": "fihockey",
+     "handle_source": "provided by editor"
+    }
+   ],
+   "tags": [
+    "englandhockey",
+    "fihockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-10-30",
+   "tag": "FEATURE · PITCH TOGETHER",
+   "headline": "PITCH TOGETHER: ~£1M",
+   "body": "On 30 October England Hockey marked the first year of Pitch Together, with almost £1m invested in hockey clubs. Planning a new pitch or facility? Keep an eye on what the scheme has backed so far.",
+   "stat": "~£1M",
+   "stat_label": "invested in clubs in year one",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/media/news",
+    "https://hockeywrldnws.com/europe/england/"
+   ],
+   "tag_accounts": [
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": "provided by editor"
+    }
+   ],
+   "tags": [
+    "englandhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-11-07",
+   "tag": "FEATURE · PORTADOWN",
+   "headline": "PORTADOWN AT 75",
+   "body": "Portadown Men's Hockey Club is 75 years old this year, and on Saturday 7 November it opened a new pitch at Edenvilla Park alongside Portadown Women's. Hockey Ireland joined the celebrations.",
+   "stat": "75",
+   "stat_label": "years of Portadown Men's HC",
+   "source": "Hockey Ireland · Hockey World News",
+   "source_urls": [
+    "https://hockeywrldnws.com/new-hockey-pitch-opens-at-edenvilla-park-as-portadown-clubs-celebrate-a-special-milestone/"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Portadown Men's Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Portadown Women's Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Hockey Ireland",
+     "kind": "official",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY FIVE",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "story_poll": {
+  "question": "EHL women's tie: Surbiton or Clydesdale Western?",
+  "options": [
+   "Surbiton 🏑",
+   "Clydesdale upset ⭐"
+  ],
+  "story": 1
+ },
+ "caption": "89 days to the EHL Finals: Surbiton meet Scotland's Clydesdale Western 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🇪🇺 EHL Finals countdown: Surbiton v Clydesdale Western, Old Georgians into the last eight @eurohockeyorg\n2️⃣ 🇮🇳 Three British players, Mazarelo, Hooper and Walker, head to the Hockey India League\n3️⃣ 🏑 Indoor rules have changed: what England players need to know @englandhockey @fihockey\n4️⃣ 💷 Pitch Together marks year one with almost £1m invested in clubs @englandhockey\n5️⃣ 🏟️ Portadown celebrate 75 years and a brand new pitch\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #ehlhockey #grassrootshockey #ukhockey",
+ "verification_notes": "I checked all five stories against their sources and found no factual errors. I made one small wording change, in story 3. (1) EHL Finals: The Hockey Paper and EuroHockey, both dated 19 Oct 2026, confirm the draw. They also confirm that Surbiton (women) face Scottish newcomers Clydesdale Western, who qualified for Europe for the first time. Old Georgians have a direct passage to the men's last eight (quarter-finals), and the Finals run 24–29 March 2027 in Eindhoven. 25 Dec to 24 Mar is 89 days. The EHL site's 26 Nov Surbiton piece also confirms the Surbiton v Clydesdale Western women's tie. event_date 2026-10-19 is correct. (2) HIL: the Hockey India League site, India Sports Hub, Sportstar and the Tribune confirm the 7 Dec mini-auction in New Delhi. Mazarelo (England, GK) went for Rs 15 lakh, Hooper (England, defender) for Rs 10 lakh and Walker (Scotland, forward) for Rs 10 lakh, all to APL Pipers. ANI and the Tribune confirm HIL 2027 is in Mohali from 3 to 24 January. event_date 2026-12-07 is correct. (3) Indoor rules: England Hockey's article is dated 28 Oct 2026. It confirms indoor changes from 1 Nov 2026 and outdoor on current rules until 2027/28, with one exception. England is not yet adopting the Rule 14 changes. I added this to the body for accuracy. event_date 2026-10-28 is correct. (4) Pitch Together: England Hockey, dated 30 Oct 2026, says the fund has put almost £1m into six facility projects a year on from launch. event_date 2026-10-30 is correct. (5) Portadown: Hockey Ireland's report says the new Edenvilla Park pitch officially opened on Saturday 7 November. It was opened with both Portadown Women's and Men's HC, and Men's HC is marking its 75th anniversary. event_date 2026-11-07 is correct. All five stories are marked \"feature\", not \"news\", so the stale-news rule does not apply and none are dropped. The shortlist, cover, poll and caption lines match the verified facts. No tag_accounts were removed, because every tagged person, club and body appears in its story.",
+ "dm_list": [
+  {
+   "story": 1,
+   "name": "Surbiton Hockey Club",
+   "handle": "",
+   "headline": "EHL FINALS: 89 DAYS",
+   "kind": "club"
+  },
+  {
+   "story": 1,
+   "name": "Clydesdale Western Hockey Club",
+   "handle": "",
+   "headline": "EHL FINALS: 89 DAYS",
+   "kind": "club"
+  },
+  {
+   "story": 1,
+   "name": "Old Georgians Hockey Club",
+   "handle": "",
+   "headline": "EHL FINALS: 89 DAYS",
+   "kind": "club"
+  },
+  {
+   "story": 2,
+   "name": "James Mazarelo",
+   "handle": "",
+   "headline": "BRITS IN THE HIL",
+   "kind": "player"
+  },
+  {
+   "story": 2,
+   "name": "Sam Hooper",
+   "handle": "",
+   "headline": "BRITS IN THE HIL",
+   "kind": "player"
+  },
+  {
+   "story": 2,
+   "name": "Struan Walker",
+   "handle": "",
+   "headline": "BRITS IN THE HIL",
+   "kind": "player"
+  },
+  {
+   "story": 2,
+   "name": "Hero Hockey India League",
+   "handle": "",
+   "headline": "BRITS IN THE HIL",
+   "kind": "event"
+  },
+  {
+   "story": 5,
+   "name": "Portadown Men's Hockey Club",
+   "handle": "",
+   "headline": "PORTADOWN AT 75",
+   "kind": "club"
+  },
+  {
+   "story": 5,
+   "name": "Portadown Women's Hockey Club",
+   "handle": "",
+   "headline": "PORTADOWN AT 75",
+   "kind": "club"
+  }
+ ]
+}

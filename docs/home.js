@@ -55,7 +55,7 @@
     '.stat:nth-child(1){background:var(--ink)}.stat:nth-child(1) b{color:var(--ball)}.stat:nth-child(1) small{color:#c9d0de}',
     '.stat small{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--muted);margin-top:6px}',
     '.stat.free{background:var(--ball)}.stat.free small{color:#2c3346}',
-    '.freeb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px!important;font-weight:800;color:var(--ink);margin-top:18px!important}.freeb b{font:800 12px/1 FHIInter,Inter,sans-serif;letter-spacing:.18em;background:var(--ball);color:var(--ink);padding:8px 12px;border-radius:999px}',
+    '.usp{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;max-width:560px}.usp li{display:flex;align-items:center;gap:10px;font:800 14px/1.3 FHIInter,Inter,sans-serif;color:var(--ink)}.usp b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ball);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px}',
 
     /* today's five */
     '.five .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,3vw,40px);align-items:start}',
@@ -168,7 +168,7 @@
     '<span class="k">WELCOME TO FHI</span>' +
     '<h2>BRITISH HOCKEY.<br>FIVE STORIES.<br><span>EVERY MORNING.</span></h2>' +
     '<p>Insights, stories, opinions and the five biggest stories in British hockey, from grassroots to GB. Independent and UK-first.</p>' +
-    '<p class="freeb"><b>ALWAYS FREE</b>No paywall. No subscriptions. Every story, game and tool on FHI is free for everyone, and always will be.</p>' +
+    '<ul class="usp"><li><b>\u2713</b>Always free</li><li><b>\u2713</b>No subscription</li><li><b>\u2713</b>Sponsors pay so you don\u2019t</li><li><b>\u2713</b>Updated every day</li><li><b>\u2713</b>UK based, UK focused</li><li><b>\u2713</b>Grassroots to international</li></ul>' +
     '</div><div class="stats">' +
     '<div class="stat"><b>5</b><small>Stories every day</small></div>' +
     '<div class="stat"><b>07:30</b><small>Daily drop</small></div>' +

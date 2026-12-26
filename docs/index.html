@@ -34,8 +34,9 @@
 <div class="reel" id="r" hidden><video id="rv" controls playsinline muted loop></video>
 <a id="ra" download>Download today's Reel (15s video)</a>
 <pre id="rt"></pre><button id="rb">Copy Reel caption</button></div>
-<div class="box" id="pl" hidden><h2>STORY POLL</h2>
-<p class="how">Share today's post to your Story, add the Poll sticker and copy this in.</p>
+<div class="box" id="pl" hidden><h2>TODAY'S STORY</h2>
+<img id="si" hidden alt="Today's story card" style="width:100%;border-radius:10px;display:block;margin:0 0 10px">
+<p class="how" id="sh">Share today's post to your Story, add the Poll sticker and copy this in.</p>
 <p class="q" id="pq"></p><div id="po"></div><button id="pb">Copy poll question</button></div>
 <div class="box" id="dl" hidden><h2>CLUBS &amp; PLAYERS TO DM</h2>
 <p class="how">Send each one a quick DM so they share today's post. Tagged accounts already get a notification.</p>
@@ -67,6 +68,12 @@ fetch("latest.json?" + Date.now()).then(r => r.json()).then(p => {
     try { await navigator.clipboard.writeText(txt); } catch (e) {}
     btn.textContent = label || "Copied ✓";
   };
+  if (p.story) {
+    const si = document.getElementById("si");
+    si.src = "posts/" + p.date + "/" + p.story; si.hidden = false;
+    document.getElementById("sh").textContent = "Press and hold the card, Save to Photos, post it as a Story. Add the Poll sticker in the space at the bottom and copy the question and options in.";
+    document.getElementById("pl").hidden = false;
+  }
   if (p.story_poll) {
     document.getElementById("pq").textContent = p.story_poll.question;
     document.getElementById("po").innerHTML = p.story_poll.options.map(o => '<span class="opt"></span>').join("");

@@ -173,7 +173,7 @@
     '<ul class="usp"><li><b>\u2713</b>Always free</li><li><b>\u2713</b>No subscription</li><li><b>\u2713</b>Sponsors pay so you don\u2019t</li><li><b>\u2713</b>Updated every day</li><li><b>\u2713</b>UK based, UK focused</li><li><b>\u2713</b>Grassroots to international</li></ul>' +
     '</div><div class="stats">' +
     '<div class="stat"><b>5</b><small>Stories every day</small></div>' +
-    '<div class="stat"><b>07:30</b><small>Daily drop</small></div>' +
+    '<div class="stat"><b>08:00</b><small>Daily drop</small></div>' +
     '<div class="stat free"><b>\u00a30</b><small>To read anything on FHI</small></div>' +
     '<div class="stat"><b>15s</b><small>Daily video round-up</small></div>' +
     '</div></div></div></section>' +
@@ -208,7 +208,7 @@
     '<a class="tile" href="' + SITE + '/fun-games/"><span class="ic">?</span><h3>Play today\u2019s games</h3><p>Guess the daily Hockey Word, then try to beat the keeper in the Penalty Stroke Challenge.</p><span class="go">Play now \u2192</span></a>' +
     '<a class="tile" href="' + SITE + '/directory/"><span class="ic">A-Z</span><h3>Find kit &amp; shops</h3><p>Every stick brand, keeper specialist, teamwear supplier and UK hockey shop.</p><span class="go">Open the directory \u2192</span></a>' +
     '</div>' +
-    '<div class="band"><div><h3>NEVER MISS THE DAILY FIVE</h3><p>Five stories, every morning at 07:30, straight to your feed.</p></div>' +
+    '<div class="band"><div><h3>NEVER MISS THE DAILY FIVE</h3><p>Five stories, every morning at 08:00, straight to your feed.</p></div>' +
     '<div class="ctas" style="margin:0"><a class="btn b1" href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">Follow on Instagram</a>' +
     '<a class="btn b2" href="https://www.tiktok.com/@fieldhockeyinsider" target="_blank" rel="noopener">Follow on TikTok</a></div></div>' +
     '</div></section>';

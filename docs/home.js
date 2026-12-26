@@ -137,6 +137,8 @@
     '.band h3{font-size:clamp(26px,3vw,38px)}',
     '.band p{margin:6px 0 0;color:#2c3346;font-size:15px}',
     '.band .b1{background:var(--ink)}.band .b2{border-color:var(--ink)}',
+    '.spl{text-decoration:underline;text-decoration-color:var(--turf);text-decoration-thickness:2px;text-underline-offset:3px}.spl:hover{color:var(--turf)}',
+    '.pline{margin:14px 6px 0;font-size:14px;color:var(--muted)}.pline a{color:var(--turf);font-weight:800}',
 
     '@media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}.join .grid{grid-template-columns:repeat(2,1fr)}.watch .grid{grid-template-columns:1fr}.five .grid{grid-template-columns:1fr}.reel{position:static;max-width:340px}}',
     '@media (max-width:720px){.intro .grid{grid-template-columns:1fr}.st{grid-template-columns:40px minmax(0,1fr);padding:14px}.st .n{font-size:34px}.sx{grid-column:2;justify-self:start;display:flex;gap:8px;align-items:baseline;min-width:0;padding:6px 10px}.sx small{max-width:none;margin:0}.sx b{font-size:20px}.it{grid-template-columns:112px minmax(0,1fr)}}',
@@ -170,7 +172,7 @@
     '<span class="k">WELCOME TO FHI</span>' +
     '<h2>BRITISH HOCKEY.<br>FIVE STORIES.<br><span>EVERY MORNING.</span></h2>' +
     '<p>Insights, stories, opinions and the five biggest stories in British hockey, from grassroots to GB. Independent and UK-first.</p>' +
-    '<ul class="usp"><li><b>\u2713</b>Always free</li><li><b>\u2713</b>No subscription</li><li><b>\u2713</b>Sponsors pay so you don\u2019t</li><li><b>\u2713</b>Updated every day</li><li><b>\u2713</b>UK based, UK focused</li><li><b>\u2713</b>Grassroots to international</li></ul>' +
+    '<ul class="usp"><li><b>\u2713</b>Always free</li><li><b>\u2713</b>No subscription</li><li><b>\u2713</b><a class="spl" href="' + SITE + '/partner-with-fhi/">Sponsors pay so you don\u2019t</a></li><li><b>\u2713</b>Updated every day</li><li><b>\u2713</b>UK based, UK focused</li><li><b>\u2713</b>Grassroots to international</li></ul>' +
     '</div><div class="stats">' +
     '<div class="stat"><b>5</b><small>Stories every day</small></div>' +
     '<div class="stat"><b>08:00</b><small>Daily drop</small></div>' +
@@ -211,6 +213,7 @@
     '<div class="band"><div><h3>NEVER MISS THE DAILY FIVE</h3><p>Five stories, every morning at 08:00, straight to your feed.</p></div>' +
     '<div class="ctas" style="margin:0"><a class="btn b1" href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">Follow on Instagram</a>' +
     '<a class="btn b2" href="https://www.tiktok.com/@fieldhockeyinsider" target="_blank" rel="noopener">Follow on TikTok</a></div></div>' +
+    '<p class="pline">Run a hockey brand, shop or club? <a href="' + SITE + '/partner-with-fhi/">Partner with FHI \u2192</a></p>' +
     '</div></section>';
 
   var root = mount.attachShadow ? mount.attachShadow({ mode: 'open' }) : mount;

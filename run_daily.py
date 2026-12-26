@@ -75,6 +75,13 @@ def build():
         feature.main(DAY_DIR / "post.json", DAY_DIR / "feature.jpg")
     except Exception as e:  # noqa: BLE001
         print("Website image failed (carousel unaffected):", e)
+    story_name = None
+    try:  # Instagram Story card (1080x1920): a bonus, never blocks the post
+        import story_card
+        story_card.main(DAY_DIR / "post.json", DAY_DIR / "story.jpg")
+        story_name = "story.jpg"
+    except Exception as e:  # noqa: BLE001
+        print("Story card failed (carousel unaffected):", e)
     reel_name = None
     try:  # the Reel is a bonus: never let it block the carousel
         import reel
@@ -86,7 +93,7 @@ def build():
     (ROOT / "docs" / "latest.json").write_text(json.dumps(
         {"date": TODAY.isoformat(), "label": label, "images": images, "caption": data["caption"],
          "reel": reel_name, "reel_caption": reel_caption(data["caption"]) if reel_name else None,
-         "story_poll": data.get("story_poll"), "dm_list": dm_list(data)},
+         "story_poll": data.get("story_poll"), "story": story_name, "dm_list": dm_list(data)},
         ensure_ascii=False, indent=1))
     print("Built", images)
 

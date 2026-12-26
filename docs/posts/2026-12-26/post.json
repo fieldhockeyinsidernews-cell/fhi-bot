@@ -1,0 +1,389 @@
+{
+ "date_label": "SAT 26 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "GB EDP squads: Exeter men, Loughborough and Edinburgh women",
+   "why": "Pathway feature linking university and club hockey to GB. Squads were named on 26 Nov, so it is a feature, not news.",
+   "scores": {
+    "reach": 6,
+    "emotion": 6,
+    "freshness": 3,
+    "shareability": 6,
+    "visual_hook": 7
+   },
+   "total": 28,
+   "picked": true
+  },
+  {
+   "title": "Tring stalwart, 90, marks 77 years at the club",
+   "why": "Grassroots club-loyalty profile that members will share. It is not new news: The Hockey Paper published it on 18 Oct 2026.",
+   "scores": {
+    "reach": 4,
+    "emotion": 7,
+    "freshness": 3,
+    "shareability": 6,
+    "visual_hook": 7
+   },
+   "total": 27,
+   "picked": true
+  },
+  {
+   "title": "East London HC celebrates 35 years",
+   "why": "Grassroots club milestone from the club's own site. The AGM write-up is dated 22 May 2026 on its page, so it is a feature, not news.",
+   "scores": {
+    "reach": 4,
+    "emotion": 6,
+    "freshness": 3,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 25,
+   "picked": true
+  },
+  {
+   "title": "Exeter men's six-point weekend in Premier Division Phase One",
+   "why": "Dated look-back at a result from 28-29 Nov, with links to the GB EDP. Not news.",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 7
+   },
+   "total": 23,
+   "picked": true
+  },
+  {
+   "title": "EuroChamps27 Social Impact Plan explained",
+   "why": "New angle on a big event: access, disability hockey (Flyerz) and legacy. Launched on 12 Nov, so not news.",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 3,
+    "shareability": 4,
+    "visual_hook": 5
+   },
+   "total": 22,
+   "picked": true
+  },
+  {
+   "title": "GB's Pro League route to Olympic qualification",
+   "why": "Already covered on 21 and 22 Dec, with no new development.",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 1,
+    "shareability": 4,
+    "visual_hook": 5
+   },
+   "total": 21,
+   "picked": false
+  },
+  {
+   "title": "Litha Kraai signs for Surbiton",
+   "why": "Announced on 18 Dec, so it fails the freshness rule. A Voice Online piece on 24 Dec does not change that.",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 0,
+    "shareability": 5,
+    "visual_hook": 4
+   },
+   "total": 20,
+   "picked": false
+  },
+  {
+   "title": "Surbiton finish Phase One with 11 wins from 11",
+   "why": "Surbiton's perfect run was already covered on 22 Dec.",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 1,
+    "shareability": 4,
+    "visual_hook": 4
+   },
+   "total": 20,
+   "picked": false
+  },
+  {
+   "title": "Scottish Hockey and High School of Glasgow pilot partnership",
+   "why": "Announced 20 Nov. Only a headline snippet was available, so there are too few facts to use.",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 3,
+    "shareability": 3,
+    "visual_hook": 2
+   },
+   "total": 14,
+   "picked": false
+  },
+  {
+   "title": "Watsonians and Clydesdale Western lead Scottish women's indoor Div 1",
+   "why": "Result is from 20 Dec, so it is stale. Scottish indoor hockey was also covered on 23 Dec.",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 0,
+    "shareability": 3,
+    "visual_hook": 4
+   },
+   "total": 13,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY FIVE",
+  "headline": "8 EXETER STARS IN GB'S EDP",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "kind": "feature",
+   "event_date": "2026-11-26",
+   "tag": "FEATURE · GB EDP PIPELINE",
+   "headline": "UNIS POWER GB'S NEXT WAVE",
+   "body": "GB's EDP squads for the USA and Spain trips, named on 26 Nov, include eight University of Exeter players on the men's side. In the women's squad, Loughborough supply seven players and Edinburgh three.",
+   "stat": "8",
+   "stat_label": "Exeter players in GB EDP squad",
+   "source": "GB Hockey · Hockey Wales",
+   "source_urls": [
+    "https://hockeywrldnws.com/gb-squads-named-for-usa-and-spain-tests/",
+    "https://www.hockeywales.org.uk/post/squads-named-for-usa-and-spain-training-and-matches"
+   ],
+   "tag_accounts": [
+    {
+     "name": "GB Hockey",
+     "kind": "official",
+     "handle": "gbhockey",
+     "handle_source": ""
+    },
+    {
+     "name": "Hockey Wales",
+     "kind": "official",
+     "handle": "hockey_wales",
+     "handle_source": ""
+    },
+    {
+     "name": "University of Exeter Hockey",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Loughborough University Hockey",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "gbhockey",
+    "hockey_wales"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-10-18",
+   "tag": "FEATURE · TRING HC",
+   "headline": "90 YEARS OLD, 77 AT TRING",
+   "body": "The Hockey Paper has profiled Gilbert Grace, a Tring Hockey Club stalwart who, at 90, has celebrated 77 years at the club. Proof that hockey really can be a game for life.",
+   "stat": "77",
+   "stat_label": "years at Tring Hockey Club",
+   "source": "The Hockey Paper",
+   "source_urls": [
+    "https://www.thehockeypaper.co.uk/articles/2026/10/18/tring-hockey-stalwart-90-celebrates-77-years-at-club"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Tring Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-05-22",
+   "tag": "FEATURE · EAST LONDON HC",
+   "headline": "EAST LONDON HITS 35",
+   "body": "East London Hockey Club marked its 35th anniversary this year with events that brought members together. Its AGM also praised strong adult-team results and a youth section that keeps on growing.",
+   "stat": "35",
+   "stat_label": "years of East London HC",
+   "source": "East London HC",
+   "source_urls": [
+    "https://www.elhockey.co.uk/news/agm2026"
+   ],
+   "tag_accounts": [
+    {
+     "name": "East London Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-11-29",
+   "tag": "FEATURE · EHL PREMIER DIV",
+   "headline": "EXETER'S SIX-POINT WEEKEND",
+   "body": "Looking back to 28-29 Nov: University of Exeter's men beat Oxted 6-1, then Bowdon 5-2, to take a maximum six points. Kaden Draysey hit a hat-trick against Oxted.",
+   "stat": "6-1",
+   "stat_label": "Exeter v Oxted, 28 Nov",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/media/news/ehl-premier-division-matchday-eleven-round-up"
+   ],
+   "tag_accounts": [
+    {
+     "name": "University of Exeter Hockey",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Kaden Draysey",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Oxted Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Bowdon Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-11-12",
+   "tag": "FEATURE · EUROCHAMPS27",
+   "headline": "EUROS' SOCIAL IMPACT PLAN",
+   "body": "England Hockey's plan for EuroChamps27 aims to tackle inequality and inactivity through hockey. It is backed by five supporters, including UK Sport and the Harlequins Foundation, and Access Sport sees it boosting Flyerz disability hockey.",
+   "stat": "5",
+   "stat_label": "backers of the Social Impact Plan",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/media/news/kettle-eurohockey-eurochamps27-launches-social-impact-plan-to-change-lives-through-hockey"
+   ],
+   "tag_accounts": [
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": ""
+    },
+    {
+     "name": "EuroHockey",
+     "kind": "official",
+     "handle": "eurohockeyorg",
+     "handle_source": ""
+    },
+    {
+     "name": "Access Sport",
+     "kind": "official",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Lee Valley Hockey and Tennis Centre",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "englandhockey",
+    "eurohockeyorg"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY FIVE",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "story_poll": {
+  "question": "Which uni is hockey's biggest talent factory?",
+  "options": [
+   "Loughborough",
+   "Exeter",
+   "Edinburgh",
+   "Somewhere else"
+  ],
+  "story": 1
+ },
+ "caption": "Eight Exeter players in GB's next-gen squad: the uni pipeline feeding British hockey 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🇬🇧 Universities power GB's EDP squads: eight from Exeter, seven women from Loughborough @gbhockey @hockey_wales\n2️⃣ 👏 90 years old and 77 of them at Tring Hockey Club\n3️⃣ 🎉 East London Hockey Club celebrates 35 years\n4️⃣ 🔥 Looking back at Exeter's six-point Premier Division weekend (28-29 Nov)\n5️⃣ 🌍 EuroChamps27's Social Impact Plan and Flyerz hockey @englandhockey @eurohockeyorg\n\nIt's a quiet Christmas break, so we've gone with features today. Fresh results and news are back as the leagues return.\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #gbhockey #englandhockey #grassrootshockey",
+ "verification_notes": "No story dropped. All five are features, so the 25 Dec staleness rule for news does not apply. Story 1: confirmed. The GB EDP page is dated 26 Nov 2026. Exeter has eight players in the Spain (men's) squad. Loughborough has seven and Edinburgh three in the women's USA squad. Hockey Wales covers only the women's squad. Story 2: event_date corrected from 2026-12-26 to 2026-10-18, the date in The Hockey Paper article URL. The generic homepage source URL was replaced with the article URL. Gilbert Grace is named in the body. The 90th birthday, 77 years and Tring HC details are confirmed. The article's own text says 'nearly 78 years' since his first appearance in 1948-49, but the headline says 77, so 77 is kept. Story 3: event_date corrected from 2026-12-26 to 2026-05-22, the date on the AGM page. The club's news index lists the same item as 01 April 2026, so the club site's dates are inconsistent. The 35th anniversary, strong adult-team results and growing youth section are confirmed. The anniversary match was reported by The Hockey Paper on 7 Jun 2026. Story 4: confirmed against the England Hockey round-up. Exeter beat Oxted 6-1 on Sat 28 Nov, with a Draysey hat-trick. Exeter beat Bowdon 5-2 on Sun 29 Nov. That made six points and put them 7th at the end of Phase One. Story 5: event_date corrected from 2026-11-13 to 2026-11-12, the publication date on the mirrored England Hockey item. The England Hockey page lists five supporters: EuroHockey, UK Sport, GLA, Lee Valley HTC and the Harlequins Foundation. One mirror lists only the first four as supporters and names the Harlequins Foundation as a delivery partner. The body now says 'five supporters'. Access Sport's Flyerz quote is confirmed. The shortlist notes for Tring, East London and EuroChamps27 were updated with the verified dates. tag_accounts and story_poll were left unchanged. The caption lines match the corrected stories.",
+ "dm_list": [
+  {
+   "story": 1,
+   "name": "University of Exeter Hockey",
+   "handle": "",
+   "headline": "UNIS POWER GB'S NEXT WAVE",
+   "kind": "club"
+  },
+  {
+   "story": 1,
+   "name": "Loughborough University Hockey",
+   "handle": "",
+   "headline": "UNIS POWER GB'S NEXT WAVE",
+   "kind": "club"
+  },
+  {
+   "story": 2,
+   "name": "Tring Hockey Club",
+   "handle": "",
+   "headline": "90 YEARS OLD, 77 AT TRING",
+   "kind": "club"
+  },
+  {
+   "story": 3,
+   "name": "East London Hockey Club",
+   "handle": "",
+   "headline": "EAST LONDON HITS 35",
+   "kind": "club"
+  },
+  {
+   "story": 4,
+   "name": "Kaden Draysey",
+   "handle": "",
+   "headline": "EXETER'S SIX-POINT WEEKEND",
+   "kind": "player"
+  },
+  {
+   "story": 4,
+   "name": "Oxted Hockey Club",
+   "handle": "",
+   "headline": "EXETER'S SIX-POINT WEEKEND",
+   "kind": "club"
+  },
+  {
+   "story": 4,
+   "name": "Bowdon Hockey Club",
+   "handle": "",
+   "headline": "EXETER'S SIX-POINT WEEKEND",
+   "kind": "club"
+  },
+  {
+   "story": 5,
+   "name": "Lee Valley Hockey and Tennis Centre",
+   "handle": "",
+   "headline": "EUROS' SOCIAL IMPACT PLAN",
+   "kind": "club"
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+{
+ "date_label": "SUN 27 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "Kirk Cup final: Lisnagarvey v Banbridge at Stormont (today, 12 noon)",
+   "why": "Biggest men's club cup day in Ulster, played today. Preview only: no result was available when I wrote this.",
+   "scores": {
+    "reach": 6,
+    "emotion": 8,
+    "freshness": 9,
+    "shareability": 7,
+    "visual_hook": 7
+   },
+   "total": 37,
+   "picked": true
+  },
+  {
+   "title": "Denman Ulster Shield final: Queen's v Ards (today, 2pm)",
+   "why": "Defending champions against a club chasing its first Shield since 2014. Regional story played today.",
+   "scores": {
+    "reach": 6,
+    "emotion": 8,
+    "freshness": 9,
+    "shareability": 7,
+    "visual_hook": 7
+   },
+   "total": 37,
+   "picked": true
+  },
+  {
+   "title": "Scotland men's road to EuroChamps27 in London",
+   "why": "A Scottish angle on next summer's home Euros. New angle, not the 20 Dec London story.",
+   "scores": {
+    "reach": 7,
+    "emotion": 6,
+    "freshness": 5,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 30,
+   "picked": true
+  },
+  {
+   "title": "Teddington's first Women's Premier Division season and the 8 new EHL teams",
+   "why": "Promotion and pyramid story that links club hockey to the top flight.",
+   "scores": {
+    "reach": 6,
+    "emotion": 6,
+    "freshness": 5,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 29,
+   "picked": true
+  },
+  {
+   "title": "Ulster Hockey's guide to match-day umpiring",
+   "why": "Evergreen explainer that teams and umpires may share. Thin source detail.",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 4,
+    "shareability": 6,
+    "visual_hook": 5
+   },
+   "total": 24,
+   "picked": true
+  },
+  {
+   "title": "How the England Hockey League pyramid works (144 teams)",
+   "why": "Useful explainer, but it overlaps with the Teddington story.",
+   "scores": {
+    "reach": 6,
+    "emotion": 3,
+    "freshness": 4,
+    "shareability": 5,
+    "visual_hook": 6
+   },
+   "total": 24,
+   "picked": false
+  },
+  {
+   "title": "Ulster leagues return on 2 January",
+   "why": "Fixture list only, with little drama.",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 5,
+    "shareability": 3,
+    "visual_hook": 3
+   },
+   "total": 17,
+   "picked": false
+  },
+  {
+   "title": "Super 6s squad registration deadline on 4 January",
+   "why": "Super 6s was covered on 22 and 24 Dec, so it adds little.",
+   "scores": {
+    "reach": 5,
+    "emotion": 2,
+    "freshness": 4,
+    "shareability": 3,
+    "visual_hook": 4
+   },
+   "total": 18,
+   "picked": false
+  },
+  {
+   "title": "GB men v India and Spain in the Pro League, 23-27 Feb",
+   "why": "Too close to the 22 Dec GB Women 23 Feb story.",
+   "scores": {
+    "reach": 7,
+    "emotion": 4,
+    "freshness": 3,
+    "shareability": 4,
+    "visual_hook": 5
+   },
+   "total": 23,
+   "picked": false
+  },
+  {
+   "title": "Junior Club Super 6s finals at Derby Arena, 23-24 Jan",
+   "why": "Already covered on 21 Dec.",
+   "scores": {
+    "reach": 4,
+    "emotion": 4,
+    "freshness": 2,
+    "shareability": 4,
+    "visual_hook": 4
+   },
+   "total": 18,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY FIVE",
+  "headline": "KIRK CUP FINAL DAY AT STORMONT",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "kind": "feature",
+   "event_date": "2026-12-27",
+   "tag": "PREVIEW · KIRK CUP FINAL",
+   "headline": "KIRK CUP FINAL DAY",
+   "body": "Lisnagarvey and Banbridge contest the men's Kirk Cup final at Playball, Stormont, with a 12 noon push-back today. Lisnagarvey reached it by beating Queen's 12-2 in the semi-final, reported on 17 Nov.",
+   "stat": "12-2",
+   "stat_label": "Lisnagarvey's semi-final win v Queen's",
+   "source": "Ulster Hockey · The Front Row Union",
+   "source_urls": [
+    "https://ulsterhockey.com/",
+    "https://www.thefrontrowunion.com/category/hockey/"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Lisnagarvey Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Banbridge Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Ulster Hockey",
+     "kind": "official",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-27",
+   "tag": "PREVIEW · ULSTER SHIELD",
+   "headline": "QUEEN'S v ARDS AT 2PM",
+   "body": "Defending champions Queen's meet Ards, who want a first Ulster Shield since 2014, at Stormont at 2pm today. Ards won their semi 6-0 with six scorers, and Queen's edged Larne 2-1 thanks to Eva Gaston's late goal.",
+   "stat": "6-0",
+   "stat_label": "Ards' semi-final win v Banbridge",
+   "source": "Ulster Hockey · The Front Row Union",
+   "source_urls": [
+    "https://ulsterhockey.com/",
+    "https://www.thefrontrowunion.com/2026/12/ulster-shield-ards-6-banbridge-0-semi-final"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Queen's University Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Ards Ladies Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Ulster Hockey",
+     "kind": "official",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-07-12",
+   "tag": "FEATURE · EUROCHAMPS27",
+   "headline": "SCOTLAND BOUND FOR LONDON",
+   "body": "Scotland's men won EuroHockey Qualifier I in Rome in July 2026, booking a place at EuroChamps27 with Italy. The tournament runs 28 July to 8 August 2027, with the semi-finals and finals at the Twickenham Stoop.",
+   "stat": "28 JUL",
+   "stat_label": "EuroChamps27 starts in London",
+   "source": "Wikipedia · England Hockey",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/2027_Men%27s_EuroHockey_Championship_Qualifiers",
+    "https://www.englandhockey.co.uk/international/eurochamps27"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Scottish Hockey",
+     "kind": "official",
+     "handle": "scottishhockey",
+     "handle_source": ""
+    },
+    {
+     "name": "EuroHockey",
+     "kind": "event",
+     "handle": "eurohockeyorg",
+     "handle_source": ""
+    },
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "scottishhockey",
+    "eurohockeyorg",
+    "englandhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-03-21",
+   "tag": "FEATURE · WOMEN'S EHL",
+   "headline": "TEDDINGTON GO TOP-FLIGHT",
+   "body": "Teddington are in the women's Premier Division for the first time this season, after sealing promotion on 21 March, and Buckingham are back after three seasons away. England Hockey welcomed eight new teams for 2026/27, and Bowdon 2s won Conference North to earn promotion to Division One.",
+   "stat": "8",
+   "stat_label": "new teams in the women's EHL",
+   "source": "England Hockey · The Hockey Paper",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/competitions-and-events/womens-hockey-league",
+    "https://www.englandhockey.co.uk/media/news/england-hockey-league-2026-27-season-team-updates",
+    "https://www.thehockeypaper.co.uk/articles/2026/09/24/england-hockey-premier-division"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Teddington Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Buckingham Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Bowdon Hightown Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "englandhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": null,
+   "tag": "EXPLAINER · ULSTER HOCKEY",
+   "headline": "THE THIRD TEAM ON PITCH",
+   "body": "Ulster Hockey's guide to match-day umpiring is titled \"The third team on the pitch\". It draws on its Umpire Etiquette and Responsibilities guidance, which sets out what officials can do before, during and after a match to keep games safe, fair and respectful.",
+   "stat": "3rd",
+   "stat_label": "The match official: the third team",
+   "source": "Ulster Hockey",
+   "source_urls": [
+    "https://ulsterhockey.com/"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Ulster Hockey",
+     "kind": "official",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY FIVE",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "story_poll": {
+  "question": "Who lifts the Kirk Cup at Stormont today?",
+  "options": [
+   "Lisnagarvey 🏑",
+   "Banbridge 🏑"
+  ],
+  "story": 1
+ },
+ "caption": "Kirk Cup final day: Lisnagarvey v Banbridge at Stormont 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🏑 Kirk Cup final day: Lisnagarvey v Banbridge, 12 noon at Stormont\n2️⃣ 🏆 Denman Ulster Shield final: Queen's v Ards, 2pm\n3️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland's men are bound for EuroChamps27 in London @scottishhockey @eurohockeyorg @englandhockey\n4️⃣ ⬆️ Teddington's first season in the women's Premier Division @englandhockey\n5️⃣ 🟨 Ulster Hockey on umpires: the third team on the pitch\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #grassrootshockey #ukhockey #eurochamps27",
+ "verification_notes": "No story is marked 'news' (all are 'feature'), so the 26 Dec staleness rule drops nothing. Search tool limit was reached before every check was finished. Story 1: the Ulster Hockey site confirms the men's Kirk Cup final, Lisnagarvey v Banbridge, at Playball, Stormont, on Sun 27 Dec, 12:00. The Front Row Union piece dated 17 Nov confirms Lisnagarvey 12-2 Queen's University, a win that put them in the final. Its text does not use the words 'semi-final'. The final is today, so event_date stays 27 Dec. Story 2: confirmed on the Ulster Hockey site. The final is Sun 27 Dec, 14:00 at Stormont. Queen's are retaining last season's title. Ards are chasing their first Ulster Shield since 2014. Ards beat Banbridge 6-0 with six scorers, a result also confirmed by The Front Row Union, dated 14 Dec. Queen's beat Larne 2-1 with Eva Gaston scoring two minutes from time. Ulster Hockey and The Front Row Union list some different scorers for the Ards game, so no scorer names are used. This is the women's Shield, unlike the men's Kirk Cup. Story 3: Scotland beat Italy 3-1 in the Qualifier I final in Rome on 12 July 2026, per FIH and Wikipedia. Scotland had already qualified by beating Croatia 6-4 on 11 July. Italy also qualified. EuroChamps27 runs 28 July to 8 August 2027, with the semi-finals and finals at the Twickenham Stoop, per England Hockey. event_date was wrongly 27 Dec and is corrected to 12 July 2026. The tag handles have no handle_source and I could not verify them. Story 4: Teddington's first-ever Premier Division season is confirmed. The promotion was sealed on 21 March 2026 (Richmond Council, The Hockey Paper), so event_date is corrected from 27 Dec. Two errors in the body are fixed. First, Buckingham were away for three seasons, not two. They went down after 2022/23 and played Division One North in 2023/24, 2024/25 and 2025/26. England Hockey's team-updates article and The Hockey Paper both say three years. The England Hockey women's league page and Buckingham HC's own site say two, which conflicts with the league tables. Second, Bowdon 2s were not one of the eight new teams. England Hockey's women's league page lists the eight new teams as Area League champions entering the Conferences: Timperley, City of York, Univ. of Nottingham 2s, Bedford, Southgate 2s, East Grinstead 2s, Witney and Penarth. Bowdon 2s won Conference North and were promoted to Division One. The same page also uses 'eight new teams' loosely for a wider group, so the stat '8' rests on that wording. Story 5: the Ulster Hockey site has an article headlined 'The third team on the pitch: Ulster Hockey's guide to match-day umpiring'. It is based on the Umpire Etiquette and Responsibilities guidance, covering what officials can do before, during and after a match to keep games safe, fair and respectful. 'The third team on the pitch' is the article's headline, not a quote from the guidance, so the body is reworded. I could not find the article's publication date. The '10 Dec' in the draft appears to be the date of the Queen's v Larne item, so I removed it. event_date is set to null until the date can be checked on the article itself. I kept the story because the content is verified. Re-check the date before publishing, or drop it if it can't be confirmed. Shortlist: scores and totals add up. I left the 'biggest men's club cup day in Ulster' wording as editorial opinion.",
+ "dm_list": [
+  {
+   "story": 1,
+   "name": "Lisnagarvey Hockey Club",
+   "handle": "",
+   "headline": "KIRK CUP FINAL DAY",
+   "kind": "club"
+  },
+  {
+   "story": 1,
+   "name": "Banbridge Hockey Club",
+   "handle": "",
+   "headline": "KIRK CUP FINAL DAY",
+   "kind": "club"
+  },
+  {
+   "story": 2,
+   "name": "Queen's University Hockey Club",
+   "handle": "",
+   "headline": "QUEEN'S v ARDS AT 2PM",
+   "kind": "club"
+  },
+  {
+   "story": 2,
+   "name": "Ards Ladies Hockey Club",
+   "handle": "",
+   "headline": "QUEEN'S v ARDS AT 2PM",
+   "kind": "club"
+  },
+  {
+   "story": 3,
+   "name": "EuroHockey",
+   "handle": "eurohockeyorg",
+   "headline": "SCOTLAND BOUND FOR LONDON",
+   "kind": "event"
+  },
+  {
+   "story": 4,
+   "name": "Teddington Hockey Club",
+   "handle": "",
+   "headline": "TEDDINGTON GO TOP-FLIGHT",
+   "kind": "club"
+  },
+  {
+   "story": 4,
+   "name": "Buckingham Hockey Club",
+   "handle": "",
+   "headline": "TEDDINGTON GO TOP-FLIGHT",
+   "kind": "club"
+  },
+  {
+   "story": 4,
+   "name": "Bowdon Hightown Hockey Club",
+   "handle": "",
+   "headline": "TEDDINGTON GO TOP-FLIGHT",
+   "kind": "club"
+  }
+ ]
+}

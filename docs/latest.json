@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26",
- "label": "SAT 26 DEC 2026",
+ "date": "2026-12-27",
+ "label": "SUN 27 DEC 2026",
  "images": [
   "01_cover.jpg",
   "02_story.jpg",
@@ -10,83 +10,82 @@
   "06_story.jpg",
   "07_follow.jpg"
  ],
- "caption": "Eight Exeter players in GB's next-gen squad: the uni pipeline feeding British hockey 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🇬🇧 Universities power GB's EDP squads: eight from Exeter, seven women from Loughborough @gbhockey @hockey_wales\n2️⃣ 👏 90 years old and 77 of them at Tring Hockey Club\n3️⃣ 🎉 East London Hockey Club celebrates 35 years\n4️⃣ 🔥 Looking back at Exeter's six-point Premier Division weekend (28-29 Nov)\n5️⃣ 🌍 EuroChamps27's Social Impact Plan and Flyerz hockey @englandhockey @eurohockeyorg\n\nIt's a quiet Christmas break, so we've gone with features today. Fresh results and news are back as the leagues return.\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #gbhockey #englandhockey #grassrootshockey",
+ "caption": "Kirk Cup final day: Lisnagarvey v Banbridge at Stormont 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🏑 Kirk Cup final day: Lisnagarvey v Banbridge, 12 noon at Stormont\n2️⃣ 🏆 Denman Ulster Shield final: Queen's v Ards, 2pm\n3️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland's men are bound for EuroChamps27 in London @scottishhockey @eurohockeyorg @englandhockey\n4️⃣ ⬆️ Teddington's first season in the women's Premier Division @englandhockey\n5️⃣ 🟨 Ulster Hockey on umpires: the third team on the pitch\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #grassrootshockey #ukhockey #eurochamps27",
  "reel": "reel.mp4",
- "reel_caption": "Eight Exeter players in GB's next-gen squad: the uni pipeline feeding British hockey 🏑\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily Five every morning\n\n#hockey #fieldhockeyinsider #gbhockey #englandhockey #grassrootshockey",
+ "reel_caption": "Kirk Cup final day: Lisnagarvey v Banbridge at Stormont 🏑\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily Five every morning\n\n#hockey #fieldhockeyinsider #grassrootshockey #ukhockey #eurochamps27",
  "story_poll": {
-  "question": "Which uni is hockey's biggest talent factory?",
+  "question": "Who lifts the Kirk Cup at Stormont today?",
   "options": [
-   "Loughborough",
-   "Exeter",
-   "Edinburgh",
-   "Somewhere else"
+   "Lisnagarvey 🏑",
+   "Banbridge 🏑"
   ],
   "story": 1
  },
+ "story": "story.jpg",
  "dm_list": [
   {
    "story": 1,
-   "name": "University of Exeter Hockey",
+   "name": "Lisnagarvey Hockey Club",
    "handle": "",
-   "headline": "UNIS POWER GB'S NEXT WAVE",
+   "headline": "KIRK CUP FINAL DAY",
    "kind": "club",
-   "message": "Hi! 👋 We featured University of Exeter Hockey in today's Daily Five on @fieldhockeyinsider (\"Unis Power Gb'S Next Wave\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Lisnagarvey Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Kirk Cup Final Day\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 1,
-   "name": "Loughborough University Hockey",
+   "name": "Banbridge Hockey Club",
    "handle": "",
-   "headline": "UNIS POWER GB'S NEXT WAVE",
+   "headline": "KIRK CUP FINAL DAY",
    "kind": "club",
-   "message": "Hi! 👋 We featured Loughborough University Hockey in today's Daily Five on @fieldhockeyinsider (\"Unis Power Gb'S Next Wave\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Banbridge Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Kirk Cup Final Day\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 2,
-   "name": "Tring Hockey Club",
+   "name": "Queen's University Hockey Club",
    "handle": "",
-   "headline": "90 YEARS OLD, 77 AT TRING",
+   "headline": "QUEEN'S v ARDS AT 2PM",
    "kind": "club",
-   "message": "Hi! 👋 We featured Tring Hockey Club in today's Daily Five on @fieldhockeyinsider (\"90 Years Old, 77 At Tring\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Queen's University Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Queen'S V Ards At 2Pm\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+  },
+  {
+   "story": 2,
+   "name": "Ards Ladies Hockey Club",
+   "handle": "",
+   "headline": "QUEEN'S v ARDS AT 2PM",
+   "kind": "club",
+   "message": "Hi! 👋 We featured Ards Ladies Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Queen'S V Ards At 2Pm\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 3,
-   "name": "East London Hockey Club",
-   "handle": "",
-   "headline": "EAST LONDON HITS 35",
-   "kind": "club",
-   "message": "Hi! 👋 We featured East London Hockey Club in today's Daily Five on @fieldhockeyinsider (\"East London Hits 35\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "name": "EuroHockey",
+   "handle": "eurohockeyorg",
+   "headline": "SCOTLAND BOUND FOR LONDON",
+   "kind": "event",
+   "message": "Hi! 👋 We featured EuroHockey in today's Daily Five on @fieldhockeyinsider (\"Scotland Bound For London\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 4,
-   "name": "Kaden Draysey",
+   "name": "Teddington Hockey Club",
    "handle": "",
-   "headline": "EXETER'S SIX-POINT WEEKEND",
-   "kind": "player",
-   "message": "Hi! 👋 We featured Kaden Draysey in today's Daily Five on @fieldhockeyinsider (\"Exeter'S Six-Point Weekend\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "headline": "TEDDINGTON GO TOP-FLIGHT",
+   "kind": "club",
+   "message": "Hi! 👋 We featured Teddington Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Teddington Go Top-Flight\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 4,
-   "name": "Oxted Hockey Club",
+   "name": "Buckingham Hockey Club",
    "handle": "",
-   "headline": "EXETER'S SIX-POINT WEEKEND",
+   "headline": "TEDDINGTON GO TOP-FLIGHT",
    "kind": "club",
-   "message": "Hi! 👋 We featured Oxted Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Exeter'S Six-Point Weekend\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Buckingham Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Teddington Go Top-Flight\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 4,
-   "name": "Bowdon Hockey Club",
+   "name": "Bowdon Hightown Hockey Club",
    "handle": "",
-   "headline": "EXETER'S SIX-POINT WEEKEND",
+   "headline": "TEDDINGTON GO TOP-FLIGHT",
    "kind": "club",
-   "message": "Hi! 👋 We featured Bowdon Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Exeter'S Six-Point Weekend\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
-  },
-  {
-   "story": 5,
-   "name": "Lee Valley Hockey and Tennis Centre",
-   "handle": "",
-   "headline": "EUROS' SOCIAL IMPACT PLAN",
-   "kind": "club",
-   "message": "Hi! 👋 We featured Lee Valley Hockey and Tennis Centre in today's Daily Five on @fieldhockeyinsider (\"Euros' Social Impact Plan\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Bowdon Hightown Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Teddington Go Top-Flight\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   }
  ]
 }

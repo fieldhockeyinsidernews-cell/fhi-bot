@@ -1,0 +1,15 @@
+name: Widgets dump
+on:
+  push:
+    paths: [widgets_dump.py, .github/workflows/widgets-dump.yml]
+  workflow_dispatch:
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests && python widgets_dump.py
+        env:
+          WP_URL: ${{ vars.WP_URL }}
+          WP_USER: ${{ vars.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}

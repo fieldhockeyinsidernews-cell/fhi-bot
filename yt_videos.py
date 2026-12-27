@@ -36,6 +36,17 @@ def channel_id():
     return m.group(1)
 
 
+def tidy(title):
+    """'Epic shootout! | Argentina v Great Britain Game Two Highlights | FIH Hockey Pro League 26/27'
+    becomes 'Epic shootout! Argentina v Great Britain, Game Two highlights' (the tag already names the competition)."""
+    parts = [p.strip() for p in title.split("|") if p.strip()]
+    keep = [p for p in parts if not re.search(r"\b(FIH|pro ?league|olympic|world cup|nations cup)\b", p, re.I)] or parts[:1]
+    t = " ".join(keep)
+    t = re.sub(r",?\s+(Game \w+)", r", \1", t)
+    t = re.sub(r"\bHighlights\b", "highlights", t)
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
 def tag_for(title, desc):
     t = title + " " + desc[:1500]
     side = "WOMEN" if WOMEN.search(t) else ("MEN" if MEN.search(t) else "GB")
@@ -61,7 +72,7 @@ def feed(cid):
         # (descriptions often mention "England and GB Hockey", so GB alone there doesn't count).
         if not GB.search(title) and not GB_TEAM.search(desc[:500]):
             continue
-        out.append({"id": vid, "title": title, "channel": CHANNEL, "tag": tag_for(title, desc),
+        out.append({"id": vid, "title": tidy(title), "channel": CHANNEL, "tag": tag_for(title, desc),
                     "published": e.findtext("a:published", "", NS)})
     return out
 
@@ -83,7 +94,9 @@ def main():
         if not old:
             sys.exit(0)
         return
-    if [v["id"] for v in vids] == [v["id"] for v in old]:
+    for v in vids:
+        v["title"] = tidy(v["title"])
+    if vids == old:
         print("No change")
         return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

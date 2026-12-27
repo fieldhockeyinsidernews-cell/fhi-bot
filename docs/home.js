@@ -2,7 +2,8 @@
    Usage on the website: <div id="fhi-home"></div><script src="https://fieldhockeyinsidernews-cell.github.io/fhi-bot/home.js" defer></script>
    - "Today's Daily Five" and the 15-second Reel update themselves from the bot's files every morning.
    - "Latest from FHI" reads the newest posts straight from WordPress.
-   - To change the videos, edit the VIDEOS list below (YouTube id + title + channel). */
+   - "GB Highlights" loads the newest three GB men's/women's videos from videos.json, which the
+     "GB videos" workflow refreshes from the England and GB Hockey YouTube channel. VIDEOS below is the fallback. */
 (function () {
   'use strict';
   var mount = document.getElementById('fhi-home');
@@ -269,7 +270,7 @@
     $('cards').innerHTML = '<p>See the latest on our <a style="color:#1F5BFF;font-weight:800" href="' + SITE + '/category/daily-five/">news page</a>.</p>';
   });
 
-  // ---------- Video hub ----------
+  // ---------- Video hub (newest GB videos, refreshed by the bot into videos.json) ----------
   var cur = 0;
   function show(i, play) {
     cur = i;
@@ -283,11 +284,21 @@
     }
     [].forEach.call(root.querySelectorAll('.it'), function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); });
   }
-  $('pl').innerHTML = VIDEOS.map(function (v, i) {
-    return '<button class="it" aria-pressed="false"><span class="th" style="background-image:url(\'' + thumb(v.id) + '\')"></span><span><small>' + esc(v.tag) + '</small><h4>' + esc(v.title) + '</h4></span></button>';
-  }).join('');
-  [].forEach.call(root.querySelectorAll('.it'), function (b, i) { b.addEventListener('click', function () { show(i, true); }); });
+  function drawVideos() {
+    $('pl').innerHTML = VIDEOS.map(function (v, i) {
+      return '<button class="it" aria-pressed="false"><span class="th" style="background-image:url(\'' + thumb(v.id) + '\')"></span><span><small>' + esc(v.tag) + '</small><h4>' + esc(v.title) + '</h4></span></button>';
+    }).join('');
+    [].forEach.call(root.querySelectorAll('.it'), function (b, i) { b.addEventListener('click', function () { show(i, true); }); });
+    show(0, false);
+  }
   $('pv').addEventListener('click', function () { if (!this.querySelector('iframe')) show(cur, true); });
   $('pv').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !this.querySelector('iframe')) { e.preventDefault(); show(cur, true); } });
-  show(0, false);
+  drawVideos();
+  fetch(PAGES + '/videos.json' + bust()).then(function (r) { return r.json(); }).then(function (d) {
+    var list = (d && d.videos || []).filter(function (v) { return v && /^[\w-]{11}$/.test(v.id); }).slice(0, 3);
+    if (list.length === 3 && list.map(function (v) { return v.id; }).join() !== VIDEOS.map(function (v) { return v.id; }).join()) {
+      if ($('pv').querySelector('iframe')) return; // don't interrupt someone already watching
+      VIDEOS = list; drawVideos();
+    }
+  }).catch(function () {});
 })();

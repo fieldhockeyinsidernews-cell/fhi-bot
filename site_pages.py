@@ -7,9 +7,12 @@ Each page is two files with the same name:
   python site_pages.py                       -> every page in site_pages/
   python site_pages.py site_pages/x.json     -> one page
 
-Safety: this script only ever writes drafts. A page that doesn't exist yet is created as a draft.
+Safety: by default this script only writes drafts. A page that doesn't exist yet is created as a draft.
 A page that is still a draft is updated. A page that is already published (or scheduled, pending
 or private) is never touched: publishing and live changes stay with Matt.
+Exceptions only where Matt has approved them in the page's .json:
+  "publish": true       create or update the page as published
+  "live_updates": true  keep updating it after it's live (e.g. the club directory as clubs are added)
 Env: WP_URL, WP_USER, WP_APP_PASSWORD (the same ones the Daily Five uses).
 """
 import base64
@@ -54,18 +57,20 @@ def sync(meta_path):
     html_path = meta_path.with_suffix(".html")
     slug, title = meta["slug"], meta["title"]
     body = {"title": title, "content": wrap(html_path.read_text())}
+    if meta.get("publish"):
+        body["status"] = "publish"
     api, s = _api()
     page = find(api, s, slug)
     if page is None:
-        r = s.post(f"{api}/pages", json={**body, "slug": slug, "status": "draft"}, timeout=60)
+        r = s.post(f"{api}/pages", json={"status": "draft", **body, "slug": slug}, timeout=60)
         r.raise_for_status()
         p = r.json()
-        print(f"Created draft: {title} (page {p['id']})")
-    elif page["status"] == "draft":
+        print(f"Created ({p['status']}): {title} (page {p['id']})")
+    elif page["status"] == "draft" or (page["status"] == "publish" and meta.get("live_updates")):
         r = s.post(f"{api}/pages/{page['id']}", json=body, timeout=60)
         r.raise_for_status()
         p = r.json()
-        print(f"Updated draft: {title} (page {p['id']})")
+        print(f"Updated ({p['status']}): {title} (page {p['id']})")
     else:
         print(f"Skipped: '{title}' is already {page['status']}. Live pages are only changed by hand.")
         return

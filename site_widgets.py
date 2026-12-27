@@ -45,7 +45,7 @@ def is_live(api, s, slug):
 
 def apply(content, ops, api, s):
     for op in ops:
-        kind, m = op["type"], _li(op["match"])
+        kind, m = op["type"], _li(op.get("match", "\x00"))
         if kind != "insert_after_li" and op.get("when_published") and m.search(content) \
                 and not is_live(api, s, op["when_published"]):
             print("Waiting: page", op["when_published"], "isn't published yet")
@@ -58,6 +58,20 @@ def apply(content, ops, api, s):
             if m.search(content):
                 content = m.sub("", content, count=1)
                 print("Removed:", op["match"])
+        elif kind == "retitle":
+            if op["marker"] in content:
+                continue
+            mh = re.search(r"<h(\d)((?:(?!data-fhi)[^>])*)>\s*" + re.escape(op["from"]) + r"\s*</h\1>", content, re.I)
+            if mh:
+                content = content[:mh.start()] + f'<h{mh.group(1)}{mh.group(2)} {op["marker"]}>{op["to"]}</h{mh.group(1)}>' + content[mh.end():]
+                print("Heading:", op["from"], "->", op["to"])
+        elif kind == "replace_ul":
+            if op["marker"] in content:
+                continue
+            mu = re.search(r"(<ul\b[^>]*>)(?:(?!</ul>).)*?" + re.escape(op["match"]) + r".*?</ul>", content, re.S)
+            if mu:
+                content = content[:mu.start()] + op["html"].replace("{ul}", mu.group(1)) + content[mu.end():]
+                print("Rebuilt list:", op["match"])
         elif kind == "insert_after_li":
             if _href(op["html"]) in content:
                 continue
@@ -79,7 +93,10 @@ def run(path):
     w = r.json()
     raw = dict(w["instance"]["raw"])
     new = apply(raw.get("content", ""), spec["ops"], api, s)
-    if new == raw.get("content", ""):
+    if spec.get("title") and (raw.get("title") or "").strip().lower() == spec.get("title_from", "").lower():
+        raw["title"] = spec["title"]
+        print("Title:", spec["title"])
+    elif new == raw.get("content", ""):
         print(spec["widget"], "unchanged")
         return
     raw["content"] = new

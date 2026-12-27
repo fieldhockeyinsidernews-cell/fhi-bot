@@ -46,6 +46,10 @@ def is_live(api, s, slug):
 def apply(content, ops, api, s):
     for op in ops:
         kind, m = op["type"], _li(op["match"])
+        if kind != "insert_after_li" and op.get("when_published") and m.search(content) \
+                and not is_live(api, s, op["when_published"]):
+            print("Waiting: page", op["when_published"], "isn't published yet")
+            continue
         if kind == "replace_li":
             if m.search(content):
                 content = m.sub(lambda _: op["html"], content, count=1)

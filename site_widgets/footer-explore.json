@@ -1,6 +1,40 @@
-{"widget": "custom_html-6", "ops": [
- {"type": "replace_li", "match": ">Hockey Word<", "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/fun-games/\">Fun &amp; Games</a></li>"},
- {"type": "remove_li", "match": ">Penalty Stroke Challenge<"},
- {"type": "insert_after_li", "match": ">Stick Bow Explained<", "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/practise-at-home/\">Practise at Home</a></li>", "when_published": "practise-at-home"},
- {"type": "replace_li", "match": ">Contact us<", "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/find-a-club/\">Find a Club</a></li>", "when_published": "find-a-club"}
-]}
+{
+ "widget": "custom_html-6",
+ "ops": [
+  {
+   "type": "replace_li",
+   "match": ">Hockey Word<",
+   "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/fun-games/\">Fun &amp; Games</a></li>"
+  },
+  {
+   "type": "remove_li",
+   "match": ">Penalty Stroke Challenge<"
+  },
+  {
+   "type": "insert_after_li",
+   "match": ">Stick Bow Explained<",
+   "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/practise-at-home/\">Practise at Home</a></li>",
+   "when_published": "practise-at-home"
+  },
+  {
+   "type": "replace_li",
+   "match": ">Contact us<",
+   "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/find-a-club/\">Find a Club</a></li>",
+   "when_published": "find-a-club"
+  },
+  {
+   "type": "retitle",
+   "from": "Explore",
+   "to": "Useful",
+   "marker": "data-fhi=\"useful\""
+  },
+  {
+   "type": "replace_ul",
+   "match": ">Find a Club<",
+   "marker": "data-fhi=\"explore\"",
+   "html": "{ul}<li><a href=\"https://fieldhockeyinsider.co.uk/match-centre-2/\">Match Centre</a></li><li><a href=\"https://fieldhockeyinsider.co.uk/find-a-club/\">Find a Club</a></li><li><a href=\"https://fieldhockeyinsider.co.uk/directory/\">Hockey Directory</a></li><li><a href=\"https://fieldhockeyinsider.co.uk/history-and-rules/\">History &amp; Rules</a></li><li><a href=\"https://fieldhockeyinsider.co.uk/uk-leagues-explained/\">UK Leagues Explained</a></li><li><a href=\"https://fieldhockeyinsider.co.uk/hockey-stick-bow-explained/\">Stick Bow Explained</a></li><li><a href=\"https://fieldhockeyinsider.co.uk/practise-at-home/\">Practise at Home</a></li></ul><h3 data-fhi=\"explore\" style=\"margin-top:34px\">Explore</h3>{ul}<li><a href=\"https://fieldhockeyinsider.co.uk/category/daily-five/\">The Daily Five</a></li><li><a href=\"https://fieldhockeyinsider.co.uk/category/opinion/\">Opinion</a></li><li><a href=\"https://fieldhockeyinsider.co.uk/category/news/\">News</a></li><li><a href=\"https://fieldhockeyinsider.co.uk/category/kit-talk/\">Kit Talk</a></li><li><a href=\"https://fieldhockeyinsider.co.uk/fun-games/\">Fun &amp; Games</a></li></ul>"
+  }
+ ],
+ "title": "Useful",
+ "title_from": "Explore"
+}

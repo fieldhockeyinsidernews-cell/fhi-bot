@@ -65,6 +65,10 @@ def apply(content, ops, api, s):
             if mh:
                 content = content[:mh.start()] + f'<h{mh.group(1)}{mh.group(2)} {op["marker"]}>{op["to"]}</h{mh.group(1)}>' + content[mh.end():]
                 print("Heading:", op["from"], "->", op["to"])
+        elif kind == "set_content":
+            if op["marker"] not in content:
+                content = op["html"]
+                print("Replaced whole widget content")
         elif kind == "replace_ul":
             if op["marker"] in content:
                 continue

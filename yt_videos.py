@@ -37,7 +37,7 @@ def channel_id():
 
 
 def tag_for(title, desc):
-    t = title + " " + desc[:400]
+    t = title + " " + desc[:1500]
     side = "WOMEN" if WOMEN.search(t) else ("MEN" if MEN.search(t) else "GB")
     comp = next((lab for key, lab in COMPS if re.search(key, t, re.I)), "HIGHLIGHTS")
     return side + " \u00b7 " + comp

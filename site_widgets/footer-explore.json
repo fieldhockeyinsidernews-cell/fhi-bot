@@ -1,0 +1,5 @@
+{"widget": "custom_html-6", "ops": [
+ {"type": "replace_li", "match": ">Hockey Word<", "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/fun-games/\">Fun &amp; Games</a></li>"},
+ {"type": "remove_li", "match": ">Penalty Stroke Challenge<"},
+ {"type": "insert_after_li", "match": ">Stick Bow Explained<", "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/practise-at-home/\">Practise at Home</a></li>", "when_published": "practise-at-home"}
+]}

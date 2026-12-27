@@ -1,0 +1,84 @@
+<style>
+.fhc{font-family:Inter,Arial,sans-serif;color:#0A0F1C;max-width:1100px;margin:0 auto}
+.fhc *{box-sizing:border-box}
+.fhc-hero{background:#0A0F1C;color:#DCE1EC;border-radius:18px;padding:40px 26px;margin:30px 0 24px}
+.fhc-hero .k{display:inline-block;background:#D4FF3F;color:#0A0F1C;font-weight:700;font-size:12px;letter-spacing:.08em;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.fhc h1,.fhc h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 12px}
+.fhc-hero h1{color:#fff;font-size:clamp(34px,5vw,54px)}
+.fhc-hero p{max-width:64ch;font-size:16.5px;line-height:1.6;margin:0 0 8px}
+.fhc-bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;position:sticky;top:0;background:#fff;padding:10px 0;z-index:5}
+.fhc-bar input,.fhc-bar select{font:16px Inter,Arial,sans-serif;padding:12px 14px;border:2px solid #DDE2EC;border-radius:12px;min-height:48px;background:#fff;color:#0A0F1C}
+.fhc-bar input{flex:1 1 260px}
+.fhc-bar input:focus,.fhc-bar select:focus{outline:none;border-color:#1F5BFF}
+.fhc-count{font-size:14px;color:#5A6378;margin:0 0 12px}
+.fhc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.fhc-card{border:1px solid #DDE2EC;border-radius:16px;padding:18px;background:#fff;display:flex;flex-direction:column}
+.fhc-card h3{font-size:19px;margin:0 0 4px}
+.fhc-card .ar{font-size:13px;color:#5A6378;margin:0 0 10px}
+.fhc-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.fhc-tags span{font-size:11.5px;font-weight:700;letter-spacing:.04em;background:#0A0F1C;color:#D4FF3F;border-radius:999px;padding:4px 10px}
+.fhc-tags span.u{background:#EEF2FF;color:#1F5BFF}
+.fhc-card .gr{font-size:14px;line-height:1.5;color:#3a4256;margin:0 0 12px;flex:1}
+.fhc-links{display:flex;flex-wrap:wrap;gap:8px}
+.fhc-links a{font-size:13.5px;font-weight:700;text-decoration:none;border-radius:10px;padding:9px 12px;background:#F2F4F8;color:#0A0F1C}
+.fhc-links a.w{background:#0A0F1C;color:#D4FF3F}
+.fhc-links a:hover{background:#1F5BFF;color:#fff}
+.fhc-empty{padding:30px;text-align:center;color:#5A6378;background:#F2F4F8;border-radius:16px;display:none}
+.fhc-claim{background:#D4FF3F;border-radius:16px;padding:22px 24px;margin:30px 0}
+.fhc-claim h2{font-size:28px}
+.fhc-claim p{margin:0 0 10px;font-size:15.5px;line-height:1.6}
+.fhc-claim a{color:#0A0F1C;font-weight:700}
+.fhc-small{font-size:13px;color:#5A6378;line-height:1.6;margin:0 0 40px}
+</style>
+<div class="fhc">
+<section class="fhc-hero">
+<span class="k">FIND A CLUB</span>
+<h1>Find a hockey club near you</h1>
+<p>Looking to start, come back or move clubs? Search by club name, town or postcode, then head straight to the club's website, socials or inbox.</p>
+<p>We're building this league by league, starting with the England Hockey League Premier Division. More clubs are added every week.</p>
+</section>
+<div class="fhc-bar">
+<input id="fhcq" type="search" placeholder="Search club, town or postcode" aria-label="Search clubs">
+<select id="fhcl" aria-label="Filter by league"><option value="">All leagues</option><option>Men's Premier</option><option>Women's Premier</option></select>
+</div>
+<p class="fhc-count" id="fhcn"></p>
+<div class="fhc-grid" id="fhcg"></div>
+<div class="fhc-empty" id="fhce">No clubs match that search yet. We're adding more every week.</div>
+<div class="fhc-claim">
+<h2>Is your club missing, or are the details wrong?</h2>
+<p>Run a club? Send us your website, socials, home pitch and the best inbox for new players, and we'll add or update your listing for free.</p>
+<p><a href="https://fieldhockeyinsider.co.uk/contact/">Add or update your club &rarr;</a></p>
+</div>
+<p class="fhc-small">Details come from each club's own website and public listings, and were checked in December 2026. We only list club-level contacts, never volunteers' personal details.</p>
+</div>
+<script>
+(function(){
+var C=[{"n":"Beeston","c":"Nottinghamshire","t":"Nottingham","g":"Nottingham Hockey Centre, University Boulevard, NG7 2PS","w":"https://www.beestonhockeyclub.com/","e":"secretary@beestonhockeyclub.com","ig":"","l":["Men's Premier"]},{"n":"Bowdon","c":"Cheshire","t":"Altrincham","g":"The Bowdon Club, South Downs Road, Bowdon, WA14 3DT","w":"https://www.bowdonhockey.co.uk/","e":"secretary@bowdonhockey.co.uk","ig":"bowdonhc","l":["Men's Premier","Women's Premier"]},{"n":"Buckingham","c":"Buckinghamshire","t":"Buckingham","g":"Stowe School, Buckingham, MK18 5EH","w":"https://www.buckinghamhc.co.uk/","e":"secretary@buckinghamhc.co.uk","ig":"buckingham_hc","l":["Women's Premier"]},{"n":"Cardiff & Met","c":"Wales (plays in the EHL)","t":"Cardiff","g":"Sport Wales National Centre, Sophia Gardens, CF11 9SW","w":"https://cardiffandmet.co.uk/","e":"cardiffandmet.sec@gmail.com","ig":"cardiffandmethockey","l":["Men's Premier"]},{"n":"Durham University","c":"County Durham","t":"Durham","g":"Graham Sports Centre, Maiden Castle, DH1 3SE","w":"https://www.durham.ac.uk/colleges-and-student-experience/team-durham/performance/university-sport/hockey/","e":"hockeyrecruitment@durham.ac.uk","ig":"","l":["Women's Premier"],"u":1},{"n":"East Grinstead","c":"West Sussex","t":"East Grinstead","g":"East Grinstead Sports Club, Saint Hill Road, RH19 4JU","w":"https://eghockey.co.uk/","e":"info@eghockey.co.uk","ig":"eastgrinsteadhc","l":["Men's Premier","Women's Premier"]},{"n":"Hampstead & Westminster","c":"London","t":"Maida Vale","g":"Paddington Recreation Ground, Randolph Avenue, W9 1PD","w":"https://www.hwhc.co.uk/","f":"https://www.hwhc.co.uk/clubContacts","ig":"hwhcofficial","l":["Men's Premier","Women's Premier"]},{"n":"Holcombe","c":"Kent","t":"Rochester","g":"Holcombe Park, Curtis Way, Rochester, ME1 2TQ","w":"https://holcombe.hockey/","e":"general@holcombe.hockey","ig":"holcombehc","l":["Men's Premier"]},{"n":"Loughborough Students","c":"Leicestershire","t":"Loughborough","g":"Loughborough University campus","w":"https://www.lboro.ac.uk/sport/sports/hockey/womens/","f":"https://www.lboro.ac.uk/sport/contact","ig":"","l":["Women's Premier"],"u":1},{"n":"Old Georgians","c":"Surrey","t":"Addlestone","g":"St George's College, Weybridge Road, KT15 2QS","w":"https://www.oghc.org/","f":"https://www.oghc.org/our-club/club-contacts","ig":"ogs_hockey","l":["Men's Premier"]},{"n":"Oxted","c":"Surrey","t":"Oxted","g":"See club website","w":"https://www.oxtedhockeyclub.com/","f":"https://www.oxtedhockeyclub.com/contact-us","ig":"oxtedhc","l":["Men's Premier"]},{"n":"Reading","c":"Berkshire","t":"Reading","g":"Reading Cricket & Hockey Club, RG4 6ST","w":"https://www.readinghockeyclub.org.uk/","e":"secretary@readinghockeyclub.org.uk","ig":"readinghockeyclub","l":["Men's Premier","Women's Premier"]},{"n":"Surbiton","c":"Surrey","t":"Long Ditton","g":"Sugden Road, Long Ditton, KT7 0AE","w":"https://www.surbitonhc.com/","e":"clubsec@surbitonhc.com","ig":"surbitonhc","l":["Men's Premier","Women's Premier"]},{"n":"Teddington","c":"London","t":"Teddington","g":"Teddington School, Broom Road, TW11 9PJ","w":"https://www.teddingtonhockey.club/","e":"opsandadmin@teddingtonhc.com","ig":"teddingtonhockey","l":["Women's Premier"]},{"n":"University of Birmingham","c":"West Midlands","t":"Birmingham","g":"University of Birmingham, B15 2TT","w":"https://www.sportandfitness.bham.ac.uk/","e":"info@sportandfitness.bham.ac.uk","ig":"","l":["Women's Premier"],"u":1},{"n":"University of Exeter","c":"Devon","t":"Exeter","g":"University of Exeter Sports Park, Streatham Campus, EX4 4QN","w":"https://www.exeteruniversityhockeyclub.com/","ig":"","l":["Men's Premier"],"u":1},{"n":"University of Nottingham","c":"Nottinghamshire","t":"Nottingham","g":"David Ross Sports Village, NG7 2RD","w":"https://www.universityofnottinghamhockey.com/","f":"https://www.universityofnottinghamhockey.com/contact","ig":"","l":["Women's Premier"],"u":1},{"n":"Wimbledon","c":"London","t":"Wimbledon","g":"The Wimbledon Club, Church Road, SW19 5AG","w":"https://www.twchockey.co.uk/","e":"newmembers@twchockey.co.uk","ig":"wimbledonhc","l":["Men's Premier","Women's Premier"]}];
+var g=document.getElementById('fhcg'),q=document.getElementById('fhcq'),l=document.getElementById('fhcl'),n=document.getElementById('fhcn'),e=document.getElementById('fhce');
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function card(c){
+ var h='<div class="fhc-card"><h3>'+esc(c.n)+'</h3><div class="ar">'+esc(c.t)+' &middot; '+esc(c.c)+'</div><div class="fhc-tags">';
+ c.l.forEach(function(x){h+='<span>'+esc(x)+'</span>';});
+ if(c.u)h+='<span class="u">UNIVERSITY CLUB</span>';
+ h+='</div><div class="gr"><b>Home pitch:</b> '+esc(c.g)+'</div><div class="fhc-links">';
+ h+='<a class="w" href="'+esc(c.w)+'" target="_blank" rel="noopener">Website</a>';
+ if(c.ig)h+='<a href="https://www.instagram.com/'+esc(c.ig)+'/" target="_blank" rel="noopener">Instagram</a>';
+ if(c.e)h+='<a href="mailto:'+esc(c.e)+'">Email the club</a>';
+ else if(c.f)h+='<a href="'+esc(c.f)+'" target="_blank" rel="noopener">Contact the club</a>';
+ return h+'</div></div>';
+}
+function norm(s){return String(s||'').toLowerCase().replace(/\s+/g,'');}
+function draw(){
+ var t=norm(q.value),lg=l.value;
+ var r=C.filter(function(c){
+  if(lg&&c.l.indexOf(lg)<0)return false;
+  if(!t)return true;
+  return norm(c.n+c.t+c.c+c.g).indexOf(t)>=0;
+ });
+ g.innerHTML=r.map(card).join('');
+ n.textContent=r.length+(r.length==1?' club':' clubs');
+ e.style.display=r.length?'none':'block';
+}
+q.addEventListener('input',draw);l.addEventListener('change',draw);draw();
+})();
+</script>

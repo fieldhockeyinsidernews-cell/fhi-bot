@@ -31,7 +31,7 @@
 </style></head><body>
 <header><h1>FIELD HOCKEY INSIDER</h1><div class="date" id="d">Loading…</div>
 <p class="tip">Carousel: press and hold each slide → Save to Photos (in order 1–7), copy the caption, post. Reel: download the video, post it as a Reel and add music in the app.</p></header>
-<div class="reel" id="r" hidden><video id="rv" controls playsinline muted loop></video>
+<div class="reel" id="r" hidden><h2 style="font-family:Anton,Impact,sans-serif;font-weight:400;color:#D4FF3F;margin:0 0 10px;font-size:22px">TODAY'S REEL</h2><video id="rv" controls playsinline muted loop preload="metadata"></video>
 <a id="ra" download>Download today's Reel (15s video)</a>
 <pre id="rt"></pre><button id="rb">Copy Reel caption</button></div>
 <div class="box" id="pl" hidden><h2>TODAY'S STORY</h2>
@@ -56,7 +56,7 @@ fetch("latest.json?" + Date.now()).then(r => r.json()).then(p => {
   });
   if (p.reel) {
     const u = "posts/" + p.date + "/" + p.reel;
-    document.getElementById("rv").src = u; document.getElementById("ra").href = u;
+    document.getElementById("rv").poster = "posts/" + p.date + "/reel_cover.jpg"; document.getElementById("rv").src = u; document.getElementById("ra").href = u;
     document.getElementById("rt").textContent = p.reel_caption || "";
     document.getElementById("r").hidden = false;
     document.getElementById("rb").onclick = async () => {

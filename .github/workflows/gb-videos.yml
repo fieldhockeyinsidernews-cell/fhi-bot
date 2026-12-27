@@ -1,0 +1,37 @@
+name: GB videos
+
+# Refreshes docs/videos.json with the newest three GB men's/women's videos from the
+# England and GB Hockey YouTube channel, for the homepage "GB Highlights" section.
+on:
+  schedule:
+    - cron: "41 */2 * * *"
+  push:
+    paths: [yt_videos.py, .github/workflows/gb-videos.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-five
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Find the newest GB videos
+        run: python yt_videos.py
+      - name: Publish
+        run: |
+          git config user.name "fhi-bot"
+          git config user.email "fhi-bot@users.noreply.github.com"
+          git add docs/videos.json
+          git diff --cached --quiet || git commit -m "GB videos update"
+          git pull --rebase -q || true
+          git push

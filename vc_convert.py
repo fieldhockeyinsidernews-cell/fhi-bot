@@ -12,6 +12,7 @@ import base64, os, re, sys, urllib.parse
 import requests
 
 MODE = os.environ.get("MODE", "report")
+ONLY = {int(x) for x in os.environ.get("ONLY", "").replace(",", " ").split()}   # page/post ids; empty = all
 base = os.environ["WP_URL"].rstrip("/") + "/wp-json/wp/v2"
 s = requests.Session()
 s.auth = (os.environ["WP_USER"], os.environ["WP_APP_PASSWORD"].replace(" ", ""))
@@ -29,16 +30,58 @@ def block(html):
     return "<!-- wp:html -->\n" + html.strip() + "\n<!-- /wp:html -->"
 
 
+ROW = re.compile(r"\[vc_row(?:_inner)?([^\]]*)\](.*?)\[/vc_row(?:_inner)?\]", re.S)
+COL = re.compile(r"\[vc_column(?:_inner)?([^\]]*)\](.*?)\[/vc_column(?:_inner)?\]", re.S)
+PIECE = re.compile(r"\[vc_raw_html[^\]]*\](.*?)\[/vc_raw_html\]|\[vc_column_text[^\]]*\](.*?)\[/vc_column_text\]", re.S)
+BLOCKTAG = re.compile(r"^\s*<(p|div|ul|ol|li|h[1-6]|table|form|section|blockquote|figure|hr|style|script)\b", re.I)
+
+
+def autop(text):
+    """A small version of WordPress's paragraph maker, for text that moves into an HTML block."""
+    out = []
+    for chunk in re.split(r"\n\s*\n", text.strip()):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        out.append(chunk if BLOCKTAG.match(chunk) or chunk.startswith("[") else "<p>" + chunk.replace("\n", "<br>\n") + "</p>")
+    return "\n".join(out)
+
+
+def width(attrs):
+    m = re.search(r'width="(\d+)/(\d+)"', attrs)
+    return int(m.group(1)) / int(m.group(2)) if m else 1.0
+
+
+def describe(raw):
+    out = []
+    for ra, rb in ROW.findall(raw):
+        keys = ",".join(re.findall(r"(\w+)=", ra)) or "-"
+        out.append("row[%s] cols=%s" % (keys, [round(width(ca), 2) for ca, _ in COL.findall(rb)]))
+    return "; ".join(out)
+
+
 def convert(raw):
-    parts = []
-    for m in re.finditer(r"\[vc_raw_html[^\]]*\](.*?)\[/vc_raw_html\]|\[vc_column_text[^\]]*\](.*?)\[/vc_column_text\]",
-                         raw, re.S):
-        parts.append(block(decode_raw(m.group(1)) if m.group(1) is not None else m.group(2)))
-    leftover = re.sub(r"\[vc_raw_html[^\]]*\].*?\[/vc_raw_html\]|\[vc_column_text[^\]]*\].*?\[/vc_column_text\]", "", raw, flags=re.S)
-    leftover = re.sub(r"\[/?vc_(row|column|row_inner|column_inner)[^\]]*\]", "", leftover).strip()
-    if leftover:          # something outside the WPBakery elements: keep it, as its own block, after the rest
-        parts.append(block(leftover))
-    return "\n\n".join(parts)
+    rows = ROW.findall(raw)
+    multi = any(len(COL.findall(body)) > 1 for _, body in rows)
+    if "[vc_raw_html" not in raw and not multi:
+        # Plain one-column text pages stay ordinary (classic) content, so WordPress still makes the paragraphs.
+        texts = [m.group(2) for m in PIECE.finditer(raw) if m.group(2) is not None]
+        return "\n\n".join(t.strip() for t in texts)
+    blocks = []
+    for _, body in rows:
+        cols = COL.findall(body) or [("", body)]
+        rendered = []
+        for attrs, cbody in cols:
+            pieces = []
+            for m in PIECE.finditer(cbody):
+                pieces.append(decode_raw(m.group(1)) if m.group(1) is not None else autop(m.group(2)))
+            rendered.append((width(attrs), "\n".join(pieces)))
+        if len(rendered) == 1:
+            blocks.append(block(rendered[0][1]))
+        else:   # side-by-side columns that stack on phones, like the WPBakery row did
+            inner = "".join(f'<div style="flex:{w:.3f} 1 300px;min-width:0">\n{h}\n</div>' for w, h in rendered)
+            blocks.append(block(f'<div class="fhi-cols" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">{inner}</div>'))
+    return "\n\n".join(blocks)
 
 
 def items(kind):
@@ -62,11 +105,14 @@ todo = 0
 for kind in ("pages", "posts"):
     for it in items(kind):
         raw = it["content"]["raw"]
+        if ONLY and it["id"] not in ONLY:
+            continue
         if "[vc_" not in raw:
             continue
         tags = sorted(set(TAG.findall(raw)))
         other = [t for t in tags if t not in SIMPLE]
-        label = f"{kind[:-1]} {it['id']} {it['slug']} ({it['status']}): {', '.join(tags)}"
+        layout = describe(raw)
+        label = f"{kind[:-1]} {it['id']} {it['slug']} ({it['status']}): {', '.join(tags)} | {layout}"
         if other:
             print("LEAVE ", label, "-> uses", ", ".join(other))
             continue

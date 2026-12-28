@@ -56,7 +56,7 @@
     '.stat:nth-child(1){background:var(--ink)}.stat:nth-child(1) b{color:var(--ball)}.stat:nth-child(1) small{color:#c9d0de}',
     '.stat small{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--muted);margin-top:6px}',
     '.stat.free{background:var(--ball)}.stat.free small{color:#2c3346}',
-    '.gkw{position:relative;padding-top:250px}.gkw .stats{position:relative;z-index:2}.gkd{position:absolute;left:50%;bottom:120px;width:280px;height:280px;margin-left:-140px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1F5BFF 0%,#111A2E 72%);z-index:0}.gk{position:absolute;left:50%;bottom:96px;height:380px;width:auto;max-width:none;transform:translateX(-50%);z-index:1;pointer-events:none;filter:drop-shadow(0 12px 18px rgba(10,15,28,.35))}@media (max-width:720px){.gkw{padding-top:190px}.gkd{width:210px;height:210px;margin-left:-105px;bottom:100px}.gk{height:290px;bottom:80px}}',
+    '.gkw{position:relative;padding-top:190px}.gkw .stats{position:relative;z-index:2}.gkd{position:absolute;left:50%;bottom:105px;width:250px;height:250px;margin-left:-125px;border-radius:50%;background:radial-gradient(circle,#0A0F1C 0%,#111A2E 40%,#1F5BFF 100%);z-index:0}.gk{position:absolute;left:50%;bottom:90px;height:300px;width:auto;max-width:none;transform:translateX(-50%);z-index:1;pointer-events:none;filter:drop-shadow(0 10px 16px rgba(10,15,28,.3))}@media (max-width:720px){.gkw{padding-top:170px}.gkd{width:200px;height:200px;margin-left:-100px;bottom:95px}.gk{height:260px;bottom:80px}}',
     '.usp{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;max-width:560px}.usp li{display:flex;align-items:center;gap:10px;font:800 14px/1.3 FHIInter,Inter,sans-serif;color:var(--ink)}.usp b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ball);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px}',
 
     /* today's five */
@@ -176,7 +176,7 @@
     '<h2>BRITISH HOCKEY.<br>FIVE STORIES.<br><span>EVERY MORNING.</span></h2>' +
     '<p>Insights, stories, opinions and the five biggest stories in British hockey, from grassroots to GB. Independent and UK-first.</p>' +
     '<ul class="usp"><li><b>\u2713</b>Always free</li><li><b>\u2713</b>No subscription</li><li><b>\u2713</b><a class="spl" href="' + SITE + '/partner-with-fhi/">Sponsors pay so you don\u2019t</a></li><li><b>\u2713</b>Updated every day</li><li><b>\u2713</b>UK based, UK focused</li><li><b>\u2713</b>Grassroots to international</li></ul>' +
-    '</div><div class="gkw"><span class="gkd" aria-hidden="true"></span><img class="gk" src="https://fieldhockeyinsidernews-cell.github.io/fhi-bot/goalie.svg" alt="" loading="lazy"><div class="stats">' +
+    '</div><div class="gkw"><span class="gkd" aria-hidden="true"></span><img class="gk" src="https://fieldhockeyinsidernews-cell.github.io/fhi-bot/goalie2.svg" alt="" loading="lazy"><div class="stats">' +
     '<div class="stat"><b>5</b><small>Stories every day</small></div>' +
     '<div class="stat"><b>08:00</b><small>Daily drop</small></div>' +
     '<div class="stat free"><b>\u00a30</b><small>To read anything on FHI</small></div>' +

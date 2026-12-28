@@ -5,8 +5,8 @@ overlapping names), and saves one page per area with at least MIN_CLUBS clubs, p
 page. The cards are written into the HTML itself (not drawn by JavaScript) so search engines can
 read them.
 
-Safety, same as site_pages.py: pages are created and updated as DRAFTS. A page that is already
-published is only updated if LIVE_UPDATES is true (Matt approves publishing first).
+Safety, same as site_pages.py: pages are drafts unless PUBLISH is true, and a published page is only
+updated if LIVE_UPDATES is true. Matt approved both on 28 Dec 2026.
 
   python county_pages.py            -> sync drafts to WordPress
   python county_pages.py --preview  -> write the HTML to preview/ only, touch nothing online
@@ -22,7 +22,8 @@ from collections import Counter, OrderedDict
 ROOT = pathlib.Path(__file__).resolve().parent
 SITE = "https://fieldhockeyinsider.co.uk"
 MIN_CLUBS = 5
-LIVE_UPDATES = False  # set True only once Matt has approved publishing these pages
+PUBLISH = True       # Matt approved publishing the county pages on 28 Dec 2026
+LIVE_UPDATES = True  # keep them in step with Find a Club after they are live
 
 # County names in the data that belong on one page.
 MERGE = {
@@ -218,11 +219,13 @@ def sync(pages):
     api, s = sp._api()
     for p in pages:
         body = {"title": p["title"], "content": sp.wrap(p["html"])}
+        if PUBLISH:
+            body["status"] = "publish"
         page = sp.find(api, s, p["slug"])
         if page is None:
             r = s.post(f"{api}/pages", json={"status": "draft", "slug": p["slug"], **body}, timeout=60)
             r.raise_for_status()
-            print(f"Created draft: {p['title']} (page {r.json()['id']})")
+            print(f"Created ({r.json()['status']}): {p['title']} (page {r.json()['id']})")
         elif page["status"] == "draft" or (page["status"] == "publish" and LIVE_UPDATES):
             r = s.post(f"{api}/pages/{page['id']}", json=body, timeout=60)
             r.raise_for_status()

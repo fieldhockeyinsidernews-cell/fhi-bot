@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27",
- "label": "SUN 27 DEC 2026",
+ "date": "2026-12-28",
+ "label": "MON 28 DEC 2026",
  "images": [
   "01_cover.jpg",
   "02_story.jpg",
@@ -10,14 +10,15 @@
   "06_story.jpg",
   "07_follow.jpg"
  ],
- "caption": "Kirk Cup final day: Lisnagarvey v Banbridge at Stormont 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🏑 Kirk Cup final day: Lisnagarvey v Banbridge, 12 noon at Stormont\n2️⃣ 🏆 Denman Ulster Shield final: Queen's v Ards, 2pm\n3️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland's men are bound for EuroChamps27 in London @scottishhockey @eurohockeyorg @englandhockey\n4️⃣ ⬆️ Teddington's first season in the women's Premier Division @englandhockey\n5️⃣ 🟨 Ulster Hockey on umpires: the third team on the pitch\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #grassrootshockey #ukhockey #eurochamps27",
+ "caption": "Surbiton have signed an Indoor World Cup medallist 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🇿🇦 Surbiton's South African signing: Litha Kraai\n2️⃣ 🏴󠁧󠁢󠁷󠁬󠁳󠁿 Wales' first-ever team at the EuroHockey ID event @hockey_wales @eurohockeyorg\n3️⃣ 🌊 Brighton & Hove's January home dates @englandhockey\n4️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Menzieshill's 21 Scottish indoor titles @scottishhockey\n5️⃣ 🏫 The High School of Glasgow's one-year pilot with Scottish Hockey @scottishhockey\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #englandhockey #scottishhockey #grassrootshockey",
  "reel": "reel.mp4",
- "reel_caption": "Kirk Cup final day: Lisnagarvey v Banbridge at Stormont 🏑\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily Five every morning\n\n#hockey #fieldhockeyinsider #grassrootshockey #ukhockey #eurochamps27",
+ "reel_caption": "Surbiton have signed an Indoor World Cup medallist 🏑\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily Five every morning\n\n#hockey #fieldhockeyinsider #englandhockey #scottishhockey #grassrootshockey",
  "story_poll": {
-  "question": "Who lifts the Kirk Cup at Stormont today?",
+  "question": "Overseas stars at UK clubs: good for hockey?",
   "options": [
-   "Lisnagarvey 🏑",
-   "Banbridge 🏑"
+   "Love it 🙌",
+   "Homegrown first 🏴",
+   "Bit of both ⚖️"
   ],
   "story": 1
  },
@@ -25,67 +26,51 @@
  "dm_list": [
   {
    "story": 1,
-   "name": "Lisnagarvey Hockey Club",
+   "name": "Surbiton Hockey Club",
    "handle": "",
-   "headline": "KIRK CUP FINAL DAY",
+   "headline": "SURBITON'S WORLD SIGNING",
    "kind": "club",
-   "message": "Hi! 👋 We featured Lisnagarvey Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Kirk Cup Final Day\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Surbiton Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Surbiton'S World Signing\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 1,
-   "name": "Banbridge Hockey Club",
+   "name": "Litha Kraai",
    "handle": "",
-   "headline": "KIRK CUP FINAL DAY",
-   "kind": "club",
-   "message": "Hi! 👋 We featured Banbridge Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Kirk Cup Final Day\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "headline": "SURBITON'S WORLD SIGNING",
+   "kind": "player",
+   "message": "Hi! 👋 We featured Litha Kraai in today's Daily Five on @fieldhockeyinsider (\"Surbiton'S World Signing\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
-   "story": 2,
-   "name": "Queen's University Hockey Club",
+   "story": 1,
+   "name": "Langa Hockey Club",
    "handle": "",
-   "headline": "QUEEN'S v ARDS AT 2PM",
+   "headline": "SURBITON'S WORLD SIGNING",
    "kind": "club",
-   "message": "Hi! 👋 We featured Queen's University Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Queen'S V Ards At 2Pm\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
-  },
-  {
-   "story": 2,
-   "name": "Ards Ladies Hockey Club",
-   "handle": "",
-   "headline": "QUEEN'S v ARDS AT 2PM",
-   "kind": "club",
-   "message": "Hi! 👋 We featured Ards Ladies Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Queen'S V Ards At 2Pm\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Langa Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Surbiton'S World Signing\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 3,
-   "name": "EuroHockey",
-   "handle": "eurohockeyorg",
-   "headline": "SCOTLAND BOUND FOR LONDON",
-   "kind": "event",
-   "message": "Hi! 👋 We featured EuroHockey in today's Daily Five on @fieldhockeyinsider (\"Scotland Bound For London\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "name": "Brighton and Hove Hockey Club",
+   "handle": "",
+   "headline": "BRIGHTON'S JANUARY DATES",
+   "kind": "club",
+   "message": "Hi! 👋 We featured Brighton and Hove Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Brighton'S January Dates\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 4,
-   "name": "Teddington Hockey Club",
+   "name": "Menzieshill Hockey Club",
    "handle": "",
-   "headline": "TEDDINGTON GO TOP-FLIGHT",
+   "headline": "MENZIESHILL'S 21 TITLES",
    "kind": "club",
-   "message": "Hi! 👋 We featured Teddington Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Teddington Go Top-Flight\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Menzieshill Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Menzieshill'S 21 Titles\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
-   "story": 4,
-   "name": "Buckingham Hockey Club",
+   "story": 5,
+   "name": "The High School of Glasgow",
    "handle": "",
-   "headline": "TEDDINGTON GO TOP-FLIGHT",
+   "headline": "GLASGOW'S ONE-YEAR PILOT",
    "kind": "club",
-   "message": "Hi! 👋 We featured Buckingham Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Teddington Go Top-Flight\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
-  },
-  {
-   "story": 4,
-   "name": "Bowdon Hightown Hockey Club",
-   "handle": "",
-   "headline": "TEDDINGTON GO TOP-FLIGHT",
-   "kind": "club",
-   "message": "Hi! 👋 We featured Bowdon Hightown Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Teddington Go Top-Flight\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured The High School of Glasgow in today's Daily Five on @fieldhockeyinsider (\"Glasgow'S One-Year Pilot\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   }
  ]
 }

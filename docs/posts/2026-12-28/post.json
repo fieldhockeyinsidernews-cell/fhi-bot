@@ -1,0 +1,369 @@
+{
+ "date_label": "MON 28 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "Surbiton sign South African Indoor World Cup medallist Litha Kraai",
+   "why": "UK club signing. Surbiton announced it on 18 Dec (press release) and The Voice reported it on 24 Dec, so it runs as a feature. It has a community link to Langa HC in South Africa.",
+   "scores": {
+    "reach": 7,
+    "emotion": 6,
+    "freshness": 2,
+    "shareability": 7,
+    "visual_hook": 7
+   },
+   "total": 29,
+   "picked": true
+  },
+  {
+   "title": "Wales' first-ever team at the EuroHockey Championships ID",
+   "why": "Fresh angle on Hockey ID: a Wales debut. It links to the London EuroChamps27 dates. Announced in November, so a feature.",
+   "scores": {
+    "reach": 6,
+    "emotion": 8,
+    "freshness": 2,
+    "shareability": 7,
+    "visual_hook": 5
+   },
+   "total": 28,
+   "picked": true
+  },
+  {
+   "title": "Brighton & Hove HC: January home dates in the South East Premier Divisions",
+   "why": "Grassroots slot. A regional club preview from a local news site. It's a fixture preview, not a result.",
+   "scores": {
+    "reach": 5,
+    "emotion": 3,
+    "freshness": 4,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 24,
+   "picked": true
+  },
+  {
+   "title": "Menzieshill's 21 Scottish indoor titles and how the league works",
+   "why": "Evergreen Scottish indoor explainer with a record number as the hook. Menzieshill won their 21st title on 31 Jan 2026. It adds the league format and the 30 Jan finals date.",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 7
+   },
+   "total": 23,
+   "picked": true
+  },
+  {
+   "title": "Brits in the Hockey India League",
+   "why": "Already covered on 25 Dec and no new development found, so dropped.",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 5
+   },
+   "total": 23,
+   "picked": false
+  },
+  {
+   "title": "Super 6s Finals qualification (top four go through)",
+   "why": "Super 6s has been covered several times since 20 Dec, so dropped.",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 2,
+    "shareability": 4,
+    "visual_hook": 6
+   },
+   "total": 21,
+   "picked": false
+  },
+  {
+   "title": "England Age Group squads 2026/27",
+   "why": "Announced about 41 days ago and probably covered by 'From club to England' on 23 Dec, so dropped.",
+   "scores": {
+    "reach": 6,
+    "emotion": 6,
+    "freshness": 0,
+    "shareability": 5,
+    "visual_hook": 4
+   },
+   "total": 21,
+   "picked": false
+  },
+  {
+   "title": "Scottish Hockey and The High School of Glasgow explore a pilot partnership",
+   "why": "Scottish school development explainer. The partnership was first announced on 2 Nov, and Scottish Hockey shared further details on 20 Nov. It's a light story.",
+   "scores": {
+    "reach": 4,
+    "emotion": 3,
+    "freshness": 1,
+    "shareability": 3,
+    "visual_hook": 3
+   },
+   "total": 14,
+   "picked": true
+  },
+  {
+   "title": "Uddingston HC advertise a full-time Hockey Club Manager",
+   "why": "A job advert from 16 Nov. Old, and I only saw a short summary.",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 0,
+    "shareability": 3,
+    "visual_hook": 2
+   },
+   "total": 11,
+   "picked": false
+  },
+  {
+   "title": "Grundie steps down as Ireland coach",
+   "why": "Not British, and about 11 Dec, so it's old. Dropped.",
+   "scores": {
+    "reach": 2,
+    "emotion": 4,
+    "freshness": 0,
+    "shareability": 2,
+    "visual_hook": 2
+   },
+   "total": 10,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY FIVE",
+  "headline": "SURBITON SIGN A WORLD MEDALLIST",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "kind": "feature",
+   "event_date": "2026-12-18",
+   "tag": "FEATURE · SURBITON HC",
+   "headline": "SURBITON'S WORLD SIGNING",
+   "body": "Surbiton announced on 18 Dec that they have signed South Africa international Litha Kraai, an Indoor World Cup bronze medallist. The Voice reported it on 24 Dec. His move is backed by sponsor Ranmore, which also supports his Langa HC.",
+   "stat": "BRONZE",
+   "stat_label": "Kraai's Indoor World Cup medal",
+   "source": "The Voice · openPR",
+   "source_urls": [
+    "https://www.voice-online.co.uk/sport/2026/12/24/young-african-hockey-talent-enjoys-a-happy-christmas/",
+    "https://www.openpr.com/news/4720429/from-langa-to-london-international-hockey-star-litha-kraai"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Surbiton Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Litha Kraai",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Langa Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-11-06",
+   "tag": "FEATURE · HOCKEY ID 2027",
+   "headline": "WALES' FIRST ID TEAM",
+   "body": "Hoci Cymru confirmed in November that Wales will enter the EuroHockey Championships ID for the first time. It runs alongside EuroChamps27: Surbiton hosts the opening rounds on 4-5 Aug, finals at the Stoop on 6 Aug.",
+   "stat": "1st",
+   "stat_label": "Wales at the EuroHockey ID event",
+   "source": "Hockey Wales · EuroHockey",
+   "source_urls": [
+    "https://www.hockeywales.org.uk/post/wales-to-take-part-in-eurohockey-championships-id-2027",
+    "https://eurohockey.org/surbiton-announced-as-venue-for-kettle-eurochamp27-hockey-id-championship"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Hockey Wales",
+     "kind": "official",
+     "handle": "hockey_wales",
+     "handle_source": ""
+    },
+    {
+     "name": "EuroHockey",
+     "kind": "official",
+     "handle": "eurohockeyorg",
+     "handle_source": ""
+    },
+    {
+     "name": "Surbiton Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "hockey_wales",
+    "eurohockeyorg"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-25",
+   "tag": "PREVIEW · SE PREMIER DIVS",
+   "headline": "BRIGHTON'S JANUARY DATES",
+   "body": "Brighton & Hove's men host Guildford 2nds (4.30pm) and women host Oxted (12.15pm) at Blatchington Mill on Sat 16 Jan. Both first teams are home again on 30 Jan, in the South East Premier Divisions.",
+   "stat": "16 JAN",
+   "stat_label": "Brighton & Hove's first January home date",
+   "source": "I'm Just Brighton",
+   "source_urls": [
+    "https://www.imjustbrighton.co.uk/brighton-news/brighton-hove-local-sport-january-2027-whitehawk-rugby-hockey-running"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Brighton and Hove Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "englandhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-01-31",
+   "tag": "EXPLAINER · SCOTS INDOOR",
+   "headline": "MENZIESHILL'S 21 TITLES",
+   "body": "Scottish men's indoor Division 1 has eight teams playing from December to January this season, then a split and a grand final. Menzieshill hold the record with 21 titles, the latest won in January 2026. The indoor finals are on 30 Jan.",
+   "stat": "21",
+   "stat_label": "Menzieshill's men's indoor titles",
+   "source": "Scottish Hockey · Wikipedia",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/watsonians-women-and-grove-menzieshill-men-are-indoor-champions-and-in-europe/",
+    "https://scottish-hockey.org.uk/key-dates-for-the-2026-27-season/",
+    "https://en.wikipedia.org/wiki/Scottish_Hockey_Men's_Indoor_National_Division_1"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Menzieshill Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Scottish Hockey",
+     "kind": "official",
+     "handle": "scottishhockey",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "scottishhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-11-02",
+   "tag": "EXPLAINER · SCOTLAND",
+   "headline": "GLASGOW'S ONE-YEAR PILOT",
+   "body": "Scottish Hockey and The High School of Glasgow are exploring a one-year pilot development partnership, running from November 2026 to October 2027, with further details shared on 20 Nov. It's one to watch for how schools and hockey can link up.",
+   "stat": "1 YEAR",
+   "stat_label": "Length of the pilot partnership",
+   "source": "Scottish Hockey",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/further-info-as-scottish-hockey-and-the-high-school-of-glasgow-explore-new-development-partnership",
+    "https://scottish-hockey.org.uk/scottish-hockey-partners-with-high-school-of-glasgow-hockey-academy"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Scottish Hockey",
+     "kind": "official",
+     "handle": "scottishhockey",
+     "handle_source": ""
+    },
+    {
+     "name": "The High School of Glasgow",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "scottishhockey"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY FIVE",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "story_poll": {
+  "question": "Overseas stars at UK clubs: good for hockey?",
+  "options": [
+   "Love it 🙌",
+   "Homegrown first 🏴",
+   "Bit of both ⚖️"
+  ],
+  "story": 1
+ },
+ "caption": "Surbiton have signed an Indoor World Cup medallist 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🇿🇦 Surbiton's South African signing: Litha Kraai\n2️⃣ 🏴󠁧󠁢󠁷󠁬󠁳󠁿 Wales' first-ever team at the EuroHockey ID event @hockey_wales @eurohockeyorg\n3️⃣ 🌊 Brighton & Hove's January home dates @englandhockey\n4️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Menzieshill's 21 Scottish indoor titles @scottishhockey\n5️⃣ 🏫 The High School of Glasgow's one-year pilot with Scottish Hockey @scottishhockey\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #englandhockey #scottishhockey #grassrootshockey",
+ "verification_notes": "No stories dropped. All five are marked 'feature', so the 25 Dec staleness rule for 'news' does not apply.\n\nStory 1 (Surbiton/Kraai): The Voice article (24 Dec) confirms the signing, the Indoor World Cup bronze, Ranmore's sponsorship of Surbiton and Langa HC, and Kraai starting at Langa. The openPR press release gives the original announcement as 18 Dec 2026, so event_date is corrected from 2026-12-24 to 2026-12-18. The body now says announced 18 Dec, reported by The Voice on 24 Dec. I added the openPR URL and updated the shortlist 'why'. Tags are all valid. The caption line is fine.\n\nStory 2 (Wales ID): Hockey Wales confirms this is Wales' first-ever entry to the EuroHockey Championships ID 2027. EuroHockey confirms Surbiton hosts the opening rounds on 4-5 Aug 2027 and the finals are at the Twickenham Stoop on Fri 6 Aug. The Hockey Wales page shows no explicit date. The 2026-11-06 event_date and 'November' come from its age (about 52 days) and I could not confirm them to the day. I had no search left to check further. Caption line is fine.\n\nStory 3 (Brighton): The source confirms the men host Guildford 2nds on Sat 16 Jan at 4.30pm and the women host Oxted on Sat 16 Jan at 12.15pm. It also confirms both first teams are home on 30 Jan, with Sittingbourne at 4.30pm and Guildford 3rds at 12.15pm. England Hockey and club fixture pages agree on the women's dates. I changed the stat_label to 'first January home date' because the dates cover January only. The page has no visible publish date. 2026-12-25 comes from its age (about 3 days) and is unconfirmed. England Hockey tag kept because the fixtures are its competitions.\n\nStory 4 (Menzieshill): Scottish Hockey wrote in Jan 2026 that Menzieshill had 20 titles. They then won the 2025-26 men's indoor final on 31 Jan 2026 (3-3, won 5-4 on shoot-out vs Inverleith), so 21 titles is correct. Wikipedia still lists Western Wildcats as most recent champion, so it is out of date there. The 2026-27 key dates give the indoor season start on 5/6 Dec and the indoor finals on 30 Jan, which I confirmed. Wikipedia's 'December to February' is wrong for this season, so the body now says December to January. Eight teams, a split and a grand final are confirmed on Wikipedia and match the 2026-27 line-up. event_date was 2026-12-28, which is just today's date. I changed it to 2026-01-31, when the 21st title was won. Sources updated.\n\nStory 5 (Glasgow pilot): The Scottish Hockey article dated 20 Nov 2026 confirms a one-year pilot partnership running Nov 2026 to Oct 2027. It describes the pilot as 'recently announced'. The earlier Scottish Hockey article of 2 Nov 2026 announced the partnership with the High School of Glasgow Hockey Academy. I took that as the first announcement, so event_date is 2026-11-02, though the sources don't say outright that the two are the same announcement. The source URL was only the generic news page. I replaced it with the two specific articles and added the Nov 2026 to Oct 2027 term to the body. The caption line is fine.",
+ "dm_list": [
+  {
+   "story": 1,
+   "name": "Surbiton Hockey Club",
+   "handle": "",
+   "headline": "SURBITON'S WORLD SIGNING",
+   "kind": "club"
+  },
+  {
+   "story": 1,
+   "name": "Litha Kraai",
+   "handle": "",
+   "headline": "SURBITON'S WORLD SIGNING",
+   "kind": "player"
+  },
+  {
+   "story": 1,
+   "name": "Langa Hockey Club",
+   "handle": "",
+   "headline": "SURBITON'S WORLD SIGNING",
+   "kind": "club"
+  },
+  {
+   "story": 3,
+   "name": "Brighton and Hove Hockey Club",
+   "handle": "",
+   "headline": "BRIGHTON'S JANUARY DATES",
+   "kind": "club"
+  },
+  {
+   "story": 4,
+   "name": "Menzieshill Hockey Club",
+   "handle": "",
+   "headline": "MENZIESHILL'S 21 TITLES",
+   "kind": "club"
+  },
+  {
+   "story": 5,
+   "name": "The High School of Glasgow",
+   "handle": "",
+   "headline": "GLASGOW'S ONE-YEAR PILOT",
+   "kind": "club"
+  }
+ ]
+}

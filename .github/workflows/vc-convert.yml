@@ -9,6 +9,10 @@ on:
         default: report
         type: choice
         options: [report, convert]
+      only:
+        description: "Only these page/post ids (comma separated); empty = all"
+        default: ""
+        type: string
 
 jobs:
   run:
@@ -18,6 +22,7 @@ jobs:
       - run: pip install requests
       - env:
           MODE: ${{ inputs.mode }}
+          ONLY: ${{ inputs.only }}
           WP_URL: ${{ vars.WP_URL }}
           WP_USER: ${{ vars.WP_USER }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}

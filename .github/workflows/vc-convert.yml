@@ -1,0 +1,24 @@
+name: Move pages off WPBakery
+
+# Run by hand. "report" only lists what would change; "convert" makes the changes.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "report or convert"
+        default: report
+        type: choice
+        options: [report, convert]
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - env:
+          MODE: ${{ inputs.mode }}
+          WP_URL: ${{ vars.WP_URL }}
+          WP_USER: ${{ vars.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: python vc_convert.py

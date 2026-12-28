@@ -65,16 +65,23 @@ def convert(raw):
     multi = any(len(COL.findall(body)) > 1 for _, body in rows)
     if "[vc_raw_html" not in raw and not multi:
         # Plain one-column text pages stay ordinary (classic) content, so WordPress still makes the paragraphs.
-        texts = [m.group(2) for m in PIECE.finditer(raw) if m.group(2) is not None]
-        return "\n\n".join(t.strip() for t in texts)
+        body = re.sub(r"\[/?vc_(row|column|row_inner|column_inner)[^\]]*\]", "", raw)
+        body = re.sub(r"\[/?vc_column_text[^\]]*\]", "", body)
+        return body.strip()
     blocks = []
     for _, body in rows:
         cols = COL.findall(body) or [("", body)]
         rendered = []
         for attrs, cbody in cols:
-            pieces = []
+            pieces, pos = [], 0
             for m in PIECE.finditer(cbody):
+                loose = cbody[pos:m.start()].strip()      # anything sitting straight in the column, e.g. a form shortcode
+                if loose:
+                    pieces.append(autop(loose))
                 pieces.append(decode_raw(m.group(1)) if m.group(1) is not None else autop(m.group(2)))
+                pos = m.end()
+            if cbody[pos:].strip():
+                pieces.append(autop(cbody[pos:].strip()))
             rendered.append((width(attrs), "\n".join(pieces)))
         if len(rendered) == 1:
             blocks.append(block(rendered[0][1]))
@@ -107,6 +114,12 @@ for kind in ("pages", "posts"):
         raw = it["content"]["raw"]
         if ONLY and it["id"] not in ONLY:
             continue
+        if "[vc_" not in raw and ONLY:
+            revs = s.get(f"{base}/{kind}/{it['id']}/revisions", params={"context": "edit", "per_page": 20}, timeout=60).json()
+            older = [r for r in revs if "[vc_" in r.get("content", {}).get("raw", "")]
+            if older:
+                raw = older[0]["content"]["raw"]     # newest revision that still had the WPBakery layout
+                print("FROM REVISION", older[0]["id"], "for", it["slug"])
         if "[vc_" not in raw:
             continue
         tags = sorted(set(TAG.findall(raw)))

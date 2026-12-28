@@ -67,7 +67,8 @@ def apply(content, ops, api, s):
                 print("Heading:", op["from"], "->", op["to"])
         elif kind == "set_content":
             if op["marker"] not in content:
-                content = op["html"]
+                ul = re.search(r"<ul\b[^>]*>", content)
+                content = op["html"].replace("{ul}", ul.group(0) if ul else "<ul>")
                 print("Replaced whole widget content")
         elif kind == "replace_ul":
             if op["marker"] in content:

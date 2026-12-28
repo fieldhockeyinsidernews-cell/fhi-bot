@@ -19,6 +19,7 @@ import base64
 import json
 import os
 import pathlib
+import re
 import sys
 import urllib.parse
 
@@ -36,11 +37,21 @@ def _api():
     return base + "/wp-json/wp/v2", s
 
 
+def _armour(m):
+    """WordPress's text filters can mangle inline JavaScript (&& became &#038;&#038; on Find a Club),
+    so each inline script is stored base64-encoded and decoded in the browser. Nothing for WordPress to touch."""
+    attrs, code = m.group(1), m.group(2)
+    if not code.strip():
+        return m.group(0)
+    b64 = base64.b64encode(code.encode()).decode()
+    return (f"<script{attrs}>(0,eval)(new TextDecoder().decode(Uint8Array.from(atob('{b64}'),"
+            f"function(c){{return c.charCodeAt(0)}})))</script>")
+
+
 def wrap(html):
-    """Same encoding the site's guide pages use: WPBakery Raw HTML = base64(encodeURIComponent(html))."""
-    enc = urllib.parse.quote(html, safe="-_.!~*'()")
-    b64 = base64.b64encode(enc.encode()).decode()
-    return f"[vc_row][vc_column][vc_raw_html]{b64}[/vc_raw_html][/vc_column][/vc_row]"
+    """A plain WordPress Custom HTML block (the site no longer uses WPBakery)."""
+    html = re.sub(r"<script((?:(?!src=)[^>])*)>(.*?)</script>", _armour, html, flags=re.S)
+    return "<!-- wp:html -->\n" + html.strip() + "\n<!-- /wp:html -->"
 
 
 def find(api, s, slug):

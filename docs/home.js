@@ -138,6 +138,7 @@
     '.band h3{font-size:clamp(26px,3vw,38px)}',
     '.band p{margin:6px 0 0;color:#2c3346;font-size:15px}',
     '.band .b1{background:var(--ink)}.band .b2{border-color:var(--ink)}',
+    '.su{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;max-width:520px}.su input{flex:1 1 220px;font:16px Inter,Arial,sans-serif;padding:12px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);min-height:48px}.su button{font:800 15px Inter,Arial,sans-serif;padding:12px 22px;border:0;border-radius:999px;background:var(--ink);color:var(--ball);cursor:pointer;min-height:48px}.su .fine{flex-basis:100%;margin:2px 0 0;font-size:12.5px;color:#2c3346}.su .fine a{color:var(--ink);font-weight:700}',
     '.spl{text-decoration:underline;text-decoration-color:var(--turf);text-decoration-thickness:2px;text-underline-offset:3px}.spl:hover{color:var(--turf)}',
     '.pline{margin:14px 6px 0;font-size:14px;color:var(--muted)}.pline a{color:var(--turf);font-weight:800}',
 
@@ -211,7 +212,9 @@
     '<a class="tile" href="' + SITE + '/fun-games/"><span class="ic">?</span><h3>Play today\u2019s games</h3><p>Guess the daily Hockey Word, then try to beat the keeper in the Penalty Stroke Challenge.</p><span class="go">Play now \u2192</span></a>' +
     '<a class="tile" href="' + SITE + '/directory/"><span class="ic">A-Z</span><h3>Find kit &amp; shops</h3><p>Every stick brand, keeper specialist, teamwear supplier and UK hockey shop.</p><span class="go">Open the directory \u2192</span></a>' +
     '</div>' +
-    '<div class="band"><div><h3>NEVER MISS THE DAILY FIVE</h3><p>Five stories, every morning at 08:00, straight to your feed.</p></div>' +
+    '<div class="band"><div><h3>NEVER MISS THE DAILY FIVE</h3><p>Five stories, every morning at 08:00. Our email edition launches soon: sign up now and get it from day one.</p>' +
+    '<form class="fhi-su su" action="https://app.kit.com/forms/10394208/subscriptions" method="post"><input type="email" name="email_address" required placeholder="Your email address" aria-label="Your email address"><button type="submit">Get it by email</button>' +
+    '<p class="fine">Free. Unsubscribe any time. For ages 13+. See our <a href="' + SITE + '/privacy-policy/">Privacy Policy</a>.</p></form></div>' +
     '<div class="ctas" style="margin:0"><a class="btn b1" href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">Follow on Instagram</a>' +
     '<a class="btn b2" href="https://www.tiktok.com/@fieldhockeyinsider" target="_blank" rel="noopener">Follow on TikTok</a></div></div>' +
     '<p class="pline">Run a hockey brand, shop or club? <a href="' + SITE + '/partner-with-fhi/">Partner with FHI \u2192</a></p>' +
@@ -220,6 +223,18 @@
   var root = mount.attachShadow ? mount.attachShadow({ mode: 'open' }) : mount;
   root.innerHTML = html;
   var $ = function (id) { return root.getElementById ? root.getElementById(id) : root.querySelector('#' + id); };
+
+  // ---------- Email sign-up (Kit, double opt-in) ----------
+  [].forEach.call(root.querySelectorAll('form.fhi-su'), function (f) {
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Signing you up\u2026';
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); })
+        .then(function () { f.innerHTML = '<p style="font-weight:800;margin:6px 0 0">Nearly there! Check your inbox and tap the button in our email to confirm.</p>'; })
+        .catch(function () { f.submit(); });
+    });
+  });
 
   // ---------- Today's Daily Five (from the bot's files) ----------
   function bust() { return '?t=' + Math.floor(Date.now() / 600000); } // refresh every 10 minutes

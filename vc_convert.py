@@ -26,7 +26,18 @@ def decode_raw(b64):
     return urllib.parse.unquote(base64.b64decode(b64.strip()).decode())
 
 
+def _armour(m):
+    """Inline scripts are stored base64-encoded so WordPress's text filters can't mangle them (&& -> &#038;&#038;)."""
+    attrs, code = m.group(1), m.group(2)
+    if not code.strip():
+        return m.group(0)
+    b64 = base64.b64encode(code.encode()).decode()
+    return (f"<script{attrs}>(0,eval)(new TextDecoder().decode(Uint8Array.from(atob('{b64}'),"
+            f"function(c){{return c.charCodeAt(0)}})))</script>")
+
+
 def block(html):
+    html = re.sub(r"<script((?:(?!src=)[^>])*)>(.*?)</script>", _armour, html, flags=re.S)
     return "<!-- wp:html -->\n" + html.strip() + "\n<!-- /wp:html -->"
 
 

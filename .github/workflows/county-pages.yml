@@ -1,0 +1,32 @@
+name: County club pages (drafts only)
+
+# Builds "Hockey clubs in <county>" pages from the Find a Club data and saves them as DRAFTS.
+# Runs when the club list changes or by hand. Never publishes; live pages are left alone
+# unless LIVE_UPDATES is switched on in county_pages.py after Matt approves.
+on:
+  push:
+    branches: [main]
+    paths: ["site_pages/find-a-club.html", "county_pages.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-pages
+  cancel-in-progress: false
+
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    env:
+      WP_URL: ${{ vars.WP_URL }}
+      WP_USER: ${{ vars.WP_USER }}
+      WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python county_pages.py

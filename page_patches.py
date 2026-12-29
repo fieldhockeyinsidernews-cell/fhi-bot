@@ -55,6 +55,12 @@ def patch(path):
     content = page["content"]["raw"]
     changed = False
     for op in spec["ops"]:
+        if op.get("type") == "replace_text":
+            if op["from"] in content:
+                content = content.replace(op["from"], op["to"])
+                changed = True
+                print("Text:", op["from"], "->", op["to"])
+            continue
         if f'data-fhi="{op["id"]}"' in content:
             print("Already there:", op["id"])
             continue

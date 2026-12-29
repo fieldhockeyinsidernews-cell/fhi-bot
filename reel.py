@@ -67,7 +67,7 @@ def frames(d):
     e = html.escape
     n = len(d["stories"])
     out = [_page(f"""<div class="r">{_bg()}{render.header(d['date_label'])}<div class="zone">
-<div class="kicker">{e(d['cover'].get('kicker', 'THE DAILY FIVE'))}</div>
+<div class="kicker">{e(d['cover'].get('kicker', 'THE DAILY 5'))}</div>
 <div class="cover-hl">{e(d['cover']['headline'])}</div>
 <div class="big-sub"><b>{n} stories</b> in 15 seconds 👇</div>{_prog(n, 0)}</div></div>""")]
     for i, s in enumerate(d["stories"], 1):

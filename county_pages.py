@@ -70,6 +70,16 @@ CSS = """<style>
 .fhc-areas a span{font-size:12px;font-weight:700;background:#F2F4F8;border-radius:999px;padding:3px 9px;color:#3a4256}
 .fhc-areas a:hover{border-color:#1F5BFF}
 .fhc-soon{background:rgba(212,255,63,.12);border-left:3px solid #D4FF3F;padding:10px 14px;border-radius:8px;font-size:14.5px!important}
+.fhc-kit{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;justify-content:space-between;background:#D4FF3F;color:#0A0F1C;border-radius:18px;padding:30px 28px;margin:34px 0 22px}
+.fhc-kit>div:first-child{flex:1 1 420px}
+.fhc-kit .k{display:inline-block;background:#0A0F1C;color:#D4FF3F;font-weight:800;font-size:12px;letter-spacing:.1em;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.fhc-kit h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 10px;text-transform:uppercase;color:#0A0F1C!important}
+.fhc-kit p{margin:0;font-size:16px;line-height:1.55;max-width:60ch}
+.fhc-kit-btns{display:flex;flex-wrap:wrap;gap:10px}
+.fhc-kit-btns a{display:inline-block;font-weight:800;font-size:15px;padding:14px 22px;border-radius:999px;text-decoration:none!important;transition:transform .18s ease}
+.fhc-kit-btns .b1{background:#0A0F1C;color:#D4FF3F!important}
+.fhc-kit-btns .b2{border:2px solid #0A0F1C;color:#0A0F1C!important}
+@media (hover:hover){.fhc-kit-btns a:hover{transform:scale(1.04)}}
 </style>"""
 
 
@@ -170,6 +180,11 @@ def page_html(area, clubs, all_areas):
     out.append(f'<h2 class="sec">All {len(clubs)} clubs, A to Z</h2><div class="fhc-grid">')
     out += [card(c) for c in clubs]
     out.append("</div>")
+    out.append('<div class="fhc-kit"><div><span class="k">NEXT STEP</span><h2>Found your club? Now get the kit</h2>'
+               '<p>Sticks, shin pads, gloves, balls and keeper gear: every UK hockey brand and shop in one place. '
+               'New to hockey? Our stick guide explains what to look for before you buy.</p></div>'
+               f'<div class="fhc-kit-btns"><a class="b1" href="{SITE}/directory/">Browse kit &amp; shops &rarr;</a>'
+               f'<a class="b2" href="{SITE}/hockey-stick-bow-explained/">How to pick a stick</a></div></div>')
     out.append('<div class="fhc-claim"><h2>Is your club missing, or are the details wrong?</h2>'
                "<p>Run a club? Send us your website, socials, home pitch and the best inbox for new players, "
                "and we'll add or update your listing for free.</p>"

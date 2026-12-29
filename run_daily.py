@@ -29,7 +29,7 @@ def reel_caption(caption):
     tags = next((l for l in reversed(lines) if l.startswith("#")), "#hockey #fieldhockeyinsider")
     return (f"{lines[0]}\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\n"
             f"Full stories in today's carousel on our page 👆\n\n"
-            f"➕ Follow @fieldhockeyinsider for the Daily Five every morning\n\n{tags}")
+            f"➕ Follow @fieldhockeyinsider for the Daily 5 every morning\n\n{tags}")
 
 
 def dm_list(data):

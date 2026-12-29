@@ -9,7 +9,6 @@
 
   var SITE = 'https://fieldhockeyinsider.co.uk';
   var PLAYER = SITE + '/wp-content/uploads/2026/12/fhi-hero-player.webp'; // Daily Five slide cut-out (Unsplash, blue duotone)
-  var PLAYER2 = SITE + '/wp-content/uploads/2026/12/fhi-hero-player-2.webp'; // Opinion slide cut-out (Unsplash, blue duotone)
   var WORD_START = Date.UTC(2026, 11, 24); // Hockey Word #1
   var wordNo = Math.max(1, Math.floor((Date.now() - WORD_START) / 86400000) + 1);
 
@@ -94,9 +93,6 @@
     '@keyframes slidein{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}',
     '.art .pcred{position:absolute;right:0;bottom:12px;z-index:1;font:500 10px/1 FHIInter,Inter,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.4)}',
     '.stack{position:relative;z-index:1}',
-    '.art .cut2{position:absolute;z-index:0;right:-6%;bottom:15%;height:82%;width:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 14px 24px rgba(10,15,28,.25))}',
-    '.on .art>.cut2{animation:slidein 1.1s .1s cubic-bezier(.2,.7,.2,1) forwards}',
-    '.lime .art .pcred{color:rgba(10,15,28,.45)}',
     '.stack{display:grid;gap:10px;width:min(100%,360px)}',
     '.card{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:12px 14px;backdrop-filter:blur(2px)}',
     '.card b{font:400 30px/1 FHIAnton,Anton,Impact,sans-serif;color:var(--ball);width:28px;text-align:center}',
@@ -171,7 +167,7 @@
       for (var i = 1; i <= 5; i++) c += '<div class="card"><b>' + i + '</b><i></i><i></i></div>';
       return '<img class="cut" src="' + PLAYER + '" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()"><span class="pcred">Photo: Unsplash</span><div class="stack" aria-hidden="true">' + c + '</div>';
     }
-    if (kind === 'quote') return '<img class="cut2" src="' + PLAYER2 + '" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()"><span class="pcred">Photo: Unsplash</span><div aria-hidden="true" style="position:relative;z-index:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center"><div class="quote">\u201C</div><div class="bubble">AGREE?</div><div class="bubble b2">DISAGREE?</div></div>';
+    if (kind === 'quote') return '<div aria-hidden="true" style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center"><div class="quote">\u201C</div><div class="bubble">AGREE?</div><div class="bubble b2">DISAGREE?</div></div>';
     if (kind === 'score') return '<div class="board" aria-hidden="true"><div class="hd">TODAY\u2019S RESULTS</div>' +
       '<div class="row"><span></span><em>3 \u2013 2</em><span></span></div><div class="row star"><span></span><em>4 \u2013 1</em><span></span></div>' +
       '<div class="row"><span></span><em>1 \u2013 1</em><span></span></div><div class="row"><span></span><em>2 \u2013 0</em><span></span></div></div>';

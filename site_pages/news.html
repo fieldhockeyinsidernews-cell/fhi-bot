@@ -1,0 +1,80 @@
+<style>
+.fhb{font-family:Inter,Arial,sans-serif;color:#0A0F1C;max-width:1100px;margin:0 auto 48px}
+.fhb *{box-sizing:border-box}
+.fhb-hero{background:#0A0F1C;color:#DCE1EC;border-radius:18px;padding:34px 28px 28px;margin:30px 0 22px}
+.fhb-hero .k{display:inline-block;background:#D4FF3F;color:#0A0F1C;font-weight:800;font-size:12px;letter-spacing:.08em;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.fhb-hero h1{font:400 clamp(34px,5vw,54px)/1.05 Anton,Impact,sans-serif;color:#fff;margin:0 0 10px}
+.fhb-hero p{margin:0;max-width:62ch;font-size:16px;line-height:1.6}
+.fhb-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.fhb-chips button{font:700 14px Inter,Arial,sans-serif;border:1px solid #DDE2EC;background:#fff;color:#0A0F1C;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.fhb-chips button[aria-pressed="true"]{background:#0A0F1C;color:#D4FF3F;border-color:#0A0F1C}
+.fhb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.fhb-card{display:block;text-decoration:none!important;color:#0A0F1C!important;background:#fff;border:1px solid #E4E8F0;border-radius:14px;overflow:hidden}
+.fhb-card .im{aspect-ratio:16/9;background:#111A2E center/cover no-repeat}
+.fhb-card .tx{padding:14px 16px 16px}
+.fhb-card small{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;color:#1F5BFF;margin-bottom:6px;text-transform:uppercase}
+.fhb-card h3{font-size:17px;line-height:1.35;margin:0 0 6px;font-weight:700}
+.fhb-card span{font-size:13px;color:#5b6478}
+.fhb-card:focus-visible{outline:3px solid #1F5BFF;outline-offset:3px}
+.fhb-more{display:block;margin:24px auto 0;font:800 15px Inter,Arial,sans-serif;background:#0A0F1C;color:#D4FF3F;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;min-height:48px}
+.fhb-note{font-size:14px;color:#5b6478;text-align:center;margin-top:18px}
+</style>
+<div class="fhb">
+<div class="fhb-hero">
+<span class="k">NEWS &amp; BLOG</span>
+<h1>EVERYTHING FROM FHI</h1>
+<p>Every Daily Five, opinion piece, kit guide and photo feature in one place, newest first. Always free.</p>
+</div>
+<div class="fhb-chips" id="fhb-chips" role="group" aria-label="Filter by section">
+<button type="button" data-cat="" aria-pressed="true">All</button>
+<button type="button" data-cat="daily-five" aria-pressed="false">Daily Five</button>
+<button type="button" data-cat="news" aria-pressed="false">News</button>
+<button type="button" data-cat="opinion" aria-pressed="false">Opinion</button>
+<button type="button" data-cat="kit-talk" aria-pressed="false">Kit Talk</button>
+<button type="button" data-cat="5-shots" aria-pressed="false">5 Shots</button>
+</div>
+<div class="fhb-grid" id="fhb-grid" aria-live="polite"></div>
+<button type="button" class="fhb-more" id="fhb-more" hidden>Show more</button>
+<p class="fhb-note" id="fhb-note" hidden>Nothing here yet. Check back soon.</p>
+</div>
+<script>
+(function () {
+  var API = 'https://fieldhockeyinsider.co.uk/wp-json/wp/v2';
+  var grid = document.getElementById('fhb-grid'), more = document.getElementById('fhb-more'), note = document.getElementById('fhb-note');
+  var cats = {}, page = 1, cur = '', busy = false;
+  function txt(h) { var d = document.createElement('div'); d.innerHTML = h; return d.textContent || ''; }
+  function card(p) {
+    var a = document.createElement('a'); a.className = 'fhb-card'; a.href = p.link;
+    var m = p._embedded && p._embedded['wp:featuredmedia'] && p._embedded['wp:featuredmedia'][0];
+    var src = m && ((m.media_details && m.media_details.sizes && m.media_details.sizes.medium_large && m.media_details.sizes.medium_large.source_url) || m.source_url);
+    var terms = (p._embedded && p._embedded['wp:term'] && p._embedded['wp:term'][0]) || [];
+    var im = document.createElement('div'); im.className = 'im'; if (src) { im.style.backgroundImage = 'url("' + src + '")'; }
+    var tx = document.createElement('div'); tx.className = 'tx';
+    var s = document.createElement('small'); s.textContent = terms.length ? txt(terms[0].name) : 'FHI';
+    var h = document.createElement('h3'); h.textContent = txt(p.title.rendered).replace(/\s*\|\s*The Daily Five.*$/, '');
+    var d = document.createElement('span'); d.textContent = new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    tx.appendChild(s); tx.appendChild(h); tx.appendChild(d); a.appendChild(im); a.appendChild(tx); return a;
+  }
+  function load(reset) {
+    if (busy) { return; } busy = true;
+    if (reset) { page = 1; grid.innerHTML = ''; }
+    var q = API + '/posts?per_page=12&_embed=1&page=' + page + (cur && cats[cur] ? '&categories=' + cats[cur] : '');
+    if (cur && !cats[cur]) { grid.innerHTML = ''; more.hidden = true; note.hidden = false; busy = false; return; }
+    fetch(q).then(function (r) { var total = +r.headers.get('X-WP-TotalPages') || 1; return r.json().then(function (j) { return { j: j, total: total }; }); })
+      .then(function (o) {
+        (o.j || []).forEach(function (p) { grid.appendChild(card(p)); });
+        note.hidden = grid.children.length > 0;
+        more.hidden = page >= o.total; page++; busy = false;
+      }).catch(function () { busy = false; });
+  }
+  fetch(API + '/categories?per_page=100').then(function (r) { return r.json(); }).then(function (c) {
+    c.forEach(function (x) { cats[x.slug] = x.id; });
+  }).catch(function () {}).then(function () { load(true); });
+  document.getElementById('fhb-chips').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) { return; }
+    [].forEach.call(this.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    cur = b.getAttribute('data-cat'); load(true);
+  });
+  more.addEventListener('click', function () { load(false); });
+})();
+</script>

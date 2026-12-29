@@ -52,7 +52,7 @@ li span {{ font-family:Anton; font-size:44px; line-height:1.05; text-transform:u
 </style></head><body><div class="f"><div class="glow"></div>
 <div class="top"><div class="brand">{render.icon_svg(72)}<div><div class="a">FIELD HOCKEY</div><div class="b">INSIDER</div></div></div>
 <div class="date">{e(d.get("date_label", ""))}</div></div>
-<div class="kick">THE DAILY FIVE</div>
+<div class="kick">THE DAILY 5</div>
 <h1 class="hl">{e(d["cover"]["headline"])}</h1>
 <ol>{items}</ol>
 {poll_html}

@@ -198,8 +198,8 @@
     '</div></div></div></section>' +
     // TODAY'S FIVE
     '<section class="five"><div class="in">' +
-    '<div class="head"><div><span class="k">TODAY\u2019S DAILY FIVE</span><h2>THE FIVE BIGGEST STORIES<span class="date" id="dl"></span></h2></div>' +
-    '<a class="btn b2" href="' + SITE + '/category/daily-five/">All Daily Fives \u2192</a></div>' +
+    '<div class="head"><div><span class="k">TODAY\u2019S DAILY 5</span><h2>THE FIVE BIGGEST STORIES<span class="date" id="dl"></span></h2></div>' +
+    '<a class="btn b2" href="' + SITE + '/category/daily-five/">Every Daily 5 \u2192</a></div>' +
     '<div class="grid"><div><div class="list" id="list">' + new Array(6).join('<div class="skel"></div>') + '</div>' +
     '<div class="ctas" id="ctas"></div></div>' +
     '<aside class="reel" id="reel" hidden><div class="rh"><span>TODAY IN 15 SECONDS</span><span class="live">REEL</span></div>' +
@@ -235,7 +235,7 @@
     '<a class="tile" href="' + SITE + '/fun-games/"><span class="ic">?</span><h3>Play today\u2019s games</h3><p>Guess the daily Hockey Word, then try to beat the keeper in the Penalty Stroke Challenge.</p><span class="go">Play now \u2192</span></a>' +
     '<a class="tile" href="' + SITE + '/directory/"><span class="ic">A-Z</span><h3>Find kit &amp; shops</h3><p>Every stick brand, keeper specialist, teamwear supplier and UK hockey shop.</p><span class="go">Open the directory \u2192</span></a>' +
     '</div>' +
-    '<div class="band"><div><h3>NEVER MISS THE DAILY FIVE</h3><p>Five stories, every morning at 08:00. Our email edition launches soon: sign up now and get it from day one.</p>' +
+    '<div class="band"><div><h3>NEVER MISS THE DAILY 5</h3><p>Five stories, every morning at 08:00. Our email edition launches soon: sign up now and get it from day one.</p>' +
     '<form class="fhi-su su" action="https://app.kit.com/forms/10394208/subscriptions" method="post"><input type="email" name="email_address" required placeholder="Your email address" aria-label="Your email address"><button type="submit">Get it by email</button>' +
     '<p class="fine">Free. Unsubscribe any time. For ages 13+. See our <a href="' + SITE + '/privacy-policy/">Privacy Policy</a>.</p></form></div>' +
     '<div class="ctas" style="margin:0"><a class="btn b1" href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">Follow on Instagram</a>' +
@@ -271,7 +271,7 @@
           '<div><div class="tg">' + esc(s.tag) + '</div><h3>' + esc(tc(s.headline)) + '</h3><div class="body">' + esc(s.body) + '</div></div>' +
           (s.stat ? '<div class="sx"><b' + (String(s.stat).length > 5 ? ' class="lg"' : '') + '>' + esc(s.stat) + '</b><small>' + esc(s.stat_label) + '</small></div>' : '') + '</a>';
       }).join('');
-      $('ctas').innerHTML = '<a class="btn b1" href="' + esc(link) + '">Read today\u2019s full Daily Five \u2192</a>';
+      $('ctas').innerHTML = '<a class="btn b1" href="' + esc(link) + '">Read today\u2019s full Daily 5 \u2192</a>';
       if (latest.reel) {
         var v = $('rv');
         v.poster = PAGES + '/posts/' + day + '/reel_cover.jpg';
@@ -289,7 +289,7 @@
       }
     });
   }).catch(function () {
-    $('list').innerHTML = '<a class="st" href="' + SITE + '/category/daily-five/"><span class="n">5</span><div><h3>Read the latest Daily Five</h3><div class="body">The five biggest stories in British hockey, every morning.</div></div></a>';
+    $('list').innerHTML = '<a class="st" href="' + SITE + '/category/daily-five/"><span class="n">5</span><div><h3>Read the latest Daily 5</h3><div class="body">The five biggest stories in British hockey, every morning.</div></div></a>';
   });
 
   // ---------- Latest posts (from WordPress) ----------
@@ -299,7 +299,7 @@
       var img = em['wp:featuredmedia'] && em['wp:featuredmedia'][0] ? (em['wp:featuredmedia'][0].media_details && em['wp:featuredmedia'][0].media_details.sizes && em['wp:featuredmedia'][0].media_details.sizes.medium_large ? em['wp:featuredmedia'][0].media_details.sizes.medium_large.source_url : em['wp:featuredmedia'][0].source_url) : '';
       var cat = em['wp:term'] && em['wp:term'][0] && em['wp:term'][0][0] ? strip(em['wp:term'][0][0].name) : 'News';
       var cls = /opinion/i.test(cat) ? ' op' : (/^news$/i.test(cat) ? ' nw' : '');
-      var title = strip(p.title && p.title.rendered).replace(/\s*\|\s*The Daily Five.*$/, '');
+      var title = strip(p.title && p.title.rendered).replace(/\s*\|\s*The Daily (?:Five|5).*$/, '');
       return '<a class="cd" href="' + esc(p.link) + '"><div class="im' + cls + '"' + (img ? ' style="background-image:url(\'' + esc(img) + '\')"' : '') + '></div>' +
         '<div class="tx"><span class="chip' + cls + '">' + esc(cat) + '</span><h3>' + esc(title) + '</h3>' +
         '<p>' + esc(strip(p.excerpt && p.excerpt.rendered)) + '</p><time>' + esc(ago(p.date)) + '</time></div></a>';

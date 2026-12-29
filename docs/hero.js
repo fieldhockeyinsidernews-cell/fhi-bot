@@ -20,6 +20,10 @@
       title: 'HOT TAKES.<br>HONEST DEBATE.', sub: 'Big questions about where our game is heading. Agree, disagree or think we\u2019ve lost the plot? Join the conversation.',
       cta: ['Read the opinions', SITE + '/category/opinion/'], cta2: ['Send us yours', SITE + '/contact/'],
       chips: ['Club game', 'Big issues', 'Your voice'], art: 'quote' },
+    { key: 'videos', tab: 'VIDEOS', theme: 'navy', kicker: 'WATCH \u00b7 GB \u00b7 PREMIER DIVISION',
+      title: 'THE BEST<br>BITS', sub: 'GB and Premier Division highlights from the official channels, all in one place. Updated through the day.',
+      cta: ['Watch the videos', SITE + '/videos/'], cta2: null,
+      chips: ['GB', 'Pro League', 'Premier Division'], art: 'video' },
     { key: 'match', tab: 'MATCH CENTRE', theme: 'turf', kicker: 'FIXTURES \u00b7 RESULTS \u00b7 TABLES',
       title: 'FIND YOUR<br>CLUB', sub: 'Fixtures, results and league tables from hockey across the UK. Search by club, league or region, and star your own team.',
       cta: ['Open the Match Centre', SITE + '/match-centre-2/'], cta2: ['Submit a result', SITE + '/match-centre-2/'],
@@ -93,6 +97,13 @@
     '.quote{font:400 clamp(180px,22vw,300px)/.7 FHIAnton,Anton,Impact,sans-serif;color:var(--ink);opacity:.92;transform-origin:center}',
     '.bubble{position:absolute;right:6%;bottom:22%;background:var(--ink);color:var(--ball);font:800 14px/1.2 FHIInter,Inter,sans-serif;letter-spacing:.08em;padding:12px 16px;border-radius:16px 16px 4px 16px}',
     '.bubble.b2{right:auto;left:8%;top:20%;bottom:auto;background:#fff;color:var(--ink);border-radius:16px 16px 16px 4px}',
+    /* Videos: screen with the latest GB thumbnail */
+    '.screen{position:relative;width:min(100%,440px);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111A2E center/cover no-repeat;box-shadow:0 20px 50px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.12)}',
+    '.screen:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(10,15,28,.85))}',
+    '.screen .pb{position:absolute;left:50%;top:44%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--ball);z-index:1;box-shadow:0 8px 24px rgba(0,0,0,.35)}',
+    '.screen .pb:after{content:"";position:absolute;left:29px;top:22px;border-left:22px solid var(--ink);border-top:14px solid transparent;border-bottom:14px solid transparent}',
+    '.screen .vt{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff;font:800 14px/1.3 FHIInter,Inter,sans-serif}',
+    '.screen .vt small{display:block;color:var(--ball);font-size:11px;letter-spacing:.16em;margin-bottom:4px}',
     /* Match Centre: scoreboard */
     '.board{width:min(100%,380px);background:rgba(10,15,28,.86);border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}',
     '.board .hd{font:800 11px FHIInter,Inter,sans-serif;letter-spacing:.2em;color:var(--ball);margin-bottom:12px}',
@@ -158,6 +169,7 @@
       '<div class="tile">S</div><div class="tile y">T</div><div class="tile">I</div><div class="tile g">C</div><div class="tile">K</div>' +
       '<div class="tile g">?</div><div class="tile g">?</div><div class="tile"></div><div class="tile"></div><div class="tile"></div>' +
       '<div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div></div>';
+    if (kind === 'video') return '<div class="screen" id="vscreen" aria-hidden="true" style="background-image:url(https://i.ytimg.com/vi/cgtMcBoFmVs/hqdefault.jpg)"><span class="pb"></span><div class="vt"><small>LATEST</small><span id="vtitle">GB highlights</span></div></div>';
     if (kind === 'list') {
       var l = '', ic = ['B', 'GK', 'S'];
       for (var j = 0; j < 3; j++) l += '<div class="dl"><div class="ic">' + ic[j] + '</div><div class="ln"><i></i><i></i></div><div class="go">VISIT \u2192</div></div>';
@@ -188,6 +200,16 @@
 
   var root = mount.attachShadow ? mount.attachShadow({ mode: 'open' }) : mount;
   root.innerHTML = html;
+  // Videos slide: show the newest video from the Videos page feed
+  try {
+    fetch('https://fieldhockeyinsidernews-cell.github.io/fhi-bot/videos_hub.json?t=' + Math.floor(Date.now() / 600000))
+      .then(function (r) { return r.json(); }).then(function (d) {
+        var v = d && d.videos && d.videos[0], sc = root.querySelector('#vscreen'), vt = root.querySelector('#vtitle');
+        if (!v || !/^[\w-]{11}$/.test(v.id) || !sc) return;
+        sc.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg)';
+        if (vt) vt.textContent = String(v.title || '').split(' | ').slice(0, 2).join(' | ');
+      }).catch(function () {});
+  } catch (e) {}
 
   var hero = root.querySelector('.hero');
   var slides = [].slice.call(root.querySelectorAll('.slide'));

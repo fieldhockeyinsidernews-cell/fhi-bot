@@ -1,0 +1,35 @@
+{
+ "widget": "*",
+ "ops": [
+  {
+   "type": "replace_text",
+   "from": "THE DAILY FIVE",
+   "to": "THE DAILY 5"
+  },
+  {
+   "type": "replace_text",
+   "from": "The Daily Five",
+   "to": "The Daily 5"
+  },
+  {
+   "type": "replace_text",
+   "from": "the Daily Five",
+   "to": "the Daily 5"
+  },
+  {
+   "type": "replace_text",
+   "from": "Daily Fives",
+   "to": "Daily 5s"
+  },
+  {
+   "type": "replace_text",
+   "from": "DAILY FIVE",
+   "to": "DAILY 5"
+  },
+  {
+   "type": "replace_text",
+   "from": "Daily Five",
+   "to": "Daily 5"
+  }
+ ]
+}

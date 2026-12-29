@@ -1,0 +1,40 @@
+{
+ "widget": "*",
+ "ops": [
+  {
+   "type": "replace_text",
+   "from": "DAILY&nbsp;FIVE",
+   "to": "DAILY&nbsp;5"
+  },
+  {
+   "type": "replace_text",
+   "from": "DAILY\u00a0FIVE",
+   "to": "DAILY\u00a05"
+  },
+  {
+   "type": "replace_text",
+   "from": "Daily&nbsp;Five",
+   "to": "Daily&nbsp;5"
+  },
+  {
+   "type": "replace_text",
+   "from": "Daily\u00a0Five",
+   "to": "Daily\u00a05"
+  },
+  {
+   "type": "replace_text",
+   "from": "DAILY&#160;FIVE",
+   "to": "DAILY&#160;5"
+  },
+  {
+   "type": "replace_text",
+   "from": "Daily Five",
+   "to": "Daily 5"
+  },
+  {
+   "type": "replace_text",
+   "from": "DAILY FIVE",
+   "to": "DAILY 5"
+  }
+ ]
+}

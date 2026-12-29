@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28",
- "label": "MON 28 DEC 2026",
+ "date": "2026-12-29",
+ "label": "TUE 29 DEC 2026",
  "images": [
   "01_cover.jpg",
   "02_story.jpg",
@@ -10,15 +10,15 @@
   "06_story.jpg",
   "07_follow.jpg"
  ],
- "caption": "Surbiton have signed an Indoor World Cup medallist 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🇿🇦 Surbiton's South African signing: Litha Kraai\n2️⃣ 🏴󠁧󠁢󠁷󠁬󠁳󠁿 Wales' first-ever team at the EuroHockey ID event @hockey_wales @eurohockeyorg\n3️⃣ 🌊 Brighton & Hove's January home dates @englandhockey\n4️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Menzieshill's 21 Scottish indoor titles @scottishhockey\n5️⃣ 🏫 The High School of Glasgow's one-year pilot with Scottish Hockey @scottishhockey\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #englandhockey #scottishhockey #grassrootshockey",
+ "caption": "Richmond and Surbiton both started in 1874 🏑 Two clubs, 152 years of hockey\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🕰️ Richmond and Surbiton: both founded in 1874 @englandhockey\n2️⃣ 🎂 Old Loughtonians and Welwyn: the class of 1921\n3️⃣ 🏟️ Lichfield's new £60K council-backed pitch @englandhockey\n4️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish Hockey's Pathway Co-ordinator job @scottishhockey\n5️⃣ 🎈 Ellie Mackenzie turns 24 tomorrow @scottishhockey\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #grassrootshockey #ukhockey #scottishhockey",
  "reel": "reel.mp4",
- "reel_caption": "Surbiton have signed an Indoor World Cup medallist 🏑\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily Five every morning\n\n#hockey #fieldhockeyinsider #englandhockey #scottishhockey #grassrootshockey",
+ "reel_caption": "Richmond and Surbiton both started in 1874 🏑 Two clubs, 152 years of hockey\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily Five every morning\n\n#hockey #fieldhockeyinsider #grassrootshockey #ukhockey #scottishhockey",
  "story_poll": {
-  "question": "Overseas stars at UK clubs: good for hockey?",
+  "question": "How should a 150-year-old club celebrate?",
   "options": [
-   "Love it 🙌",
-   "Homegrown first 🏴",
-   "Bit of both ⚖️"
+   "Big anniversary ball 🎉",
+   "Legends match 🏑",
+   "Pub quiz 🍻"
   ],
   "story": 1
  },
@@ -26,51 +26,51 @@
  "dm_list": [
   {
    "story": 1,
+   "name": "Richmond Hockey Club",
+   "handle": "",
+   "headline": "STILL PLAYING SINCE 1874",
+   "kind": "club",
+   "message": "Hi! 👋 We featured Richmond Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Still Playing Since 1874\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+  },
+  {
+   "story": 1,
    "name": "Surbiton Hockey Club",
    "handle": "",
-   "headline": "SURBITON'S WORLD SIGNING",
+   "headline": "STILL PLAYING SINCE 1874",
    "kind": "club",
-   "message": "Hi! 👋 We featured Surbiton Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Surbiton'S World Signing\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Surbiton Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Still Playing Since 1874\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
-   "story": 1,
-   "name": "Litha Kraai",
+   "story": 2,
+   "name": "Old Loughtonians Hockey Club",
    "handle": "",
-   "headline": "SURBITON'S WORLD SIGNING",
-   "kind": "player",
-   "message": "Hi! 👋 We featured Litha Kraai in today's Daily Five on @fieldhockeyinsider (\"Surbiton'S World Signing\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "headline": "TWO CLUBS, ONE YEAR: 1921",
+   "kind": "club",
+   "message": "Hi! 👋 We featured Old Loughtonians Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Two Clubs, One Year: 1921\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
-   "story": 1,
-   "name": "Langa Hockey Club",
+   "story": 2,
+   "name": "Welwyn Garden City Hockey Club",
    "handle": "",
-   "headline": "SURBITON'S WORLD SIGNING",
+   "headline": "TWO CLUBS, ONE YEAR: 1921",
    "kind": "club",
-   "message": "Hi! 👋 We featured Langa Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Surbiton'S World Signing\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Welwyn Garden City Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Two Clubs, One Year: 1921\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 3,
-   "name": "Brighton and Hove Hockey Club",
+   "name": "Lichfield Hockey Club",
    "handle": "",
-   "headline": "BRIGHTON'S JANUARY DATES",
+   "headline": "LICHFIELD'S NEW £60K PITCH",
    "kind": "club",
-   "message": "Hi! 👋 We featured Brighton and Hove Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Brighton'S January Dates\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
-  },
-  {
-   "story": 4,
-   "name": "Menzieshill Hockey Club",
-   "handle": "",
-   "headline": "MENZIESHILL'S 21 TITLES",
-   "kind": "club",
-   "message": "Hi! 👋 We featured Menzieshill Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Menzieshill'S 21 Titles\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Lichfield Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Lichfield'S New £60K Pitch\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 5,
-   "name": "The High School of Glasgow",
+   "name": "Ellie Mackenzie",
    "handle": "",
-   "headline": "GLASGOW'S ONE-YEAR PILOT",
-   "kind": "club",
-   "message": "Hi! 👋 We featured The High School of Glasgow in today's Daily Five on @fieldhockeyinsider (\"Glasgow'S One-Year Pilot\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "headline": "ELLIE MACKENZIE TURNS 24",
+   "kind": "player",
+   "message": "Hi! 👋 We featured Ellie Mackenzie in today's Daily Five on @fieldhockeyinsider (\"Ellie Mackenzie Turns 24\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   }
  ]
 }

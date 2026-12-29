@@ -1,0 +1,363 @@
+{
+ "date_label": "TUE 29 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "Richmond & Surbiton: both founded 1874",
+   "why": "Feature only; no fresh 28-29 Dec news found",
+   "scores": {
+    "reach": 3,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 8
+   },
+   "total": 23,
+   "picked": true
+  },
+  {
+   "title": "Old Loughtonians & Welwyn: 1921 clubs",
+   "why": "Feature only; no fresh 28-29 Dec news found",
+   "scores": {
+    "reach": 3,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 7
+   },
+   "total": 22,
+   "picked": true
+  },
+  {
+   "title": "Lichfield HC's new council-backed pitch",
+   "why": "Feature only; no fresh 28-29 Dec news found",
+   "scores": {
+    "reach": 3,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 4,
+    "visual_hook": 6
+   },
+   "total": 20,
+   "picked": true
+  },
+  {
+   "title": "Scottish Hockey Pathway Co-ordinator job",
+   "why": "Feature only; no fresh 28-29 Dec news found",
+   "scores": {
+    "reach": 4,
+    "emotion": 3,
+    "freshness": 2,
+    "shareability": 3,
+    "visual_hook": 5
+   },
+   "total": 17,
+   "picked": true
+  },
+  {
+   "title": "Ellie Mackenzie turns 24 tomorrow",
+   "why": "Feature only; no fresh 28-29 Dec news found",
+   "scores": {
+    "reach": 4,
+    "emotion": 4,
+    "freshness": 3,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 18,
+   "picked": true
+  },
+  {
+   "title": "Brits in the Hockey India League (Mazarelo, Hooper, Walker)",
+   "why": "Already covered on 25 Dec; no new development found",
+   "scores": {
+    "reach": 6,
+    "emotion": 3,
+    "freshness": 0,
+    "shareability": 4,
+    "visual_hook": 4
+   },
+   "total": 17,
+   "picked": false
+  },
+  {
+   "title": "EuroHockey Indoor Club Championships, February 2027",
+   "why": "No confirmed British involvement on the pages read",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 2,
+    "shareability": 3,
+    "visual_hook": 3
+   },
+   "total": 14,
+   "picked": false
+  },
+  {
+   "title": "EuroChamps27 London dates, 28 Jul-8 Aug",
+   "why": "Already covered on 20 and 26 Dec; no new development found",
+   "scores": {
+    "reach": 7,
+    "emotion": 4,
+    "freshness": 1,
+    "shareability": 4,
+    "visual_hook": 5
+   },
+   "total": 21,
+   "picked": false
+  },
+  {
+   "title": "Pitch Together crowdfunding: Olton & West Warwicks, Shepton Mallet",
+   "why": "Too close to the 22 and 25 Dec Pitch Together and Bowdon stories",
+   "scores": {
+    "reach": 4,
+    "emotion": 3,
+    "freshness": 1,
+    "shareability": 3,
+    "visual_hook": 4
+   },
+   "total": 15,
+   "picked": false
+  },
+  {
+   "title": "England age-group squads: final selections due January",
+   "why": "Likely covered by 23 Dec 'From club to England'",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 1,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 17,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY FIVE",
+  "headline": "1874: TWO OF HOCKEY'S OLDEST CLUBS",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "kind": "feature",
+   "event_date": "2026-12-29",
+   "tag": "FEATURE · OLDEST CLUBS",
+   "headline": "STILL PLAYING SINCE 1874",
+   "body": "Richmond and Surbiton both date back to 1874, making them among the oldest hockey clubs in the world. Richmond marked 150 years with a ball for 250 guests at Twickenham's Allianz Stadium in September 2024.",
+   "stat": "1874",
+   "stat_label": "Year both clubs were founded",
+   "source": "Wikipedia",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/Richmond_Hockey_Club",
+    "https://en.wikipedia.org/wiki/Surbiton_Hockey_Club"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Richmond Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Surbiton Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "englandhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-29",
+   "tag": "FEATURE · CLUB HISTORY",
+   "headline": "TWO CLUBS, ONE YEAR: 1921",
+   "body": "Old Loughtonians and Welwyn Garden City were both founded in 1921. OLs became the first English club to own an all-weather pitch in 1986, while Welwyn celebrated their 100th anniversary in 2022.",
+   "stat": "1921",
+   "stat_label": "Year both clubs were founded",
+   "source": "Wikipedia",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/Old_Loughtonians_Hockey_Club",
+    "https://en.wikipedia.org/wiki/Welwyn_Garden_City_Hockey_Club"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Old Loughtonians Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Welwyn Garden City Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-05-01",
+   "tag": "FEATURE · LICHFIELD HC",
+   "headline": "LICHFIELD'S NEW £60K PITCH",
+   "body": "Lichfield Hockey Club installed a new playing surface in spring 2026, backed by £60,000 of Community Infrastructure Levy money from Lichfield District Council. Staffordshire, Midlands and England Hockey are set to use it too.",
+   "stat": "£60K",
+   "stat_label": "Council funding for the new pitch",
+   "source": "Lichfield Live",
+   "source_urls": [
+    "https://lichfieldlive.co.uk/new-pitch-installed-at-lichfield-hockey-club/",
+    "https://www.lichfielddc.gov.uk/news/article/1196/investment-in-local-sports-facilities-delivers-upgraded-hockey-pitch-and-new-bowling-green"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Lichfield Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Staffordshire Hockey",
+     "kind": "official",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "englandhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-07",
+   "tag": "FEATURE · SCOTTISH HOCKEY",
+   "headline": "WORK IN SCOTS HOCKEY?",
+   "body": "Scottish Hockey advertised a Pathway Co-ordinator role on 7 December, paying £28,000 to £32,000 depending on experience. The job is about helping Scotland's next generation of players thrive.",
+   "stat": "£32K",
+   "stat_label": "Top of the advertised salary range",
+   "source": "Scottish Hockey",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/job-vacancy-scottish-hockey-pathway-co-ordinator",
+    "https://scottish-hockey.org.uk/news/"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Scottish Hockey",
+     "kind": "official",
+     "handle": "scottishhockey",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "scottishhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-30",
+   "tag": "FEATURE · PLAYER BIRTHDAY",
+   "headline": "ELLIE MACKENZIE TURNS 24",
+   "body": "Scotland's Ellie Mackenzie was born on 30 December 2002, so she turns 24 tomorrow. She played at the 2026 World Cup for Scotland and joined the GB Hockey programme at Bisham Abbey in October 2026.",
+   "stat": "24",
+   "stat_label": "Ellie Mackenzie's age on 30 Dec",
+   "source": "Wikipedia / Scottish Hockey",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/Ellie_Mackenzie",
+    "https://scottish-hockey.org.uk/ellie-mackenzie-joins-gb-hockey-programme/",
+    "https://www.hockeywales.org.uk/post/thomas-and-mackenzie-join-gb-hockey-centralised-programme"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Ellie Mackenzie",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Scottish Hockey",
+     "kind": "official",
+     "handle": "scottishhockey",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "scottishhockey"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY FIVE",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "story_poll": {
+  "question": "How should a 150-year-old club celebrate?",
+  "options": [
+   "Big anniversary ball 🎉",
+   "Legends match 🏑",
+   "Pub quiz 🍻"
+  ],
+  "story": 1
+ },
+ "caption": "Richmond and Surbiton both started in 1874 🏑 Two clubs, 152 years of hockey\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🕰️ Richmond and Surbiton: both founded in 1874 @englandhockey\n2️⃣ 🎂 Old Loughtonians and Welwyn: the class of 1921\n3️⃣ 🏟️ Lichfield's new £60K council-backed pitch @englandhockey\n4️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish Hockey's Pathway Co-ordinator job @scottishhockey\n5️⃣ 🎈 Ellie Mackenzie turns 24 tomorrow @scottishhockey\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #grassrootshockey #ukhockey #scottishhockey",
+ "verification_notes": "All five stories are kind 'feature', so the 28 Dec stale-news rule does not apply and none were dropped. (1) Richmond/Surbiton: Wikipedia confirms both were founded in 1874. Richmond held its 150th Anniversary Ball at the Allianz Stadium, Twickenham, on 6 Sep 2024 with 250 guests. 2026 minus 1874 is 152, so the caption is right. The body wording 'among the oldest' is supported. The cover headline 'HOCKEY'S OLDEST CLUBS' overclaimed (Wikipedia calls Surbiton the second oldest, and Blackheath and Teddington are older), so I changed it to 'TWO OF HOCKEY'S OLDEST CLUBS'. These are undated evergreen Wikipedia facts, so event_date stays at the 29 Dec publication date. (2) Old Loughtonians: founded 1921, and in 1986 the first English club to own an all-weather pitch. Welwyn Garden City: founded 1921, 100th anniversary celebrated in 2022. Both confirmed, and event_date is as in (1). (3) Lichfield: Lichfield Live (URL dated 1 May 2026) and Lichfield District Council confirm the new pitch and the £60,000 CIL grant. The pitch replaced one that was 18 years old. The quote about use by Staffordshire, Midlands and England Hockey is also confirmed. Spring 2026 is consistent with the 1 May report and the March 2026 funding approval. The council says the club funded most of the pitch itself and the grant helped make it possible, so 'backed by' is accurate but the pitch is not wholly council-funded. event_date corrected from 2026-12-29 to 2026-05-01. (4) Scottish Hockey: the vacancy page and the news index are dated 7 Dec 2026. Salary is £28,000–£32,000 dependent on experience, and the strapline is 'Help Scotland's next generation of hockey players thrive'. The closing date is 5pm Mon 4 Jan 2027, so the role is still open. event_date corrected to 2026-12-07, and source_urls now point to the specific vacancy page. (5) Ellie Mackenzie: Wikipedia gives her birth date as 30 Dec 2002, so she turns 24 tomorrow. I did not find a second independent source for the birth date. The old body said her profile lists her in the senior women's team and points to the GB EDP squad for 2026. That was out of date. Scottish Hockey (14 Oct 2026) and Hockey Wales report that she joined the GB Hockey programme at Bisham Abbey, and she played at the 2026 World Cup. I rewrote the second sentence to match. event_date is set to 2026-12-30, the birthday. All tag_accounts kept: every club or body tagged is genuinely in its story. Handles were left as supplied (blank or englandhockey/scottishhockey), because I could not verify them from the sources. Poll and caption are consistent with the verified facts.",
+ "dm_list": [
+  {
+   "story": 1,
+   "name": "Richmond Hockey Club",
+   "handle": "",
+   "headline": "STILL PLAYING SINCE 1874",
+   "kind": "club"
+  },
+  {
+   "story": 1,
+   "name": "Surbiton Hockey Club",
+   "handle": "",
+   "headline": "STILL PLAYING SINCE 1874",
+   "kind": "club"
+  },
+  {
+   "story": 2,
+   "name": "Old Loughtonians Hockey Club",
+   "handle": "",
+   "headline": "TWO CLUBS, ONE YEAR: 1921",
+   "kind": "club"
+  },
+  {
+   "story": 2,
+   "name": "Welwyn Garden City Hockey Club",
+   "handle": "",
+   "headline": "TWO CLUBS, ONE YEAR: 1921",
+   "kind": "club"
+  },
+  {
+   "story": 3,
+   "name": "Lichfield Hockey Club",
+   "handle": "",
+   "headline": "LICHFIELD'S NEW £60K PITCH",
+   "kind": "club"
+  },
+  {
+   "story": 5,
+   "name": "Ellie Mackenzie",
+   "handle": "",
+   "headline": "ELLIE MACKENZIE TURNS 24",
+   "kind": "player"
+  }
+ ]
+}

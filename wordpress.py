@@ -167,6 +167,8 @@ def post_article(path):
     kind = "pages" if a.get("type") == "page" else "posts"
     body = {"title": a["title"], "slug": a["slug"], "content": a["content"], "excerpt": a.get("excerpt", ""),
             "status": a.get("status") or os.environ.get("WP_STATUS") or "publish"}
+    if a.get("date"):  # with "status": "future", WordPress publishes it at this local time
+        body["date"] = a["date"]
     if kind == "posts":  # pages have no categories or tags
         body["categories"] = [_term(api, s, "categories", a.get("category", "Opinion"))]
         body["tags"] = [_term(api, s, "tags", t) for t in a.get("tags", [])]

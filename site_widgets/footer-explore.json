@@ -44,6 +44,11 @@
    "type": "insert_after_li",
    "match": ">The Daily Five<",
    "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/videos/\">Videos</a></li>"
+  },
+  {
+   "type": "replace_li",
+   "match": ">Hockey Directory<",
+   "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/directory/\">Kit &amp; Shops</a></li>"
   }
  ],
  "title": "Useful",

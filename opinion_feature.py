@@ -65,9 +65,17 @@ def _data_uri(src):
     """Photo as a data URI (file:// images don't load reliably). src is a URL or a local path."""
     import base64
     if src.startswith("http"):
+        import time
         import requests
-        r = requests.get(src, timeout=60)
-        r.raise_for_status()
+        for attempt in range(6):  # the web host sometimes drops a connection (TLS alert), so retry
+            try:
+                r = requests.get(src, timeout=60)
+                r.raise_for_status()
+                break
+            except requests.RequestException:
+                if attempt == 5:
+                    raise
+                time.sleep(5 * (attempt + 1))
         raw = r.content
     else:
         raw = pathlib.Path(src).read_bytes()

@@ -108,7 +108,7 @@ def tag_caption(caption, stories):
 
 
 def dm_message(item):
-    return (f"Hi! 👋 We featured {item['name']} in today's Daily Five on @fieldhockeyinsider "
+    return (f"Hi! 👋 We featured {item['name']} in today's Daily 5 on @fieldhockeyinsider "
             f"(\"{item['headline'].title()}\"). Feel free to share it to your story 🏑 "
             f"And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!")
 

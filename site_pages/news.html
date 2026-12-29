@@ -18,6 +18,12 @@
 .fhb-card:focus-visible{outline:3px solid #1F5BFF;outline-offset:3px}
 .fhb-more{display:block;margin:24px auto 0;font:800 15px Inter,Arial,sans-serif;background:#0A0F1C;color:#D4FF3F;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;min-height:48px}
 .fhb-note{font-size:14px;color:#5b6478;text-align:center;margin-top:18px}
+.fhb-card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.fhb-card .im{transition:transform .35s ease}
+.fhb-chips button,.fhb-more{transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+@media (hover:hover){.fhb-card:hover{transform:translateY(-4px) scale(1.01);border-color:#1F5BFF;box-shadow:0 14px 30px rgba(10,15,28,.12)}.fhb-card:hover .im{transform:scale(1.05)}.fhb-chips button:hover{border-color:#0A0F1C;transform:translateY(-2px)}.fhb-more:hover{transform:scale(1.04)}}
+.fhb-card:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.fhb-card,.fhb-card .im,.fhb-chips button,.fhb-more{transition:none!important;transform:none!important}}
 </style>
 <div class="fhb">
 <div class="fhb-hero">

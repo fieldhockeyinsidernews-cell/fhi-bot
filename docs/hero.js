@@ -12,8 +12,13 @@
   var wordNo = Math.max(1, Math.floor((Date.now() - WORD_START) / 86400000) + 1);
 
   var SLIDES = [
-    { key: 'five', tab: 'DAILY FIVE', theme: 'navy', kicker: 'EVERY MORNING',
-      title: 'THE DAILY<br>FIVE', sub: 'The five biggest stories in British hockey, from grassroots to GB. Read in two minutes, before your first coffee.',
+    { key: 'shots', tab: '5 SHOTS', theme: 'photo', kicker: '5 SHOTS \u00b7 THE GAME IN PICTURES',
+      bg: SITE + '/wp-content/uploads/2026/12/9.jpg', bgpos: 'center 30%', link: SITE + '/5-shots-horsham-v-guernsey-lbg/',
+      title: 'HORSHAM 1\u20130<br>GUERNSEY LBG', sub: 'Five of the best shots from the Women\u2019s Tier 2 Plate at Christ\u2019s Hospital, by Nick Evans.',
+      cta: ['See the photos', SITE + '/5-shots-horsham-v-guernsey-lbg/'], cta2: ['All 5 Shots', SITE + '/category/5-shots/'],
+      chips: [], art: 'none' },
+    { key: 'five', tab: 'DAILY 5', theme: 'navy', kicker: 'EVERY MORNING',
+      title: 'THE DAILY<br>5', sub: 'The five biggest stories in British hockey, from grassroots to GB. Read in two minutes, before your first coffee.',
       cta: ['Read the Daily Five', SITE + '/category/daily-five/'], cta2: ['Follow on Instagram', 'https://www.instagram.com/fieldhockeyinsider'],
       chips: ['5 stories', 'New every day', 'Always free'], art: 'five' },
     { key: 'opinion', tab: 'OPINION', theme: 'lime', kicker: 'HAVE YOUR SAY',
@@ -86,6 +91,14 @@
     '.art{position:relative;height:100%;display:flex;align-items:center;justify-content:center}',
     '.art>*{opacity:0;transform:scale(.94)}.on .art>*{animation:pop .9s .2s cubic-bezier(.2,.7,.2,1) forwards}',
     '@keyframes pop{to{opacity:1;transform:none}}',
+    /* 5 Shots: full-photo slide (newest 5 Shots post) */
+    '.slide.photo{background:#0A0F1C}',
+    '.bgp{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;transform:scale(1.04);transition:transform 8s ease-out}.on .bgp{transform:scale(1)}',
+    '.bgp:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,28,.92) 0%,rgba(10,15,28,.7) 38%,rgba(10,15,28,.1) 70%,rgba(10,15,28,0) 100%),linear-gradient(0deg,rgba(10,15,28,.75) 0%,rgba(10,15,28,0) 35%)}',
+    '.photo h2 .hl{color:var(--ball)}',
+    '.chips:empty{display:none}',
+    '@media (max-width:820px){.bgp:after{background:linear-gradient(0deg,rgba(10,15,28,.92) 0%,rgba(10,15,28,.55) 55%,rgba(10,15,28,.35) 100%)}}',
+    '@media (prefers-reduced-motion:reduce){.bgp,.on .bgp{transform:none;transition:none}}',
     /* Daily Five: stacked numbered cards */
     '.stack{display:grid;gap:10px;width:min(100%,360px)}',
     '.card{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:12px 14px;backdrop-filter:blur(2px)}',
@@ -186,7 +199,7 @@
   SLIDES.forEach(function (s, i) {
     var t = s.title.split('<br>');
     var title = esc(t[0]) + (t[1] ? '<br><span class="hl">' + esc(t[1]) + '</span>' : '');
-    html += '<div class="slide ' + s.theme + (i === 0 ? ' on' : '') + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + SLIDES.length + ': ' + esc(s.tab) + '"' + (i === 0 ? '' : ' aria-hidden="true"') + '>' + pitch() +
+    html += '<div class="slide ' + s.theme + (i === 0 ? ' on' : '') + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + SLIDES.length + ': ' + esc(s.tab) + '"' + (i === 0 ? '' : ' aria-hidden="true"') + '>' + (s.bg ? '<div class="bgp" style="background-image:url(' + esc(s.bg) + ');background-position:' + (s.bgpos || 'center') + '"></div>' : pitch()) +
       '<div class="wrap"><div class="txt"><span class="kicker">' + esc(s.kicker) + '</span><h2>' + title + '</h2><p>' + esc(s.sub) + '</p>' +
       '<div class="chips">' + s.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' +
       '<div class="btns"><a class="btn p" href="' + esc(s.cta[1]) + '"' + ext(s.cta[1]) + '>' + esc(s.cta[0]) + ' \u2192</a>' +
@@ -200,6 +213,25 @@
 
   var root = mount.attachShadow ? mount.attachShadow({ mode: 'open' }) : mount;
   root.innerHTML = html;
+  // 5 Shots slide: switch to the newest 5 Shots post when there is a newer one
+  try {
+    fetch(SITE + '/wp-json/wp/v2/categories?slug=5-shots').then(function (r) { return r.json(); }).then(function (c) {
+      if (!c || !c[0]) return null;
+      return fetch(SITE + '/wp-json/wp/v2/posts?per_page=1&categories=' + c[0].id).then(function (r) { return r.json(); });
+    }).then(function (posts) {
+      var p = posts && posts[0], s0 = SLIDES[0], el = root.querySelector('.slide.photo');
+      if (!p || !el || p.link === s0.link) return;
+      var d = new DOMParser().parseFromString((p.content && p.content.rendered) || '', 'text/html');
+      var im = d.querySelector('img.fhi-hero') || d.querySelector('img'); if (!im) return;
+      var txt = function (h) { var x = document.createElement('div'); x.innerHTML = h || ''; return (x.textContent || '').trim(); };
+      var t = txt(p.title && p.title.rendered).replace(/^5 Shots:\s*/i, ''), m = t.match(/^(.*?\d+\s*[\u2013-]\s*\d+)\s+(.+)$/);
+      el.querySelector('.bgp').style.backgroundImage = 'url("' + im.getAttribute('src') + '")';
+      el.querySelector('.bgp').style.backgroundPosition = 'center';
+      el.querySelector('h2').innerHTML = m ? esc(m[1].toUpperCase()) + '<br><span class="hl">' + esc(m[2].toUpperCase()) + '</span>' : esc(t.toUpperCase());
+      el.querySelector('p').textContent = txt(p.excerpt && p.excerpt.rendered).replace(/\s*Photos? by .*$/i, '');
+      el.querySelector('a.btn.p').href = p.link;
+    }).catch(function () {});
+  } catch (e) {}
   // Videos slide: show the newest video from the Videos page feed
   try {
     fetch('https://fieldhockeyinsidernews-cell.github.io/fhi-bot/videos_hub.json?t=' + Math.floor(Date.now() / 600000))

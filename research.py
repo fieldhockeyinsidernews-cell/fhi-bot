@@ -19,7 +19,7 @@ SCHEMA = """{
   "date_label": "SUN 20 DEC 2026",
   "handle": "@fieldhockeyinsider",
   "shortlist": [ {"title": "...", "why": "...", "scores": {"reach":0-10,"emotion":0-10,"freshness":0-10,"shareability":0-10,"visual_hook":0-10}, "total": 0-50, "picked": true|false} ],   // exactly 10
-  "cover": {"kicker": "THE DAILY FIVE", "headline": "<=32 chars, the single most clickable story as a hook", "sub": "+ 4 more stories British hockey is talking about"},
+  "cover": {"kicker": "THE DAILY 5", "headline": "<=32 chars, the single most clickable story as a hook", "sub": "+ 4 more stories British hockey is talking about"},
   "stories": [   // exactly 5, best first
     {"kind": "news" | "feature",
      "event_date": "YYYY-MM-DD: the day the result happened or the news was first announced (NOT the day an article about it was written)",
@@ -35,7 +35,7 @@ SCHEMA = """{
         "handle": "instagram handle without @, or \"\" if you didn't find it",
         "handle_source": "the page where you SAW the link to instagram.com/<handle>, ideally the club's own website (not Instagram itself)"}]}
   ],
-  "cta": {"headline": "THAT'S YOUR DAILY FIVE", "question": "Which story are you most hyped about? Comment 1–5", "follow": "Follow for the five biggest stories in British hockey, every day."},
+  "cta": {"headline": "THAT'S YOUR DAILY 5", "question": "Which story are you most hyped about? Comment 1–5", "follow": "Follow for the five biggest stories in British hockey, every day."},
   "story_poll": {"question": "<=60 chars, a fun or debate question for an Instagram Story poll, tied to one of today's stories",
                  "options": ["<=24 chars", "<=24 chars"],   // 2-4 short answers, e.g. "Stick in hand 🏑" / "Run it 🏃"
                  "story": 1-5},

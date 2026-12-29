@@ -1,0 +1,36 @@
+name: Videos page
+
+# Refreshes docs/videos_hub.json (the website Videos page) from official hockey YouTube channels.
+on:
+  schedule:
+    - cron: "23 */4 * * *"
+  push:
+    paths: [videos_hub.py, .github/workflows/videos-hub.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-five
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Find the newest videos
+        run: python videos_hub.py
+      - name: Publish
+        run: |
+          git config user.name "fhi-bot"
+          git config user.email "fhi-bot@users.noreply.github.com"
+          git add docs/videos_hub.json
+          git diff --cached --quiet || git commit -m "Videos page update"
+          git pull --rebase -q || true
+          git push

@@ -1,5 +1,41 @@
-{"slug": "partner-with-fhi", "ops": [
- {"type": "insert_after_paragraph", "id": "stinger",
-  "match": "Your brand sits on the cover of the Daily Five",
-  "html": "<figure data-fhi=\"stinger\" style=\"margin:28px 0 0;max-width:440px\"><video src=\"https://fieldhockeyinsider.co.uk/wp-content/uploads/2026/12/fhi-stinger-web.mp4\" muted playsinline preload=\"auto\" aria-label=\"Animated Field Hockey Insider logo\" style=\"display:block;width:100%;border-radius:18px;background:#0A0F1C\"></video><figcaption style=\"margin-top:10px;font-size:14px;color:#5b6478\">The FHI brand in motion. Sponsored reels and videos can carry it too.</figcaption></figure><script>(function(){var v=document.querySelector('[data-fhi=\"stinger\"] video');if(!v){return;}if(!('IntersectionObserver' in window)){v.play();return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p){p.catch(function(){v.controls=true;});}o.disconnect();}},{threshold:0.6});o.observe(v);})();</script>"}
-]}
+{
+ "slug": "partner-with-fhi",
+ "ops": [
+  {
+   "type": "insert_after_paragraph",
+   "id": "stinger",
+   "match": "Your brand sits on the cover of the Daily Five",
+   "html": "<figure data-fhi=\"stinger\" style=\"margin:28px 0 0;max-width:440px\"><video src=\"https://fieldhockeyinsider.co.uk/wp-content/uploads/2026/12/fhi-stinger-web.mp4\" muted playsinline preload=\"auto\" aria-label=\"Animated Field Hockey Insider logo\" style=\"display:block;width:100%;border-radius:18px;background:#0A0F1C\"></video><figcaption style=\"margin-top:10px;font-size:14px;color:#5b6478\">The FHI brand in motion. Sponsored reels and videos can carry it too.</figcaption></figure><script>(function(){var v=document.querySelector('[data-fhi=\"stinger\"] video');if(!v){return;}if(!('IntersectionObserver' in window)){v.play();return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p){p.catch(function(){v.controls=true;});}o.disconnect();}},{threshold:0.6});o.observe(v);})();</script>"
+  },
+  {
+   "type": "replace_text",
+   "from": "THE DAILY FIVE",
+   "to": "THE DAILY 5"
+  },
+  {
+   "type": "replace_text",
+   "from": "The Daily Five",
+   "to": "The Daily 5"
+  },
+  {
+   "type": "replace_text",
+   "from": "the Daily Five",
+   "to": "the Daily 5"
+  },
+  {
+   "type": "replace_text",
+   "from": "Daily Fives",
+   "to": "Daily 5s"
+  },
+  {
+   "type": "replace_text",
+   "from": "DAILY FIVE",
+   "to": "DAILY 5"
+  },
+  {
+   "type": "replace_text",
+   "from": "Daily Five",
+   "to": "Daily 5"
+  }
+ ]
+}

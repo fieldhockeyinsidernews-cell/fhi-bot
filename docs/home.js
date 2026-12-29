@@ -2,6 +2,7 @@
    Usage on the website: <div id="fhi-home"></div><script src="https://fieldhockeyinsidernews-cell.github.io/fhi-bot/home.js" defer></script>
    - "Today's Daily Five" and the 15-second Reel update themselves from the bot's files every morning.
    - "Latest from FHI" reads the newest posts straight from WordPress.
+   - "5 Shots" shows the photos from the newest post in the 5 Shots category.
    - "GB Highlights" loads the newest three GB men's/women's videos from videos.json, which the
      "GB videos" workflow refreshes from the England and GB Hockey YouTube channel. VIDEOS below is the fallback. */
 (function () {
@@ -87,6 +88,19 @@
     '.skel{background:linear-gradient(90deg,#eef1f5,#f7f8fa,#eef1f5);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:16px;height:96px}',
     '@keyframes sh{to{background-position:-200% 0}}',
 
+    /* 5 shots */
+    '.shots .mos{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;aspect-ratio:16/8}',
+    '.shots .mos a{position:relative;display:block;border-radius:14px;overflow:hidden;background:var(--navy)}',
+    '.shots .mos a:first-child{grid-row:span 2}',
+    '.shots .mos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}',
+    '.shots .mos a:hover img{transform:scale(1.04)}',
+    '.shots .mos a:focus-visible{outline:3px solid var(--turf);outline-offset:3px}',
+    '.shots .mos .n{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--ball);font:400 20px/1 FHIAnton,Anton,Impact,sans-serif;padding:6px 10px 5px;border-radius:8px}',
+    '.shots .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:baseline;margin-top:16px}',
+    '.shots .cap h3{margin:0;font:400 26px/1.1 FHIAnton,Anton,Impact,sans-serif;color:var(--ink);text-transform:uppercase}',
+    '.shots .cap small{font-size:14px;color:var(--muted)}',
+    '.shots .get{margin:14px 0 0;font-size:15px}.shots .get a{color:var(--turf);font-weight:800}',
+    '@media (max-width:720px){.shots .mos{grid-template-columns:1fr 1fr;grid-template-rows:none;aspect-ratio:auto}.shots .mos a{aspect-ratio:1}.shots .mos a:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}}',
     /* latest */
     '.latest{background:var(--card)}',
     '.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}',
@@ -198,6 +212,14 @@
     '<div class="ctas" style="margin:0"><a class="btn b1" href="' + SITE + '/category/news/">Read the news \u2192</a><a class="btn b2" href="' + SITE + '/category/opinion/">Read the opinions \u2192</a></div></div>' +
     '<div class="cards" id="cards">' + new Array(5).join('<div class="skel" style="height:300px"></div>') + '</div>' +
     '</div></section>' +
+    // 5 SHOTS (photos from the newest 5 Shots post; stays hidden until there is one)
+    '<section class="shots" id="shots" hidden><div class="in">' +
+    '<div class="head"><div><span class="k">5 SHOTS</span><h2>THE GAME IN PICTURES</h2></div>' +
+    '<a class="btn b1" href="' + SITE + '/category/5-shots/">All 5 Shots \u2192</a></div>' +
+    '<div class="mos" id="mos"></div>' +
+    '<div class="cap"><h3 id="sht"></h3><small id="shc"></small></div>' +
+    '<p class="get">Shoot UK hockey? <a href="' + SITE + '/contact/">Send us your best shots and get featured \u2192</a></p>' +
+    '</div></section>' +
     // WATCH
     '<section class="watch"><div class="in">' +
     '<div class="head"><div><span class="k">WATCH</span><h2>GB HIGHLIGHTS</h2></div><a class="btn b3" href="' + SITE + '/videos/">All videos \u2192</a></div>' +
@@ -285,6 +307,24 @@
   }).catch(function () {
     $('cards').innerHTML = '<p>See the latest on our <a style="color:#1F5BFF;font-weight:800" href="' + SITE + '/category/daily-five/">news page</a>.</p>';
   });
+
+  // ---------- 5 Shots (photos from the newest post in the 5 Shots category) ----------
+  fetch(SITE + '/wp-json/wp/v2/categories?slug=5-shots').then(function (r) { return r.json(); }).then(function (c) {
+    if (!c || !c[0]) return null;
+    return fetch(SITE + '/wp-json/wp/v2/posts?per_page=1&categories=' + c[0].id).then(function (r) { return r.json(); });
+  }).then(function (posts) {
+    var p = posts && posts[0]; if (!p) return;
+    var d = new DOMParser().parseFromString((p.content && p.content.rendered) || '', 'text/html');
+    var imgs = [].slice.call(d.querySelectorAll('img')).slice(0, 5);
+    if (imgs.length < 3) return;
+    $('mos').innerHTML = imgs.map(function (im, i) {
+      return '<a href="' + esc(p.link) + '" aria-label="' + esc(im.getAttribute('alt') || 'Photo ' + (i + 1)) + '"><img src="' + esc(im.getAttribute('src')) + '" alt="' + esc(im.getAttribute('alt') || '') + '" loading="lazy"><span class="n">0' + (i + 1) + '</span></a>';
+    }).join('');
+    $('sht').innerHTML = '<a href="' + esc(p.link) + '">' + esc(strip(p.title && p.title.rendered)) + ' \u2192</a>';
+    var cr = [].filter.call(d.querySelectorAll('p'), function (x) { return /^\s*Photos?:/i.test(x.textContent); })[0];
+    $('shc').textContent = cr ? strip(cr.textContent).replace(/\s*Used with permission\.?/i, '') : '';
+    $('shots').hidden = false;
+  }).catch(function () {});
 
   // ---------- Video hub (newest GB videos, refreshed by the bot into videos.json) ----------
   var cur = 0;

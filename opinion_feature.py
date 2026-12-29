@@ -61,17 +61,56 @@ body{{margin:0;width:{W}px;height:{H}px}}
 </div></body></html>"""
 
 
+def _data_uri(src):
+    """Photo as a data URI (file:// images don't load reliably). src is a URL or a local path."""
+    import base64
+    if src.startswith("http"):
+        import requests
+        r = requests.get(src, timeout=60)
+        r.raise_for_status()
+        raw = r.content
+    else:
+        raw = pathlib.Path(src).read_bytes()
+    return "data:image/jpeg;base64," + base64.b64encode(raw).decode()
+
+
+def photo_page(a):
+    """Photo features (e.g. 5 Shots): the photos side by side as vertical strips, title across the bottom.
+    JSON: "feature_photos": [url or path, ...], optional "feature_focus": ["50% 40%", ...] (CSS object-position)."""
+    e = html.escape
+    photos = a["feature_photos"]
+    focus = a.get("feature_focus") or []
+    strips = "".join(f'<img src="{_data_uri(src)}" style="object-position:{focus[i] if i < len(focus) else "50% 40%"}" alt="">'
+                     for i, src in enumerate(photos))
+    fonts = render.CSS.split("</style>")[0] if "</style>" in render.CSS else render.CSS
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{fonts}
+body{{margin:0;width:{W}px;height:{H}px}}
+.f{{position:relative;width:{W}px;height:{H}px;background:{INK};overflow:hidden;font-family:InterL,Inter,sans-serif}}
+.strips{{position:absolute;inset:0;display:flex;gap:8px}} .strips img{{flex:1;min-width:0;height:100%;object-fit:cover}}
+.shade{{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(to bottom,rgba(10,15,28,0),rgba(10,15,28,.82) 55%,{INK})}}
+.brand{{position:absolute;right:70px;bottom:96px;display:flex;align-items:center;gap:18px;line-height:1;color:#fff;background:{INK};padding:16px 26px 16px 18px;border-radius:20px}}
+.brand .a{{font-weight:800;font-size:18px;letter-spacing:6px}} .brand .b{{font-family:Anton;font-size:40px;letter-spacing:2px}}
+.in{{position:absolute;left:80px;right:80px;bottom:90px;display:flex;flex-direction:column;gap:26px}}
+.pill{{align-self:flex-start;background:{BALL};color:{INK};font-weight:900;font-size:34px;letter-spacing:9px;padding:14px 30px;border-radius:999px}}
+.hl{{font-family:Anton;font-size:124px;line-height:.98;text-transform:uppercase;margin:0;color:#fff}}
+.bar{{position:absolute;left:0;right:0;bottom:0;height:22px;background:{BALL}}}
+</style></head><body><div class="f"><div class="strips">{strips}</div><div class="shade"></div><div class="bar"></div>
+<div class="brand">{render.icon_svg(72)}<div><div class="a">FIELD HOCKEY</div><div class="b">INSIDER</div></div></div>
+<div class="in"><div class="pill">{e(a.get('feature_kicker', '5 SHOTS'))}</div><h1 class="hl">{e(a['feature_headline'])}</h1></div>
+</div></body></html>"""
+
+
 def main(article_path, out_path):
     a = json.loads(pathlib.Path(article_path).read_text())
     tmp = pathlib.Path(tempfile.mkdtemp())
     f = tmp / "o.html"
-    f.write_text(page(a), encoding="utf-8")
+    f.write_text(photo_page(a) if a.get("feature_photos") else page(a), encoding="utf-8")
     with sync_playwright() as p:
         kw = {"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}
         b = p.chromium.launch(args=["--allow-file-access-from-files"], **kw)
         pg = b.new_page(viewport={"width": W, "height": H})
         pg.goto(f"file://{f}")
-        pg.wait_for_timeout(600)
+        pg.wait_for_timeout(1500)
         pg.screenshot(path=str(tmp / "o.png"))
         b.close()
     Image.open(tmp / "o.png").convert("RGB").save(out_path, quality=90)

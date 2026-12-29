@@ -29,11 +29,11 @@
 <div class="fhb-hero">
 <span class="k">NEWS &amp; BLOG</span>
 <h1>EVERYTHING FROM FHI</h1>
-<p>Every Daily Five, opinion piece, kit guide and photo feature in one place, newest first. Always free.</p>
+<p>Every Daily 5, opinion piece, kit guide and photo feature in one place, newest first. Always free.</p>
 </div>
 <div class="fhb-chips" id="fhb-chips" role="group" aria-label="Filter by section">
 <button type="button" data-cat="" aria-pressed="true">All</button>
-<button type="button" data-cat="daily-five" aria-pressed="false">Daily Five</button>
+<button type="button" data-cat="daily-five" aria-pressed="false">Daily 5</button>
 <button type="button" data-cat="news" aria-pressed="false">News</button>
 <button type="button" data-cat="opinion" aria-pressed="false">Opinion</button>
 <button type="button" data-cat="kit-talk" aria-pressed="false">Kit Talk</button>
@@ -57,7 +57,7 @@
     var im = document.createElement('div'); im.className = 'im'; if (src) { im.style.backgroundImage = 'url("' + src + '")'; }
     var tx = document.createElement('div'); tx.className = 'tx';
     var s = document.createElement('small'); s.textContent = terms.length ? txt(terms[0].name) : 'FHI';
-    var h = document.createElement('h3'); h.textContent = txt(p.title.rendered).replace(/\s*\|\s*The Daily Five.*$/, '');
+    var h = document.createElement('h3'); h.textContent = txt(p.title.rendered).replace(/\s*\|\s*The Daily (?:Five|5).*$/, '');
     var d = document.createElement('span'); d.textContent = new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     tx.appendChild(s); tx.appendChild(h); tx.appendChild(d); a.appendChild(im); a.appendChild(tx); return a;
   }

@@ -19,7 +19,7 @@
       chips: [], art: 'none' },
     { key: 'five', tab: 'DAILY 5', theme: 'navy', kicker: 'EVERY MORNING',
       title: 'THE DAILY<br>5', sub: 'The five biggest stories in British hockey, from grassroots to GB. Read in two minutes, before your first coffee.',
-      cta: ['Read the Daily Five', SITE + '/category/daily-five/'], cta2: ['Follow on Instagram', 'https://www.instagram.com/fieldhockeyinsider'],
+      cta: ['Read the Daily 5', SITE + '/category/daily-five/'], cta2: ['Follow on Instagram', 'https://www.instagram.com/fieldhockeyinsider'],
       chips: ['5 stories', 'New every day', 'Always free'], art: 'five' },
     { key: 'opinion', tab: 'OPINION', theme: 'lime', kicker: 'HAVE YOUR SAY',
       title: 'HOT TAKES.<br>HONEST DEBATE.', sub: 'Big questions about where our game is heading. Agree, disagree or think we\u2019ve lost the plot? Join the conversation.',

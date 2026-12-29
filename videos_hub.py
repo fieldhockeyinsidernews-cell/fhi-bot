@@ -25,9 +25,12 @@ PER_CHANNEL = 12       # newest videos taken from each feed
 # home-nation videos, and the broadcaster to hockey). Site focus: GB, England, Scotland, Wales.
 HOME = r"\b(great britain|gb|gbr|team gb|england|english|scotland|scottish|wales|welsh)\b"
 
+# Admin, membership and how-to uploads (Hockey Wales posts many) are not match content.
+SKIP = r"how ?to guide|membership|renew|refund|insurance|member report|smart lists?|club admin|webinar|switch to club account|auto ?renewal|\bAGM\b"
+
 CHANNELS = [
     {"label": "England and GB Hockey", "group": "GB & England", "handle": "@GBHockeyTV"},
-    {"label": "Scottish Hockey", "group": "Scotland", "handle": "@ScottishHockey"},
+    {"label": "Scottish Hockey", "group": "Scotland", "handle": "@HockeyScotland"},
     {"label": "Hockey Wales", "group": "Wales", "handle": "@HockeyWales"},
     # Worldwide channels: only videos whose title names GB or a home nation.
     {"label": "FIH Hockey", "group": "International", "id": "UCsRwclNMmdK1Kiy2O3eL6hg", "only": HOME},
@@ -83,6 +86,8 @@ def feed(ch, cid):
             continue
         if ch.get("also") and not re.search(ch["also"], title, re.I):
             continue
+        if re.search(SKIP, title, re.I):
+            continue
         out.append({"id": vid, "title": tidy(title), "channel": ch["label"], "group": ch["group"],
                     "tag": tag_for(title), "published": e.findtext("a:published", "", NS)})
     return out
@@ -108,7 +113,7 @@ def main():
     cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
     seen, vids = set(), []
     for v in new + old:
-        if v["id"] in seen:
+        if v["id"] in seen or re.search(SKIP, v.get("title", ""), re.I):
             continue
         try:
             if datetime.fromisoformat(v["published"]) < cutoff:

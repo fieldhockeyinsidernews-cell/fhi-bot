@@ -18,7 +18,7 @@ UA = {"User-Agent": "Mozilla/5.0 (fhi-bot)", "Accept-Language": "en-GB,en;q=0.9"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
 MAX_KEEP = 36          # videos kept in the file
-MAX_AGE_DAYS = 240     # older videos drop off
+MAX_AGE_DAYS = 400     # older videos drop off (keeps last season between match weeks)
 PER_CHANNEL = 12       # newest videos taken from each feed
 
 # label: shown on the page. only / also: regexes the title must match (keeps worldwide channels to GB and
@@ -30,6 +30,10 @@ SKIP = r"how ?to guide|membership|renew|refund|insurance|member report|smart lis
 
 CHANNELS = [
     {"label": "England and GB Hockey", "group": "GB & England", "handle": "@GBHockeyTV"},
+    # Playlists reach past the channel feed's newest 15 uploads (most of which are Shorts).
+    {"label": "England and GB Hockey", "group": "GB & England", "playlist": "PLdL6duxPlH1I"},  # FIH Pro League 26/27
+    {"label": "England and GB Hockey", "group": "Premier Division", "playlist": "PLRgfx0GdQJ10"},  # EHL Premier Division 26/27
+    {"label": "England and GB Hockey", "group": "Premier Division", "playlist": "PLXnvLLVwnVmyUHj_Af-SikjLxnZ2hwtCM"},  # EHL Premier Division 25/26
     {"label": "Scottish Hockey", "group": "Scotland", "handle": "@HockeyScotland"},
     {"label": "Hockey Wales", "group": "Wales", "handle": "@HockeyWales"},
     # Worldwide channels: only videos whose title names GB or a home nation.
@@ -44,6 +48,8 @@ COMPS = [(r"pro ?league", "PRO LEAGUE"), (r"world cup", "WORLD CUP"), (r"olympic
 
 
 def resolve(ch):
+    if ch.get("playlist"):
+        return "playlist"
     if ch.get("id"):
         return ch["id"]
     try:
@@ -70,12 +76,12 @@ def tidy(title):
 
 
 def feed(ch, cid):
-    x = requests.get("https://www.youtube.com/feeds/videos.xml", params={"channel_id": cid},
-                     headers=UA, timeout=30)
+    q = {"playlist_id": ch["playlist"]} if ch.get("playlist") else {"channel_id": cid}
+    x = requests.get("https://www.youtube.com/feeds/videos.xml", params=q, headers=UA, timeout=30)
     x.raise_for_status()
     root = ET.fromstring(x.content)
     out = []
-    for e in root.findall("a:entry", NS)[:PER_CHANNEL]:
+    for e in root.findall("a:entry", NS)[:(15 if ch.get("playlist") else PER_CHANNEL)]:
         vid = e.findtext("yt:videoId", "", NS)
         title = (e.findtext("a:title", "", NS) or "").strip()
         link = e.find("a:link", NS)
@@ -106,7 +112,7 @@ def main():
             continue
         try:
             got = feed(ch, cid)
-            print(f"{ch['label']}: {len(got)} videos")
+            print(f"{ch['label']} {ch.get('playlist', '')}: {len(got)} videos")
             new += got
         except Exception as e:
             print("Skipped (feed failed):", ch["label"], e)

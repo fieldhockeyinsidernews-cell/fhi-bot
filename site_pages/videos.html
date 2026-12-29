@@ -1,0 +1,114 @@
+<style>
+.fhv{font-family:Inter,Arial,sans-serif;color:#0A0F1C;max-width:1100px;margin:0 auto}
+.fhv *{box-sizing:border-box}
+.fhv-hero{background:#0A0F1C;color:#DCE1EC;border-radius:18px;padding:36px 28px 28px;margin:30px 0 22px}
+.fhv-hero .k{display:inline-block;background:#D4FF3F;color:#0A0F1C;font-weight:700;font-size:12px;letter-spacing:.08em;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.fhv h1,.fhv h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 12px}
+.fhv-hero h1{color:#fff;font-size:clamp(34px,5vw,54px)}
+.fhv-hero p{max-width:64ch;font-size:16px;line-height:1.6;margin:0;color:#DCE1EC}
+.fhv-player{position:relative;aspect-ratio:16/9;background:#111A2E center/cover no-repeat;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 14px 34px rgba(10,15,28,.22)}
+.fhv-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fhv-player .ov{position:absolute;inset:auto 0 0 0;padding:70px 24px 22px;background:linear-gradient(transparent,rgba(10,15,28,.92));color:#fff}
+.fhv-player .ov small{font-weight:800;font-size:12px;letter-spacing:.08em;color:#D4FF3F}
+.fhv-player .ov h2{color:#fff;font-size:clamp(22px,3vw,34px);margin:6px 0 4px}
+.fhv-player .ov span{font-size:13px;color:#9AA3B8}
+.fhv-play{position:absolute;left:50%;top:44%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:#D4FF3F;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.fhv-play:after{content:"";position:absolute;left:31px;top:23px;border-left:24px solid #0A0F1C;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.fhv-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:26px 0 14px}
+.fhv-bar h2{font-size:clamp(24px,3vw,32px);margin:0}
+.fhv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fhv-chips button{font:700 13px Inter,Arial,sans-serif;border:1px solid #DDE2EC;background:#fff;color:#0A0F1C;padding:8px 14px;border-radius:999px;cursor:pointer}
+.fhv-chips button[aria-pressed="true"]{background:#0A0F1C;color:#D4FF3F;border-color:#0A0F1C}
+.fhv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.fhv-card{display:block;text-align:left;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
+.fhv-th{position:relative;aspect-ratio:16/9;border-radius:12px;background:#111A2E center/cover no-repeat;overflow:hidden}
+.fhv-th:after{content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(10,15,28,.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23D4FF3F'/%3E%3C/svg%3E") center/20px no-repeat}
+.fhv-card small{display:block;margin:10px 0 4px;font-weight:800;font-size:11px;letter-spacing:.08em;color:#1F5BFF}
+.fhv-card h3{font-size:15px;line-height:1.35;margin:0 0 4px;font-weight:700}
+.fhv-card span{font-size:12px;color:#6b7387}
+.fhv-card:focus-visible{outline:3px solid #1F5BFF;outline-offset:4px;border-radius:12px}
+.fhv-note{font-size:13px;color:#6b7387;margin:26px 0 40px;line-height:1.6}
+.fhv-note a{color:#1F5BFF;font-weight:700}
+</style>
+<div class="fhv">
+  <div class="fhv-hero">
+    <span class="k">VIDEOS</span>
+    <h1>GB hockey highlights</h1>
+    <p>The latest highlights and interviews featuring GB, England, Scotland and Wales, from the official channels. Updated automatically through the day.</p>
+  </div>
+  <div class="fhv-player" id="fhvPlayer" role="button" tabindex="0" aria-label="Play video"></div>
+  <div class="fhv-bar">
+    <h2>Latest videos</h2>
+    <div class="fhv-chips" id="fhvChips"></div>
+  </div>
+  <div class="fhv-grid" id="fhvGrid"><p>Loading videos...</p></div>
+  <p class="fhv-note">Videos play in YouTube's own player and stay on each owner's channel. YouTube only loads when you press play. <a id="fhvYt" href="https://www.youtube.com/@GBHockeyTV" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div>
+<script>
+(function () {
+  var PAGES = 'https://fieldhockeyinsidernews-cell.github.io/fhi-bot';
+  var FALLBACK = [{"id":"cgtMcBoFmVs","title":"Epic shootout! Argentina v Great Britain, Game Two highlights","channel":"England and GB Hockey","group":"GB & England","tag":"MEN \u00b7 PRO LEAGUE","published":"2026-12-14T06:59:50+00:00"}];
+  var all = [], shown = [], cur = 0, group = 'All';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function thumb(id, big) { return 'https://i.ytimg.com/vi/' + id + (big ? '/maxresdefault.jpg' : '/hqdefault.jpg'); }
+  function ago(d) {
+    var s = (Date.now() - new Date(d)) / 1000;
+    if (!(s > 0)) return '';
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + 'm ago';
+    if (s < 86400) return Math.round(s / 3600) + 'h ago';
+    var n = Math.round(s / 86400);
+    return n < 30 ? n + 'd ago' : new Date(d).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
+  }
+  function feature(i, play) {
+    var v = shown[i]; if (!v) return;
+    cur = i;
+    var p = $('fhvPlayer');
+    $('fhvYt').href = 'https://www.youtube.com/watch?v=' + v.id;
+    if (play) {
+      p.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    } else {
+      p.style.backgroundImage = "url('" + thumb(v.id, true) + "'),url('" + thumb(v.id) + "')";
+      p.innerHTML = '<span class="fhv-play" aria-hidden="true"></span><div class="ov"><small>' + esc(v.tag) + '</small><h2>' + esc(v.title) + '</h2><span>' + esc(v.channel) + ' \u00b7 ' + esc(ago(v.published)) + '</span></div>';
+    }
+  }
+  function draw() {
+    shown = group === 'All' ? all : all.filter(function (v) { return v.group === group; });
+    $('fhvGrid').innerHTML = shown.length ? shown.map(function (v, i) {
+      return '<button class="fhv-card" data-i="' + i + '"><div class="fhv-th" style="background-image:url(\'' + thumb(v.id) + '\')"></div><small>' + esc(v.tag) + '</small><h3>' + esc(v.title) + '</h3><span>' + esc(v.channel) + ' \u00b7 ' + esc(ago(v.published)) + '</span></button>';
+    }).join('') : '<p>No videos here yet. Check back soon.</p>';
+    [].forEach.call($('fhvGrid').querySelectorAll('.fhv-card'), function (b) {
+      b.addEventListener('click', function () {
+        feature(+b.getAttribute('data-i'), true);
+        $('fhvPlayer').scrollIntoView({behavior: 'smooth', block: 'center'});
+      });
+    });
+    feature(0, false);
+  }
+  function chips() {
+    var groups = ['All'];
+    all.forEach(function (v) { if (v.group && groups.indexOf(v.group) < 0) groups.push(v.group); });
+    $('fhvChips').innerHTML = groups.length > 2 ? groups.map(function (g) {
+      return '<button aria-pressed="' + (g === group) + '">' + esc(g) + '</button>';
+    }).join('') : '';
+    [].forEach.call($('fhvChips').querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () { group = b.textContent; chips(); draw(); });
+    });
+  }
+  function load(list) {
+    all = (list || []).filter(function (v) { return v && /^[\w-]{11}$/.test(v.id); });
+    if (!all.length) all = FALLBACK;
+    chips(); draw();
+  }
+  $('fhvPlayer').addEventListener('click', function () { if (!this.querySelector('iframe')) feature(cur, true); });
+  $('fhvPlayer').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !this.querySelector('iframe')) { e.preventDefault(); feature(cur, true); } });
+  var bust = '?t=' + Math.floor(Date.now() / 600000);
+  fetch(PAGES + '/videos_hub.json' + bust).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) { load(d && d.videos); })
+    .catch(function () {
+      fetch(PAGES + '/videos.json' + bust).then(function (r) { return r.json(); })
+        .then(function (d) { load((d && d.videos || []).map(function (v) { v.group = v.group || 'GB & England'; return v; })); })
+        .catch(function () { load([]); });
+    });
+})();
+</script>

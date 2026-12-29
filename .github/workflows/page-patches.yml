@@ -1,0 +1,26 @@
+name: Page patches
+
+# Small additions to hand-built pages, from page_patches/. Safe to re-run: each addition is made once.
+on:
+  push:
+    branches: [main]
+    paths: ["page_patches/**", "page_patches.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patches:
+    runs-on: ubuntu-latest
+    env:
+      WP_URL: ${{ vars.WP_URL }}
+      WP_USER: ${{ vars.WP_USER }}
+      WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python page_patches.py

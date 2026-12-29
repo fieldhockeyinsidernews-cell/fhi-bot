@@ -13,7 +13,7 @@
 
   var SLIDES = [
     { key: 'shots', tab: '5 SHOTS', theme: 'photo', kicker: '5 SHOTS \u00b7 THE GAME IN PICTURES',
-      bg: SITE + '/wp-content/uploads/2026/12/9.jpg', bgpos: 'center 30%', link: SITE + '/5-shots-horsham-v-guernsey-lbg/',
+      bg: SITE + '/wp-content/uploads/2026/12/7.jpg', bgfallback: SITE + '/wp-content/uploads/2026/12/9.jpg', bgpos: 'right 30%', link: SITE + '/5-shots-horsham-v-guernsey-lbg/',
       title: 'HORSHAM 1\u20130<br>GUERNSEY LBG', sub: 'Five of the best shots from the Women\u2019s Tier 2 Plate at Christ\u2019s Hospital, by Nick Evans.',
       cta: ['See the photos', SITE + '/5-shots-horsham-v-guernsey-lbg/'], cta2: ['All 5 Shots', SITE + '/category/5-shots/'],
       chips: [], art: 'none' },
@@ -199,7 +199,7 @@
   SLIDES.forEach(function (s, i) {
     var t = s.title.split('<br>');
     var title = esc(t[0]) + (t[1] ? '<br><span class="hl">' + esc(t[1]) + '</span>' : '');
-    html += '<div class="slide ' + s.theme + (i === 0 ? ' on' : '') + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + SLIDES.length + ': ' + esc(s.tab) + '"' + (i === 0 ? '' : ' aria-hidden="true"') + '>' + (s.bg ? '<div class="bgp" style="background-image:url(' + esc(s.bg) + ');background-position:' + (s.bgpos || 'center') + '"></div>' : pitch()) +
+    html += '<div class="slide ' + s.theme + (i === 0 ? ' on' : '') + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + SLIDES.length + ': ' + esc(s.tab) + '"' + (i === 0 ? '' : ' aria-hidden="true"') + '>' + (s.bg ? '<div class="bgp" style="background-image:url(' + esc(s.bg) + ')' + (s.bgfallback ? ',url(' + esc(s.bgfallback) + ')' : '') + ';background-position:' + (s.bgpos || 'center') + '"></div>' : pitch()) +
       '<div class="wrap"><div class="txt"><span class="kicker">' + esc(s.kicker) + '</span><h2>' + title + '</h2><p>' + esc(s.sub) + '</p>' +
       '<div class="chips">' + s.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' +
       '<div class="btns"><a class="btn p" href="' + esc(s.cta[1]) + '"' + ext(s.cta[1]) + '>' + esc(s.cta[0]) + ' \u2192</a>' +

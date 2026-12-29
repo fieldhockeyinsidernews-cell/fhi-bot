@@ -50,7 +50,7 @@
 </div>
 
 <p class="fhl-h">LATEST</p>
-<a class="fhl-feat" id="fhl-d5" href="https://fieldhockeyinsider.co.uk/category/daily-five/"><div class="im"></div><div><small>TODAY&rsquo;S DAILY FIVE</small><strong>Read the five biggest stories</strong></div></a>
+<a class="fhl-feat" id="fhl-d5" href="https://fieldhockeyinsider.co.uk/category/daily-five/"><div class="im"></div><div><small>TODAY&rsquo;S DAILY 5</small><strong>Read the five biggest stories</strong></div></a>
 <a class="fhl-feat" id="fhl-op" href="https://fieldhockeyinsider.co.uk/category/opinion/"><div class="im"></div><div><small>LATEST OPINION</small><strong>Read our latest opinion piece</strong></div></a>
 
 <p class="fhl-h">WATCH &amp; PLAY</p>
@@ -63,7 +63,7 @@
 <a class="fhl-btn" href="https://fieldhockeyinsider.co.uk/find-a-club/">Find a club <span>Near you</span></a>
 <a class="fhl-btn" href="https://fieldhockeyinsider.co.uk/directory/">Hockey Directory <span>Kit &amp; shops</span></a>
 
-<p class="fhl-h">GET THE DAILY FIVE BY EMAIL</p>
+<p class="fhl-h">GET THE DAILY 5 BY EMAIL</p>
 <div class="fhl-mail">
 <p>Our email edition launches soon. Sign up now and get it from day one.</p>
 <form class="fhi-su" action="https://app.kit.com/forms/10394208/subscriptions" method="post"><input type="email" name="email_address" required placeholder="Your email address" aria-label="Your email address"><button type="submit">Sign up</button><p class="fhi-su-fine">Free, unsubscribe any time, ages 13+. <a href="https://fieldhockeyinsider.co.uk/privacy-policy/">Privacy Policy</a></p></form>
@@ -89,7 +89,7 @@
       if (!p || !p.length) { return; }
       p = p[0];
       a.href = p.link;
-      a.querySelector('strong').textContent = txt(p.title.rendered).replace(/\s*\|\s*The Daily Five.*$/, '');
+      a.querySelector('strong').textContent = txt(p.title.rendered).replace(/\s*\|\s*The Daily (?:Five|5).*$/, '');
       var m = p._embedded && p._embedded['wp:featuredmedia'] && p._embedded['wp:featuredmedia'][0];
       var src = m && ((m.media_details && m.media_details.sizes && m.media_details.sizes.medium && m.media_details.sizes.medium.source_url) || m.source_url);
       if (src) { a.querySelector('.im').style.backgroundImage = 'url("' + src + '")'; }

@@ -200,7 +200,7 @@
     '</div></section>' +
     // WATCH
     '<section class="watch"><div class="in">' +
-    '<div class="head"><div><span class="k">WATCH</span><h2>GB HIGHLIGHTS</h2></div></div>' +
+    '<div class="head"><div><span class="k">WATCH</span><h2>GB HIGHLIGHTS</h2></div><a class="btn b3" href="' + SITE + '/videos/">All videos \u2192</a></div>' +
     '<div class="grid"><div><div class="player" id="pv" role="button" tabindex="0" aria-label="Play video"></div></div>' +
     '<div><div class="pl" id="pl"></div><p class="yt"><a id="ytl" href="#" target="_blank" rel="noopener">Watch on YouTube \u2192</a></p></div></div>' +
     '</div></section>' +

@@ -18,7 +18,7 @@ import sys
 
 import requests
 
-CATEGORY = "Daily Five"
+CATEGORY = "Daily 5"
 HASHTAG_TAGS = {"#hockey": "Hockey", "#gbhockey": "GB Hockey", "#englandhockey": "England Hockey",
                 "#scottishhockey": "Scottish Hockey", "#welshhockey": "Welsh Hockey", "#indoorhockey": "Indoor Hockey",
                 "#fihproleague": "Pro League", "#ehl": "EHL",
@@ -84,9 +84,9 @@ def article(d, day, slide_urls):
             parts.append(f"<p>Source: {e(s['source'])}</p>")
     if slide_urls:
         parts.append("<h2>Today's carousel</h2>")
-        parts.append("".join(f'<figure class="wp-block-image"><img src="{e(u)}" alt="Field Hockey Insider Daily Five slide {k}" loading="lazy"/></figure>'
+        parts.append("".join(f'<figure class="wp-block-image"><img src="{e(u)}" alt="Field Hockey Insider Daily 5 slide {k}" loading="lazy"/></figure>'
                              for k, u in enumerate(slide_urls, 1)))
-    parts.append('<hr/><p><strong>Get the Daily Five every morning.</strong> Follow '
+    parts.append('<hr/><p><strong>Get the Daily 5 every morning.</strong> Follow '
                  '<a href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">@fieldhockeyinsider on Instagram</a> '
                  'and <a href="https://www.tiktok.com/@fieldhockeyinsider" target="_blank" rel="noopener">TikTok</a>.</p>')
     return "\n".join(parts)
@@ -97,7 +97,7 @@ def _upload_image(api, s, path, day):
         "Content-Disposition": f'attachment; filename="fhi-daily-five-{day.isoformat()}.jpg"', "Content-Type": "image/jpeg"})
     r.raise_for_status()
     media_id = r.json()["id"]
-    s.post(f"{api}/media/{media_id}", json={"alt_text": f"Field Hockey Insider Daily Five, {day.strftime('%-d %B %Y')}"}, timeout=30)
+    s.post(f"{api}/media/{media_id}", json={"alt_text": f"Field Hockey Insider Daily 5, {day.strftime('%-d %B %Y')}"}, timeout=30)
     return media_id
 
 
@@ -129,13 +129,13 @@ def post_day(day_dir):
         media_id = _upload_image(api, s, image, day)
 
     cat = _term(api, s, "categories", CATEGORY)
-    tag_names = {"Daily Five"}
+    tag_names = {"Daily 5"}
     for h in re.findall(r"(?<!\S)#\w+", d["caption"]):
         if h.lower() in HASHTAG_TAGS:
             tag_names.add(HASHTAG_TAGS[h.lower()])
     tags = [_term(api, s, "tags", t) for t in sorted(tag_names)]
 
-    title = f"{_title_case(d['cover']['headline'])} | The Daily Five, {day.strftime('%-d %B %Y')}"
+    title = f"{_title_case(d['cover']['headline'])} | The Daily 5, {day.strftime('%-d %B %Y')}"
     excerpt = d["caption"].splitlines()[0].strip()
     body = {"title": title, "content": article(d, day, slide_urls), "excerpt": excerpt,
             "status": os.environ.get("WP_STATUS") or "publish", "categories": [cat], "tags": tags,

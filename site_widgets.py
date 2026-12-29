@@ -77,6 +77,10 @@ def apply(content, ops, api, s):
             if mu:
                 content = content[:mu.start()] + op["html"].replace("{ul}", mu.group(1)) + content[mu.end():]
                 print("Rebuilt list:", op["match"])
+        elif kind == "replace_text":
+            if op["from"] in content:
+                content = content.replace(op["from"], op["to"])
+                print("Text:", op["from"], "->", op["to"])
         elif kind == "insert_after_li":
             if _href(op["html"]) in content:
                 continue
@@ -90,8 +94,28 @@ def apply(content, ops, api, s):
     return content
 
 
+def run_all(spec):
+    """widget "*": apply replace_text ops to every text/HTML widget on the site."""
+    api, s = _api()
+    r = s.get(f"{api}/widgets", params={"context": "edit", "per_page": 100}, timeout=30)
+    r.raise_for_status()
+    for w in r.json():
+        raw = dict((w.get("instance") or {}).get("raw") or {})
+        changed = False
+        for key in ("content", "text", "title"):
+            if isinstance(raw.get(key), str):
+                new = apply(raw[key], spec["ops"], api, s)
+                if new != raw[key]:
+                    raw[key], changed = new, True
+        if changed:
+            s.put(f"{api}/widgets/{w['id']}", json={"instance": {"raw": raw}}, timeout=30).raise_for_status()
+            print(w["id"], "updated")
+
+
 def run(path):
     spec = json.loads(pathlib.Path(path).read_text())
+    if spec.get("widget") == "*":
+        return run_all(spec)
     api, s = _api()
     r = s.get(f"{api}/widgets/{spec['widget']}", params={"context": "edit"}, timeout=30)
     r.raise_for_status()

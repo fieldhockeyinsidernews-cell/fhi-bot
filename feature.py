@@ -46,7 +46,7 @@ def page(d):
 <line x1="0" y1="{H // 2}" x2="{W}" y2="{H // 2}"/></g></svg>"""
     return (f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>"
             f"<div class='f'>{bg}<div class='big5'>5</div><div class='in'>{render.header(d['date_label'])}<div class='zone'>"
-            f"<div class='kicker'>{e(d['cover'].get('kicker', 'THE DAILY FIVE'))}</div>"
+            f"<div class='kicker'>{e(d['cover'].get('kicker', 'THE DAILY 5'))}</div>"
             f"<div class='cover-hl'>{e(d['cover']['headline'])}</div>"
             f"<div class='cover-sub'>{e(d['cover'].get('sub', ''))}</div></div></div></div>{FIT}</body></html>")
 

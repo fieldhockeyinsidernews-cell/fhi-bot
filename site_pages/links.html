@@ -27,6 +27,19 @@
 .fhl-mail .fhi-su-fine a,.fhl-mail .fhi-su-msg{color:#D4FF3F}
 .fhl-soc{display:flex;gap:10px;margin-top:10px}
 .fhl-soc a{flex:1;text-align:center;padding:13px;border-radius:999px;border:2px solid #0A0F1C;color:#0A0F1C!important;font-weight:800;text-decoration:none!important}
+.fhl-feat,.fhl-btn,.fhl-soc a,.fhl-mail .fhi-su button{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease}
+.fhl-feat .im{transition:transform .3s ease}.fhl-feat{overflow:hidden}
+.fhl-btn:after{transition:transform .18s ease}
+@media (hover:hover){
+.fhl-feat:hover{transform:scale(1.02);border-color:#1F5BFF;box-shadow:0 10px 24px rgba(10,15,28,.12)}
+.fhl-feat:hover .im{transform:scale(1.06)}
+.fhl-btn:hover{transform:scale(1.02);box-shadow:0 10px 24px rgba(10,15,28,.18)}
+.fhl-btn:hover:after{transform:translateX(4px)}
+.fhl-soc a:hover{transform:scale(1.04);background:#0A0F1C;color:#D4FF3F!important}
+.fhl-mail .fhi-su button:hover{transform:scale(1.04)}
+}
+.fhl-feat:active,.fhl-btn:active,.fhl-soc a:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.fhl-feat,.fhl-btn,.fhl-soc a,.fhl-feat .im,.fhl-btn:after,.fhl-mail .fhi-su button{transition:none!important;transform:none!important}}
 </style>
 <div class="fhl">
 <div class="fhl-top">

@@ -214,11 +214,11 @@
     '</div></section>' +
     // 5 SHOTS (photos from the newest 5 Shots post; stays hidden until there is one)
     '<section class="shots" id="shots" hidden><div class="in">' +
-    '<div class="head"><div><span class="k">5 SHOTS</span><h2>THE GAME IN PICTURES</h2></div>' +
-    '<a class="btn b1" href="' + SITE + '/category/5-shots/">All 5 Shots \u2192</a></div>' +
+    '<div class="head"><div><span class="k">5 FRAMES</span><h2>THE GAME IN PICTURES</h2></div>' +
+    '<a class="btn b1" href="' + SITE + '/category/5-shots/">All 5 Frames \u2192</a></div>' +
     '<div class="mos" id="mos"></div>' +
     '<div class="cap"><h3 id="sht"></h3><small id="shc"></small></div>' +
-    '<p class="get">Shoot UK hockey? <a href="' + SITE + '/contact/">Send us your best shots and get featured \u2192</a></p>' +
+    '<p class="get">Shoot UK hockey? <a href="' + SITE + '/contact/">Send us your best photos and get featured \u2192</a></p>' +
     '</div></section>' +
     // WATCH
     '<section class="watch"><div class="in">' +

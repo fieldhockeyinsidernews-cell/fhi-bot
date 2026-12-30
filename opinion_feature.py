@@ -83,7 +83,7 @@ def _data_uri(src):
 
 
 def photo_page(a):
-    """Photo features (e.g. 5 Shots): the photos side by side as vertical strips, title across the bottom.
+    """Photo features (e.g. 5 Frames): the photos side by side as vertical strips, title across the bottom.
     JSON: "feature_photos": [url or path, ...], optional "feature_focus": ["50% 40%", ...] (CSS object-position)."""
     e = html.escape
     photos = a["feature_photos"]
@@ -104,7 +104,7 @@ body{{margin:0;width:{W}px;height:{H}px}}
 .bar{{position:absolute;left:0;right:0;bottom:0;height:22px;background:{BALL}}}
 </style></head><body><div class="f"><div class="strips">{strips}</div><div class="shade"></div><div class="bar"></div>
 <div class="brand">{render.icon_svg(72)}<div><div class="a">FIELD HOCKEY</div><div class="b">INSIDER</div></div></div>
-<div class="in"><div class="pill">{e(a.get('feature_kicker', '5 SHOTS'))}</div><h1 class="hl">{e(a['feature_headline'])}</h1></div>
+<div class="in"><div class="pill">{e(a.get('feature_kicker', '5 FRAMES'))}</div><h1 class="hl">{e(a['feature_headline'])}</h1></div>
 </div></body></html>"""
 
 

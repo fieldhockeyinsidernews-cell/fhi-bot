@@ -12,10 +12,10 @@
   var wordNo = Math.max(1, Math.floor((Date.now() - WORD_START) / 86400000) + 1);
 
   var SLIDES = [
-    { key: 'shots', tab: '5 SHOTS', theme: 'photo', kicker: '5 SHOTS \u00b7 THE GAME IN PICTURES',
+    { key: 'shots', tab: '5 FRAMES', theme: 'photo', kicker: '5 FRAMES \u00b7 THE GAME IN PICTURES',
       bg: SITE + '/wp-content/uploads/2026/12/7.jpg', bgfallback: SITE + '/wp-content/uploads/2026/12/9.jpg', bgpos: 'right 30%', link: SITE + '/5-shots-horsham-v-guernsey-lbg/',
-      title: 'HORSHAM 1\u20130<br>GUERNSEY LBG', sub: 'Five of the best shots from the Women\u2019s Tier 2 Plate at Christ\u2019s Hospital, by Nick Evans.',
-      cta: ['See the photos', SITE + '/5-shots-horsham-v-guernsey-lbg/'], cta2: ['All 5 Shots', SITE + '/category/5-shots/'],
+      title: 'HORSHAM 1\u20130<br>GUERNSEY LBG', sub: 'Five of the best photos from the Women\u2019s Tier 2 Plate at Christ\u2019s Hospital, by Nick Evans.',
+      cta: ['See the photos', SITE + '/5-shots-horsham-v-guernsey-lbg/'], cta2: ['All 5 Frames', SITE + '/category/5-shots/'],
       chips: [], art: 'none' },
     { key: 'five', tab: 'DAILY 5', theme: 'navy', kicker: 'EVERY MORNING',
       title: 'THE DAILY<br>5', sub: 'The five biggest stories in British hockey, from grassroots to GB. Read in two minutes, before your first coffee.',
@@ -224,7 +224,7 @@
       var d = new DOMParser().parseFromString((p.content && p.content.rendered) || '', 'text/html');
       var im = d.querySelector('img.fhi-hero') || d.querySelector('img'); if (!im) return;
       var txt = function (h) { var x = document.createElement('div'); x.innerHTML = h || ''; return (x.textContent || '').trim(); };
-      var t = txt(p.title && p.title.rendered).replace(/^5 Shots:\s*/i, ''), m = t.match(/^(.*?\d+\s*[\u2013-]\s*\d+)\s+(.+)$/);
+      var t = txt(p.title && p.title.rendered).replace(/^5 (?:Shots|Frames):\s*/i, ''), m = t.match(/^(.*?\d+\s*[\u2013-]\s*\d+)\s+(.+)$/);
       el.querySelector('.bgp').style.backgroundImage = 'url("' + im.getAttribute('src') + '")';
       el.querySelector('.bgp').style.backgroundPosition = 'center';
       el.querySelector('h2').innerHTML = m ? esc(m[1].toUpperCase()) + '<br><span class="hl">' + esc(m[2].toUpperCase()) + '</span>' : esc(t.toUpperCase());

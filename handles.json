@@ -6,7 +6,11 @@
   "Scottish Hockey": "scottishhockey",
   "Hockey Wales": "hockey_wales",
   "EuroHockey": "eurohockeyorg",
-  "FIH": "fihockey"
+  "FIH": "fihockey",
+  "Horsham HC": "horshamhockeyclub",
+  "UK Hockey Photos": "ukhockeyphotos"
  },
- "learned": {}
+ "learned": {
+  "Guernsey Hockey": "guernseyhockey"
+ }
 }

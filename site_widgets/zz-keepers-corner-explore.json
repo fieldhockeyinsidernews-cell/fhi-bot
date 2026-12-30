@@ -1,0 +1,10 @@
+{
+ "widget": "custom_html-6",
+ "ops": [
+  {
+   "type": "replace_text",
+   "from": "<li><a href=\"https://fieldhockeyinsider.co.uk/fun-games/\">Fun &amp; Games</a></li></ul>",
+   "to": "<li><a href=\"https://fieldhockeyinsider.co.uk/fun-games/\">Fun &amp; Games</a></li><li><a href=\"https://fieldhockeyinsider.co.uk/keepers-corner/\">Keeper's Corner</a></li></ul>"
+  }
+ ]
+}

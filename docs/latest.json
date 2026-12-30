@@ -1,6 +1,6 @@
 {
- "date": "2026-12-29",
- "label": "TUE 29 DEC 2026",
+ "date": "2026-12-30",
+ "label": "WED 30 DEC 2026",
  "images": [
   "01_cover.jpg",
   "02_story.jpg",
@@ -10,67 +10,74 @@
   "06_story.jpg",
   "07_follow.jpg"
  ],
- "caption": "Richmond and Surbiton both started in 1874 🏑 Two clubs, 152 years of hockey\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🕰️ Richmond and Surbiton: both founded in 1874 @englandhockey\n2️⃣ 🎂 Old Loughtonians and Welwyn: the class of 1921\n3️⃣ 🏟️ Lichfield's new £60K council-backed pitch @englandhockey\n4️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish Hockey's Pathway Co-ordinator job @scottishhockey\n5️⃣ 🎈 Ellie Mackenzie turns 24 tomorrow @scottishhockey\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #grassrootshockey #ukhockey #scottishhockey",
+ "caption": "Your club could chase a cup: hockey's biggest knockouts, explained 🏆\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🏆 England Hockey Championships: cups for every level, juniors to masters @englandhockey\n2️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Surbiton to host the Premier Division Finals and the EuroChamps27 Hockey ID tournament @englandhockey @eurohockeyorg\n3️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish Hockey's plan to 2031 explained @scottishhockey\n4️⃣ 🥇 England women's Commonwealth gold in Birmingham, 2022\n5️⃣ 🇬🇧 East Grinstead's Grace Balsdon: from Maryland to GB @gbhockey\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #englandhockey #scottishhockey #grassrootshockey",
  "reel": "reel.mp4",
- "reel_caption": "Richmond and Surbiton both started in 1874 🏑 Two clubs, 152 years of hockey\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily Five every morning\n\n#hockey #fieldhockeyinsider #grassrootshockey #ukhockey #scottishhockey",
+ "reel_caption": "Your club could chase a cup: hockey's biggest knockouts, explained 🏆\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily 5 every morning\n\n#hockey #fieldhockeyinsider #englandhockey #scottishhockey #grassrootshockey",
  "story_poll": {
-  "question": "How should a 150-year-old club celebrate?",
+  "question": "Cup run or league title: which means more?",
   "options": [
-   "Big anniversary ball 🎉",
-   "Legends match 🏑",
-   "Pub quiz 🍻"
+   "Cup run 🏆",
+   "League title 📈"
   ],
   "story": 1
  },
  "story": "story.jpg",
  "dm_list": [
   {
-   "story": 1,
-   "name": "Richmond Hockey Club",
-   "handle": "",
-   "headline": "STILL PLAYING SINCE 1874",
-   "kind": "club",
-   "message": "Hi! 👋 We featured Richmond Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Still Playing Since 1874\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
-  },
-  {
-   "story": 1,
+   "story": 2,
    "name": "Surbiton Hockey Club",
    "handle": "",
-   "headline": "STILL PLAYING SINCE 1874",
+   "headline": "SURBITON'S BIG DOUBLE",
    "kind": "club",
-   "message": "Hi! 👋 We featured Surbiton Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Still Playing Since 1874\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Surbiton Hockey Club in today's Daily 5 on @fieldhockeyinsider (\"Surbiton'S Big Double\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
-   "story": 2,
-   "name": "Old Loughtonians Hockey Club",
+   "story": 4,
+   "name": "Flora Peel",
    "handle": "",
-   "headline": "TWO CLUBS, ONE YEAR: 1921",
-   "kind": "club",
-   "message": "Hi! 👋 We featured Old Loughtonians Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Two Clubs, One Year: 1921\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "headline": "BIRMINGHAM GOLD, 2022",
+   "kind": "player",
+   "message": "Hi! 👋 We featured Flora Peel in today's Daily 5 on @fieldhockeyinsider (\"Birmingham Gold, 2022\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
-   "story": 2,
-   "name": "Welwyn Garden City Hockey Club",
+   "story": 4,
+   "name": "Holly Hunt",
    "handle": "",
-   "headline": "TWO CLUBS, ONE YEAR: 1921",
-   "kind": "club",
-   "message": "Hi! 👋 We featured Welwyn Garden City Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Two Clubs, One Year: 1921\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "headline": "BIRMINGHAM GOLD, 2022",
+   "kind": "player",
+   "message": "Hi! 👋 We featured Holly Hunt in today's Daily 5 on @fieldhockeyinsider (\"Birmingham Gold, 2022\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
-   "story": 3,
-   "name": "Lichfield Hockey Club",
+   "story": 4,
+   "name": "Wimbledon Hockey Club",
    "handle": "",
-   "headline": "LICHFIELD'S NEW £60K PITCH",
+   "headline": "BIRMINGHAM GOLD, 2022",
    "kind": "club",
-   "message": "Hi! 👋 We featured Lichfield Hockey Club in today's Daily Five on @fieldhockeyinsider (\"Lichfield'S New £60K Pitch\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Wimbledon Hockey Club in today's Daily 5 on @fieldhockeyinsider (\"Birmingham Gold, 2022\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+  },
+  {
+   "story": 4,
+   "name": "Hampstead & Westminster Hockey Club",
+   "handle": "",
+   "headline": "BIRMINGHAM GOLD, 2022",
+   "kind": "club",
+   "message": "Hi! 👋 We featured Hampstead & Westminster Hockey Club in today's Daily 5 on @fieldhockeyinsider (\"Birmingham Gold, 2022\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
    "story": 5,
-   "name": "Ellie Mackenzie",
+   "name": "Grace Balsdon",
    "handle": "",
-   "headline": "ELLIE MACKENZIE TURNS 24",
+   "headline": "BALSDON'S ROUTE TO GB",
    "kind": "player",
-   "message": "Hi! 👋 We featured Ellie Mackenzie in today's Daily Five on @fieldhockeyinsider (\"Ellie Mackenzie Turns 24\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Grace Balsdon in today's Daily 5 on @fieldhockeyinsider (\"Balsdon'S Route To Gb\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+  },
+  {
+   "story": 5,
+   "name": "East Grinstead Hockey Club",
+   "handle": "",
+   "headline": "BALSDON'S ROUTE TO GB",
+   "kind": "club",
+   "message": "Hi! 👋 We featured East Grinstead Hockey Club in today's Daily 5 on @fieldhockeyinsider (\"Balsdon'S Route To Gb\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   }
  ]
 }

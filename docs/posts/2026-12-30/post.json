@@ -1,0 +1,377 @@
+{
+ "date_label": "WED 30 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "England Hockey Championships explainer",
+   "why": "Evergreen grassroots feature: cups for every level from juniors to masters. No fresh news found, so features lead.",
+   "scores": {
+    "reach": 8,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 7,
+    "visual_hook": 5
+   },
+   "total": 27,
+   "picked": true
+  },
+  {
+   "title": "Surbiton to host Premier Division Finals and Hockey ID Euros",
+   "why": "Announced 15 Dec (not fresh news), so run as a preview feature; new topic vs last 14 days.",
+   "scores": {
+    "reach": 7,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 26,
+   "picked": true
+  },
+  {
+   "title": "Scottish Hockey strategy 2026-31 explainer",
+   "why": "Evergreen explainer; launched 16 Mar 2026, not covered recently.",
+   "scores": {
+    "reach": 6,
+    "emotion": 4,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 7
+   },
+   "total": 24,
+   "picked": true
+  },
+  {
+   "title": "England's Commonwealth gold squad (Peel, Hunt)",
+   "why": "Historic Aug 2022 feature; clearly dated, links club hockey to the elite.",
+   "scores": {
+    "reach": 6,
+    "emotion": 6,
+    "freshness": 2,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 26,
+   "picked": true
+  },
+  {
+   "title": "Grace Balsdon profile (East Grinstead to GB)",
+   "why": "Profile feature linking a club and US college route to GB.",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 5
+   },
+   "total": 23,
+   "picked": true
+  },
+  {
+   "title": "Women's Euro Hockey League Final12: Clydesdale and Surbiton",
+   "why": "Same topic as the 25 Dec EHL Final12 countdown with nothing new, so excluded.",
+   "scores": {
+    "reach": 7,
+    "emotion": 6,
+    "freshness": 2,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 27,
+   "picked": false
+  },
+  {
+   "title": "Super 6s Open/Men's Division One, 9-24 Jan",
+   "why": "Already covered 24 Dec; no new development.",
+   "scores": {
+    "reach": 7,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 6,
+    "visual_hook": 5
+   },
+   "total": 25,
+   "picked": false
+  },
+  {
+   "title": "GB EDP women's USA trip (Loughborough, Edinburgh)",
+   "why": "Already covered on 26 Dec; no fresh development.",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 1,
+    "shareability": 4,
+    "visual_hook": 4
+   },
+   "total": 18,
+   "picked": false
+  },
+  {
+   "title": "David Goodfield profile (Telford to Surbiton and GB)",
+   "why": "Wikipedia-only profile with older stats; lower reach than picks.",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 2,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 18,
+   "picked": false
+  },
+  {
+   "title": "Edinburgh University v Lisnagarvey, EHL Round 1",
+   "why": "Played earlier in the season and results not read; cannot run as news.",
+   "scores": {
+    "reach": 4,
+    "emotion": 4,
+    "freshness": 0,
+    "shareability": 3,
+    "visual_hook": 3
+   },
+   "total": 14,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY 5",
+  "headline": "YOUR CLUB'S CUP RUN STARTS HERE",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "kind": "feature",
+   "event_date": "2026-08-03",
+   "tag": "EXPLAINER · ENGLAND CUPS",
+   "headline": "EVERY CLUB'S CUP RUN",
+   "body": "England Hockey calls its Championships the country's biggest cup competitions, open to sides from juniors to masters. Tiers and parallel competitions mean you face similar-standard teams, building to a Finals Weekend.",
+   "stat": "ALL",
+   "stat_label": "levels, juniors to masters",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/media/news/england-hockey-championships-are-back",
+    "https://london.englandhockey.co.uk/news"
+   ],
+   "tag_accounts": [
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "englandhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-15",
+   "tag": "PREVIEW · SURBITON",
+   "headline": "SURBITON'S BIG DOUBLE",
+   "body": "England Hockey announced on 15 December that Surbiton will host the Premier Division Finals and the KETTLE EuroChamps27 Hockey ID tournament. Two major events for the Surbiton calendar.",
+   "stat": "2",
+   "stat_label": "major events heading to Surbiton",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/",
+    "https://eurohockey.org/surbiton-announced-as-venue-for-kettle-eurochamp27-hockey-id-championship"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Surbiton Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": ""
+    },
+    {
+     "name": "EuroHockey",
+     "kind": "official",
+     "handle": "eurohockeyorg",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "englandhockey",
+    "eurohockeyorg"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-03-16",
+   "tag": "EXPLAINER · SCOTS 2026-31",
+   "headline": "SCOTLAND'S 2031 PLAN",
+   "body": "Scottish Hockey launched its strategy, Shaping the Future for Hockey in Scotland, on 16 March 2026, and it runs to 2031. It is pitched as an invitation for the whole hockey family to bring it to life in clubs, schools, universities, districts and communities.",
+   "stat": "2031",
+   "stat_label": "year Scotland's plan runs to",
+   "source": "Scottish Hockey",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/scottish-hockey-launches-new-strategy-shaping-the-future-of-hockey-in-scotland/"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Scottish Hockey",
+     "kind": "official",
+     "handle": "scottishhockey",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "scottishhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2022-08-07",
+   "tag": "FEATURE · ENGLAND WOMEN",
+   "headline": "BIRMINGHAM GOLD, 2022",
+   "body": "England's women won Commonwealth gold in Birmingham in August 2022, beating Australia 2-1 in the final for a first-ever hockey gold. Flora Peel (Wimbledon) and Holly Hunt (Hampstead & Westminster) were both in that squad.",
+   "stat": "2022",
+   "stat_label": "England's Commonwealth gold year",
+   "source": "Wikipedia, Birmingham 2022",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/Holly_Hunt_(field_hockey)",
+    "https://en.wikipedia.org/wiki/Flora_Peel",
+    "https://www.birmingham2022.com/news/2730628/england-beat-australia-to-win-first-ever-hockey-gold"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Flora Peel",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Holly Hunt",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Wimbledon Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Hampstead & Westminster Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2021-08-06",
+   "tag": "FEATURE · EAST GRINSTEAD",
+   "headline": "BALSDON'S ROUTE TO GB",
+   "body": "East Grinstead defender Grace Balsdon starred at the University of Maryland, where she was named Big Ten Defensive Player of the Year in 2016. She went on to score the winning goal in Great Britain's 4-3 Olympic bronze-medal win over India at Tokyo 2020.",
+   "stat": "2016",
+   "stat_label": "year she was Big Ten Defensive Player of the Year",
+   "source": "England Hockey, Maryland Athletics, Wikipedia",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/Grace_Balsdon",
+    "https://umterps.com/sports/field-hockey/roster/grace-balsdon/2623",
+    "https://www.englandhockey.co.uk/international/senior-squad/grace-balsdon",
+    "https://www.greatbritainhockey.co.uk/latest/news/gb-s-women-win-thriller-to-take-bronze"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Grace Balsdon",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "East Grinstead Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "GB Hockey",
+     "kind": "official",
+     "handle": "gbhockey",
+     "handle_source": ""
+    }
+   ],
+   "tags": [
+    "gbhockey"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY 5",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "story_poll": {
+  "question": "Cup run or league title: which means more?",
+  "options": [
+   "Cup run 🏆",
+   "League title 📈"
+  ],
+  "story": 1
+ },
+ "caption": "Your club could chase a cup: hockey's biggest knockouts, explained 🏆\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🏆 England Hockey Championships: cups for every level, juniors to masters @englandhockey\n2️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Surbiton to host the Premier Division Finals and the EuroChamps27 Hockey ID tournament @englandhockey @eurohockeyorg\n3️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish Hockey's plan to 2031 explained @scottishhockey\n4️⃣ 🥇 England women's Commonwealth gold in Birmingham, 2022\n5️⃣ 🇬🇧 East Grinstead's Grace Balsdon: from Maryland to GB @gbhockey\n\nWhich one are you most hyped about? Drop the number in the comments 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #englandhockey #scottishhockey #grassrootshockey",
+ "verification_notes": "No story is marked 'news' (all are features), so none is stale and none is dropped. Story 1: England Hockey's 'Championships are back' item is dated 3 Aug 2026 (London Hockey news listing), so event_date is confirmed. The body wording (biggest cup competitions, juniors to masters, tiers and parallel competitions, Finals Weekend) matches the source. Story 2: the 15 Dec 2026 announcement is confirmed on englandhockey.co.uk and on eurohockey.org. I added the EuroHockey article to source_urls because the homepage link will change. The Hockey ID rounds are at Surbiton on 4-5 Aug 2027. Premier Division Finals tickets show 1-2 May 2027 at Surbiton. Story 3: the launch date of 16 March 2026 and the 2026-2031 span are confirmed. I reworded the body. The source calls the strategy an invitation for the whole hockey family to bring it to life in clubs, schools, universities, districts and communities. It does not describe it as a plan for those groups. Story 4: England beat Australia 2-1 in the final on Sunday 7 Aug 2022. This was England's first-ever Commonwealth hockey gold. I corrected event_date from 2022-08-01 to 2022-08-07 and added the score. Hunt (Hampstead & Westminster) and Peel (Wimbledon) were both in the squad, and their clubs are confirmed. Story 5: the Wikipedia infobox does show 48 GB caps, but it is out of step with the other profiles. England Hockey lists 69 GB / 116 England / 185 total. GB Hockey lists 62 GB / 76 England / 138 total. Wikipedia lists 89 total. I could not confirm the 48 figure, so I replaced the stat with facts that are confirmed. Maryland Athletics, Wikipedia and England Hockey confirm the Big Ten Defensive Player of the Year award (2016) and her Maryland spell. England Hockey, GB Hockey and Olympics.com confirm she scored the winner in GB's 4-3 Tokyo 2020 bronze win over India on 6 Aug 2021. The old event_date of 2026-12-30 was today's date, not a sourced event date, so I changed it to 2021-08-06. Her club is East Grinstead, per England Hockey, Wikipedia and a 2026 match sheet. The GB Hockey profile still shows Hampstead & Westminster, which looks out of date. Tag handles have no handle_source, so I could not independently verify them. I kept all tag_accounts because every person and club is genuinely in its story. The shortlist totals add up. The caption lines match the corrected stories.",
+ "dm_list": [
+  {
+   "story": 2,
+   "name": "Surbiton Hockey Club",
+   "handle": "",
+   "headline": "SURBITON'S BIG DOUBLE",
+   "kind": "club"
+  },
+  {
+   "story": 4,
+   "name": "Flora Peel",
+   "handle": "",
+   "headline": "BIRMINGHAM GOLD, 2022",
+   "kind": "player"
+  },
+  {
+   "story": 4,
+   "name": "Holly Hunt",
+   "handle": "",
+   "headline": "BIRMINGHAM GOLD, 2022",
+   "kind": "player"
+  },
+  {
+   "story": 4,
+   "name": "Wimbledon Hockey Club",
+   "handle": "",
+   "headline": "BIRMINGHAM GOLD, 2022",
+   "kind": "club"
+  },
+  {
+   "story": 4,
+   "name": "Hampstead & Westminster Hockey Club",
+   "handle": "",
+   "headline": "BIRMINGHAM GOLD, 2022",
+   "kind": "club"
+  },
+  {
+   "story": 5,
+   "name": "Grace Balsdon",
+   "handle": "",
+   "headline": "BALSDON'S ROUTE TO GB",
+   "kind": "player"
+  },
+  {
+   "story": 5,
+   "name": "East Grinstead Hockey Club",
+   "handle": "",
+   "headline": "BALSDON'S ROUTE TO GB",
+   "kind": "club"
+  }
+ ]
+}

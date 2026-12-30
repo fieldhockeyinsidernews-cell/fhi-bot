@@ -1,0 +1,280 @@
+<style>
+.kc{font-family:Inter,Arial,sans-serif;color:#0A0F1C;max-width:1100px;margin:0 auto 56px;padding:0 clamp(16px,4vw,40px);line-height:1.65}
+.kc *{box-sizing:border-box}
+.kc h2{font:400 clamp(28px,4vw,40px)/1.1 Anton,Impact,sans-serif;color:#0A0F1C;margin:56px 0 14px;text-transform:uppercase}
+.kc h3{font-size:19px;margin:22px 0 6px}
+.kc p{margin:0 0 14px;max-width:70ch}
+.kc .k{display:inline-block;background:#D4FF3F;color:#0A0F1C;font-weight:800;font-size:12px;letter-spacing:.08em;padding:5px 12px;border-radius:999px;margin-bottom:12px;text-transform:uppercase}
+.kc-hero{position:relative;border-radius:18px;overflow:hidden;margin:30px 0 26px;background:#0A0F1C;min-height:420px;display:flex;align-items:flex-end}
+.kc-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.kc-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,28,0) 25%,rgba(10,15,28,.92) 100%)}
+.kc-hero .in{position:relative;z-index:1;padding:30px 28px;color:#DCE1EC}
+.kc-hero h1{font:400 clamp(40px,7vw,76px)/1 Anton,Impact,sans-serif;color:#fff;margin:0 0 10px}
+.kc-hero p{font-size:17px;margin:0;max-width:60ch}
+.kc-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.kc-nav a{font:700 14px Inter,Arial,sans-serif;border:1px solid #DDE2EC;background:#fff;color:#0A0F1C!important;text-decoration:none!important;padding:9px 15px;border-radius:999px;transition:transform .18s ease,border-color .18s ease}
+.kc-nav a:hover{border-color:#1F5BFF;transform:translateY(-2px)}
+.kc-split{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.kc-split img,.kc-photo img{width:100%;border-radius:14px;display:block}
+.kc-photo{margin:18px 0 22px}
+.kc-cap{font-size:13px;color:#5B6478;margin-top:6px}
+.kc-keeper{background:#0A0F1C;color:#DCE1EC;border-radius:16px;padding:22px 24px;margin:20px 0;border-left:6px solid #D4FF3F}
+.kc-keeper b.t{display:block;color:#D4FF3F;font-size:12px;letter-spacing:.1em;margin-bottom:8px;text-transform:uppercase}
+.kc-keeper p{color:#DCE1EC;margin:0 0 10px}
+.kc-keeper p:last-child{margin:0}
+.kc-quote{font:400 clamp(26px,3.6vw,38px)/1.15 Anton,Impact,sans-serif;color:#0A0F1C;border-left:6px solid #1F5BFF;padding:6px 0 6px 18px;margin:26px 0;max-width:30ch;text-transform:uppercase}
+.kc-quote span{display:block;font:600 14px Inter,Arial,sans-serif;color:#5B6478;text-transform:none;margin-top:8px}
+.kc-jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:16px 0}
+.kc-job{background:#fff;border:1px solid #E4E8F0;border-radius:14px;padding:16px 18px}
+.kc-job.top{border:2px solid #1F5BFF}
+.kc-job b{display:block;font-size:17px;margin-bottom:4px}
+.kc-job small{display:inline-block;background:#1F5BFF;color:#fff;font-weight:800;font-size:11px;letter-spacing:.06em;padding:3px 9px;border-radius:999px;margin-bottom:8px;text-transform:uppercase}
+.kc-job p{font-size:15px;margin:0}
+.kc table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:15px}
+.kc th,.kc td{text-align:left;padding:10px 12px;border-bottom:1px solid #E4E8F0;vertical-align:top}
+.kc th{background:#F3F5F9;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.kc td.n{white-space:nowrap;text-align:right}
+.kc tr.tot td{font-weight:800;background:#F3F5F9}
+.kc-scroll{overflow-x:auto}
+.kc-timeline{list-style:none;padding:0;margin:16px 0;border-left:3px solid #1F5BFF}
+.kc-timeline li{position:relative;padding:0 0 18px 20px}
+.kc-timeline li:before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:#D4FF3F;border:3px solid #0A0F1C}
+.kc-timeline b{display:block}
+.kc-steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.kc-steps li{counter-increment:s;position:relative;padding:0 0 12px 48px;min-height:36px}
+.kc-steps li:before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:#0A0F1C;color:#D4FF3F;font:400 18px/34px Anton,Impact,sans-serif;text-align:center}
+.kc-box{background:#F3F5F9;border-radius:14px;padding:18px 20px;margin:16px 0}
+.kc-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:14px 0}
+.kc-vid{border-radius:14px;overflow:hidden;background:#0A0F1C}
+.kc-vid button{display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#111A2E center/cover no-repeat;position:relative}
+.kc-vid button:after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#D4FF3F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230A0F1C'/%3E%3C/svg%3E") center/30px no-repeat}
+.kc-vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.kc-vid p{color:#DCE1EC;font-size:14px;margin:0;padding:10px 14px}
+.kc-vid p small{display:block;color:#D4FF3F;font-weight:800;font-size:11px;letter-spacing:.08em}
+.kc-feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:14px 0}
+.kc-feed a{display:block;text-decoration:none!important;color:#0A0F1C!important;border:1px solid #E4E8F0;border-radius:14px;overflow:hidden;background:#fff;transition:transform .18s ease,border-color .18s ease}
+.kc-feed a:hover{transform:translateY(-4px);border-color:#1F5BFF}
+.kc-feed .im{aspect-ratio:16/9;background:#111A2E center/cover no-repeat}
+.kc-feed h3{font-size:16px;margin:12px 14px 14px}
+.kc-src{font-size:13px;color:#5B6478}
+.kc-src a{color:#1F5BFF}
+@media (max-width:760px){.kc-split{grid-template-columns:1fr}.kc-hero{min-height:340px}}
+@media (prefers-reduced-motion:reduce){.kc *{transition:none!important}}
+</style>
+<div class="kc">
+
+<div class="kc-hero">
+<img src="https://fieldhockeyinsider.co.uk/wp-content/uploads/2026/12/keepers-corner-hero-save.jpg" alt="FHI's Matt Clover, in red, diving at the near post to save a shot" onerror="this.style.display='none'">
+<div class="in"><span class="k">Keeper's Corner</span>
+<h1>KEEPER'S CORNER</h1>
+<p>Everything about hockey's most misunderstood position: the history, the rules, the kit, the cost, and what it's really like to stand in goal.</p></div>
+</div>
+
+<nav class="kc-nav" aria-label="On this page">
+<a href="#kc-history">History</a><a href="#kc-jobs">The jobs</a><a href="#kc-rules">Rules</a><a href="#kc-kit">Kit</a><a href="#kc-speed">Speed</a><a href="#kc-cost">Cost</a><a href="#kc-pc">Penalty corners</a><a href="#kc-like">What it's like</a><a href="#kc-watch">Watch</a><a href="#kc-latest">Latest</a>
+</nav>
+
+<div class="kc-split">
+<div>
+<h2 style="margin-top:28px">Written by a keeper</h2>
+<p>Keeper's Corner is written with FHI's Matt Clover, who first went in goal in the late 1980s and is back between the posts today for Poole HC 1s, in his early 50s.</p>
+<div class="kc-keeper"><b class="t">From the keeper</b>
+<p>"I've always had a leaning towards what is dangerous and what other people steered away from. I like a challenge."</p>
+<p>"My first taste of hockey was at secondary school, Alleyne's School for boys in Stevenage, in the late 80s. We had a very good team and an incredible carpet-like grass pitch. I was also drawn to the equipment."</p></div>
+<p>From there it was Stevenage 1s and 2s, then a step up to Hitchin Blueharts, then a long break. Now he's back, and he's seen the job change from cane pads on grass to moulded foam on water-based pitches.</p>
+</div>
+<div class="kc-photo"><img src="https://fieldhockeyinsider.co.uk/wp-content/uploads/2026/12/keepers-corner-matt-36.jpg" alt="Matt Clover from behind in his red CLOVER 36 kit and Carbon helmet" loading="lazy" onerror="this.parentNode.style.display='none'"><div class="kc-cap">Matt Clover, Poole HC, in OBO Robo kit and Carbon helmet.</div></div>
+</div>
+
+<h2 id="kc-history">From cricket pads to moulded foam</h2>
+<p>For hockey's first few decades, many teams didn't have a dedicated keeper at all. Before about 1912, keeping goal was seen as dangerous and many sides couldn't find anyone willing to do it. One writer in 1909 described hunting for someone "willing to be an Aunt Sally in goal".</p>
+<ul class="kc-timeline">
+<li><b>1890s to 1910s</b>Cricket pads (wicket-keeper's, as they were wider), chamois leather gloves and boots reinforced with cane strips. Designated keepers become the norm.</li>
+<li><b>Mid 1900s to 1980s</b>Cane and leather pads, leather kickers and heavy gloves, plus kit borrowed from cricket and ice hockey. Built to survive the ball, not to move in.</li>
+<li><b>1980s</b>Artificial pitches make the ball faster and truer. Chest protectors, elbow pads, thigh guards and throat guards arrive, then helmets.</li>
+<li><b>1990s</b>Closed-cell foam changes everything. New Zealand firm OBO starts heat-moulding foam kit after its founder watched the 1992 Barcelona Olympics. By London 2012, close to 70% of Olympic keepers wore it.</li>
+<li><b>Today</b>Full foam kit, a compulsory helmet and strict size limits. Keepers are athletes facing drag flicks at over 100 km/h.</li>
+</ul>
+<div class="kc-keeper"><b class="t">From the keeper: the late 80s</b>
+<p>"My school kit was mainly leather. The leg guards had cane bars from ankle to knee, with cricket-pad-style tops, buckle straps, and very worn. The 'helmet' was actually just a face mask, much like the penalty corner masks defenders wear today."</p>
+<p>"Even though the kit was dreadful looking back on it, I absolutely loved it. The weight depended on the weather: if it rained, it could easily double."</p></div>
+<div class="kc-keeper"><b class="t">From the keeper: the first foam</b>
+<p>"It all changed when I started playing club hockey for Stevenage. The club donated a kit, I think it was Mercian: foam kickers, foam leg guards, ice hockey padded shorts, a chest guard with built-in arm protection, big foam gloves and a full ice hockey helmet."</p>
+<p>"I felt invincible. I hate to use the phrase, but it truly was a game changer. I was far more agile, and the rebound I could get from my saves was incredible. It also coincided with playing on astro, so it was a big, big change."</p></div>
+
+<h2 id="kc-jobs">More than a shot stopper</h2>
+<p>Saves are the part everyone sees. A good keeper is doing five other jobs at the same time.</p>
+<div class="kc-jobs">
+<div class="kc-job top"><small>Matters most at club level</small><b>The voice who organises</b><p>The keeper sees the whole pitch. They tell defenders who to mark, keep the team's shape, and usher players into position at every set piece.</p></div>
+<div class="kc-job"><b>Leader</b><p>Sets the defensive tone, and stays calm when the team is under pressure.</p></div>
+<div class="kc-job"><b>Shot stopper</b><p>Reads the striker, sets early and saves with the right body part so the rebound goes somewhere safe.</p></div>
+<div class="kc-job"><b>Presence</b><p>A big, calm, well-set keeper makes strikers rush, overthink or pick the wrong corner.</p></div>
+<div class="kc-job"><b>Sweeper</b><p>Comes off the line to close down one-on-ones and clear balls played in behind.</p></div>
+<div class="kc-job"><b>Confidence</b><p>When defenders trust the keeper, they press higher and play braver. One big save can lift a whole team.</p></div>
+</div>
+<div class="kc-photo"><img src="https://fieldhockeyinsider.co.uk/wp-content/uploads/2026/12/keepers-corner-one-on-one.jpg" alt="Matt Clover in teal, set to face an attacker sliding in for a one-on-one" loading="lazy" onerror="this.parentNode.style.display='none'"><div class="kc-cap">Sweeper mode: closing down a one-on-one.</div></div>
+<div class="kc-keeper"><b class="t">From the keeper</b>
+<p>"The most underrated skill of all is voice and organiser together. As a keeper you have a unique perspective, and you could and should be involved throughout the entire game. Ushering your troops around and telling them where the players are for marking is essential. So is keeping the team's shape, and keeping the umpires on their toes (politely, of course; they do a great job)."</p>
+<p>"The one that took longest to learn is confidence. That comes with experience, and playing in good teams helps. Bravery and confidence are linked: as a keeper you expect a certain amount of pain and bruises."</p></div>
+
+<h2 id="kc-rules">The rules that only apply to keepers</h2>
+<p>From the <a href="https://www.fih.hockey/static-assets/pdf/fih-Rules-of-hockey-2026-final.pdf" target="_blank" rel="noopener">FIH Rules of Hockey 2026</a>. Leagues can vary some rules at lower levels, so check your own league's regulations.</p>
+<div class="kc-scroll"><table>
+<thead><tr><th>Rule</th><th>What it means for keepers</th></tr></thead>
+<tbody>
+<tr><td>4.4</td><td>Keepers must wear at least a helmet, leg guards and kickers. Hand protectors and body, arm, elbow, thigh and knee protection are for keepers only.</td></tr>
+<tr><td>4.3</td><td>The keeper's shirt must be a different colour from both teams.</td></tr>
+<tr><td>2.2</td><td>A team plays with a keeper or with field players only. The old "field player with goalkeeping privileges" option was removed in 2019.</td></tr>
+<tr><td>10.1</td><td>Keepers can leave their circle but must not play beyond the 23 m line they're defending (the old 25-yard line), except to take a penalty stroke. The helmet stays on at all times, except when taking a stroke.</td></tr>
+<tr><td>10.2</td><td>Inside their circle, keepers may use stick, body and kit to stop or deflect the ball, including over the back-line, but never dangerously.</td></tr>
+<tr><td>10.4</td><td>Outside their circle, keepers may only play the ball with their stick.</td></tr>
+<tr><td>10.3</td><td>Keepers must not lie on the ball.</td></tr>
+<tr><td>13.7</td><td>Facing a penalty stroke, the keeper stands with both feet on the goal-line and can't move either foot until the ball is played.</td></tr>
+<tr><td>Kit sizes</td><td>Each hand protector up to 228 mm wide and 365 mm long; each leg guard up to 300 mm wide on the leg.</td></tr>
+</tbody></table></div>
+<div class="kc-keeper"><b class="t">From the keeper</b>
+<p>"Sometimes players forget that I'm allowed out of my D, as long as I don't cross the 25-yard line."</p></div>
+<div class="kc-photo"><img src="https://fieldhockeyinsider.co.uk/wp-content/uploads/2026/12/keepers-corner-three-kits.jpg" alt="Three goalkeeper kits in yellow, white and red, each with CLOVER 36 on the back" loading="lazy" onerror="this.parentNode.style.display='none'"><div class="kc-cap">Rule 4.3 in practice: three kits so there's always a colour that clashes with neither team.</div></div>
+
+<h2 id="kc-kit">Today's kit, head to toe</h2>
+<div class="kc-split">
+<div>
+<p>A modern keeper wears around a dozen pieces, almost all closed-cell foam. Each will get its own Kit Talk guide.</p>
+<ol>
+<li><b>Helmet</b>: compulsory, with a steel or titanium cage</li>
+<li><b>Throat guard</b>: clips under the helmet</li>
+<li><b>Chest protector</b>: chest, ribs and often shoulders</li>
+<li><b>Arm and elbow guards</b></li>
+<li><b>Hand protectors and inners</b>: a stick glove on the right, a big blocker on the left</li>
+<li><b>Abdominal or pelvic protector</b></li>
+<li><b>Padded shorts and overshorts</b></li>
+<li><b>Leg guards</b>: up to 300 mm wide</li>
+<li><b>Kickers</b>: over the shoes, for clearing and directing the ball</li>
+<li><b>Shoes</b>, <b>smock and shorts</b>, <b>stick</b> and a <b>kit bag</b> big enough to carry it all</li>
+</ol>
+</div>
+<div class="kc-photo"><img src="https://fieldhockeyinsider.co.uk/wp-content/uploads/2026/12/keepers-corner-ready.jpg" alt="Matt Clover in yellow and red foam kit in the ready position" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+</div>
+<div class="kc-keeper"><b class="t">From the keeper: what's in my bag</b>
+<p>"Having tried on numerous kits, I've settled on what I believe is the best: the full OBO Robo range. I've been lucky this time around to be in a position where I don't have to compromise on any part of the kit, so I went for the new Carbon helmet, and Robo and Robo+ all the way down. The protection and confidence this kit gives you is immeasurable."</p></div>
+<div class="kc-split">
+<div class="kc-photo"><img src="https://fieldhockeyinsider.co.uk/wp-content/uploads/2026/12/keepers-corner-thigh-guards.jpg" alt="OBO Robo thigh guards, left and right" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+<div class="kc-photo"><img src="https://fieldhockeyinsider.co.uk/wp-content/uploads/2026/12/keepers-corner-elbow-guards.jpg" alt="OBO Robo Elbowlite arm guards" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+</div>
+
+<h2 id="kc-speed">Faster every decade</h2>
+<p>Every change in the game has changed what keepers have to do.</p>
+<ul>
+<li><b>Artificial pitches.</b> Synthetic turf arrived in the 1970s; the 1976 Montreal Olympics were the first played on it. The ball runs straight and fast, with no bobbles to help the keeper.</li>
+<li><b>No offside.</b> Dropped in 1996 and abolished for good in 1998. Attackers can wait behind the defence, so keepers face more one-on-ones.</li>
+<li><b>The drag flick.</b> Developed to lift the ball over keepers who lay down at corners. The fastest recorded is credited to India's Sandeep Singh at 145 km/h.</li>
+<li><b>Measured speeds.</b> At the 2014 World Cup, FIH's HockeyTracker clocked a circle hit at 140 km/h. Its developer said a well-placed corner at 110 km/h is "pretty impossible to stop".</li>
+<li><b>Quarters and rolling subs.</b> Since 2014, four 15-minute quarters. Attackers stay fresh all game; the keeper usually plays all 60 minutes.</li>
+</ul>
+<div class="kc-quote">"Just as likely to fizz past your ear as past your foot."<span>Matt Clover</span></div>
+<div class="kc-keeper"><b class="t">From the keeper: then and now</b>
+<p>"The biggest difference (and this might be age-related too) is that back then, most of my saves involved diving, almost all the time. As the game has got faster, and with the speed the ball travels now, I find myself standing up more. That's also down to how skilful players are in three dimensions. Drag flicks, tomahawks and so on mean a ball is just as likely to fizz past your ear as past your foot."</p></div>
+
+<h2 id="kc-cost">What it costs to keep goal</h2>
+<p>Keepers usually buy their own kit, and outfield players rarely realise what that means.</p>
+<div class="kc-quote">£3,200<span>What Matt paid for his current kit last season, before his "obsession" with smocks and shorts.</span></div>
+<p>Here's what a new kit costs at UK list prices for OBO, the brand most international keepers wear, checked on 30 December 2026. Shops often discount, and other brands such as Mercian and Grays sell at similar levels.</p>
+<div class="kc-scroll"><table>
+<thead><tr><th>Kit</th><th class="n">Mid-range (OBO Cloud)</th><th class="n">Top end (OBO Robo / Carbon)</th></tr></thead>
+<tbody>
+<tr><td>Helmet</td><td class="n">£259.50</td><td class="n">£499.50</td></tr>
+<tr><td>Throat guard</td><td class="n">£27.50</td><td class="n">£27.50</td></tr>
+<tr><td>Chest guard</td><td class="n">£129.50</td><td class="n">£199.50</td></tr>
+<tr><td>Arm guards</td><td class="n">£69.50</td><td class="n">£94.50</td></tr>
+<tr><td>Left hand protector</td><td class="n">£135.50</td><td class="n">£195.50</td></tr>
+<tr><td>Right hand protector</td><td class="n">£92.50</td><td class="n">£175.50</td></tr>
+<tr><td>Inner gloves</td><td class="n">£5.50</td><td class="n">£5.50</td></tr>
+<tr><td>Pelvic guard</td><td class="n">£64.50</td><td class="n">£64.50</td></tr>
+<tr><td>Padded shorts</td><td class="n">£197.50</td><td class="n">£299.50</td></tr>
+<tr><td>Overpants</td><td class="n">£57.50</td><td class="n">£109.50</td></tr>
+<tr><td>Leg guards</td><td class="n">£349.50</td><td class="n">£524.50</td></tr>
+<tr><td>Kickers</td><td class="n">£247.50</td><td class="n">£339.50</td></tr>
+<tr><td>Goalkeeping stick</td><td class="n">£102.50</td><td class="n">£102.50</td></tr>
+<tr class="tot"><td>Total, before shoes, smock and bag</td><td class="n">£1,738.50</td><td class="n">£2,637.50</td></tr>
+</tbody></table></div>
+<p class="kc-src">Prices: <a href="https://obohockey.co.uk/collections/cloud" target="_blank" rel="noopener">OBO UK</a> and <a href="https://www.hawkinsport.co.uk/collections/obo-robo" target="_blank" rel="noopener">Hawkinsport</a>, 30 December 2026.</p>
+<div class="kc-keeper"><b class="t">From the keeper</b>
+<p>"In the early days, some kit was supplied and some I bought. Back then I probably parted with around £2,000 to £3,000 in total over the years. Last season, when I came back, I paid around £3,200 for my current kit."</p></div>
+<div class="kc-box"><h3 style="margin-top:0">Got a child who wants to go in goal?</h3>
+<p><b>Matt's advice:</b> "Make sure they have the best kit you can get hold of, and get the right fit: you almost need to forget you're wearing it. Have fun and get involved!"</p>
+<p style="margin:0"><b>FHI tip:</b> most clubs keep a club kit for juniors and new keepers, so ask before you buy. <a href="https://fieldhockeyinsider.co.uk/directory/">Find keeper kit and shops in our directory</a>.</p></div>
+
+<h2 id="kc-pc">A penalty corner, from the keeper's side</h2>
+<div class="kc-split">
+<div>
+<ol class="kc-steps">
+<li><b>While the defenders pad up:</b> make sure everyone knows their position and the team is focused.</li>
+<li><b>The routine:</b> lead off the same foot every time, like a golfer's pre-shot routine: foot position, the angle you're leaning, hands ready.</li>
+<li><b>Last word to yourself:</b> "Watch the ball."</li>
+<li><b>Last word to the team:</b> "Let me see the ball", so runners take the right angles and the keeper keeps a line of sight.</li>
+</ol>
+</div>
+<div class="kc-photo"><img src="https://fieldhockeyinsider.co.uk/wp-content/uploads/2026/12/keepers-corner-organising.jpg" alt="Matt Clover in red, set in his circle with defenders around him" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+</div>
+<div class="kc-keeper"><b class="t">From the keeper</b>
+<p>"I love PCs, and I'm very relaxed about them. Shot stopping is what gets me up in the morning."</p></div>
+
+<h2 id="kc-like">What it's really like in goal</h2>
+<div class="kc-keeper"><b class="t">From the keeper: forgetting to be brave</b>
+<p>"As a keeper you expect a certain amount of pain and bruises. It's funny, though. Every now and then I have a split second where I forget to be brave, as my mind processes the firing line I've voluntarily put myself in."</p></div>
+<div class="kc-split">
+<div>
+<h3>The best save</h3>
+<p>"My best save was for Herts county when I was about 18. It was a double save. The first was pretty solid, then a second player caught hold of the rebound, and I just launched myself in the general direction, fully stretched, and tipped the ball wide right on the end of my stick. I'd need a trip to A&amp;E if I did that again these days!"</p>
+<h3>The one he'd like back</h3>
+<p>"The same year, I think. It was a semi-final at 0-0. I was having a good game and we were under the pump; I'd made several saves in a row. Then, in the last five minutes, the attacker hit quite a feeble shot that seemed to go in slow motion, right through my legs. Not my finest moment. We lost."</p>
+</div>
+<div class="kc-photo"><img src="https://fieldhockeyinsider.co.uk/wp-content/uploads/2026/12/keepers-corner-bag.jpg" alt="Matt's OBO kit bags, printed Goalkeepers are amazing people and Stand up" loading="lazy" onerror="this.parentNode.style.display='none'"><div class="kc-cap">The bag says it all.</div></div>
+</div>
+
+<h2 id="kc-watch">Watch: great saves and how-tos</h2>
+<div class="kc-vids">
+<div class="kc-vid"><button type="button" data-id="I_YlB11sqLE" aria-label="Play: Top saves, FIH Pro League, London"></button><p><small>SAVES</small>Top saves, FIH Pro League (Men), London</p></div>
+<div class="kc-vid"><button type="button" data-id="xzByA9cjRv8" aria-label="Play: Super saves, James Mazarelo"></button><p><small>SAVES</small>Super Saves: James Mazarelo, Great Britain</p></div>
+<div class="kc-vid"><button type="button" data-id="QBmu5WjaprE" aria-label="Play: Super saves, Noelle Rother"></button><p><small>SAVES</small>Super Saves: Noelle Rother, Germany</p></div>
+<div class="kc-vid"><button type="button" data-id="DOPsqgAaKqw" aria-label="Play: 3 tips for beginner goalkeepers"></button><p><small>HOW TO</small>3 tips for beginner goalkeepers</p></div>
+<div class="kc-vid"><button type="button" data-id="MvVu_NjeydA" aria-label="Play: Goalkeeper basics"></button><p><small>HOW TO</small>Goalkeeper basics: balance and hips</p></div>
+<div class="kc-vid"><button type="button" data-id="1_Okfxtphxg" aria-label="Play: Goalkeeper kit set-up"></button><p><small>HOW TO</small>How to put your kit on</p></div>
+</div>
+
+<h2 id="kc-latest">Latest from Keeper's Corner</h2>
+<div class="kc-feed" id="kc-feed"><p>Goalkeeping posts will appear here as we publish them.</p></div>
+
+<p class="kc-src" style="margin-top:40px">Sources: <a href="https://www.fih.hockey/static-assets/pdf/fih-Rules-of-hockey-2026-final.pdf" target="_blank" rel="noopener">FIH Rules of Hockey 2026</a>; <a href="https://hockeymuseum.org/the-early-era-of-goalkeeping-a-dive-into-the-hockey-museums-library/" target="_blank" rel="noopener">The Hockey Museum</a>; <a href="https://www.nzherald.co.nz/business/hockey-innovators-have-no-need-to-pad-out-their-numbers/YC7ZZXKPVRLDI7PMW6CX22MUDQ/" target="_blank" rel="noopener">NZ Herald</a>; <a href="https://www.fih.hockey/news/hockeytracker-how-fast-can-they-go" target="_blank" rel="noopener">FIH HockeyTracker</a>; Wikipedia on the <a href="https://en.wikipedia.org/wiki/History_of_field_hockey" target="_blank" rel="noopener">history of hockey</a>, <a href="https://en.wikipedia.org/wiki/Offside_(field_hockey)" target="_blank" rel="noopener">offside</a> and <a href="https://en.wikipedia.org/wiki/Penalty_corner" target="_blank" rel="noopener">penalty corners</a>.</p>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('.kc-vid button').forEach(function(b){
+    var id=b.getAttribute('data-id');
+    b.style.backgroundImage="url(https://i.ytimg.com/vi/"+id+"/hqdefault.jpg)";
+    b.addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+      f.title=b.getAttribute('aria-label');
+      f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;
+      b.replaceWith(f);
+    });
+  });
+  var feed=document.getElementById('kc-feed'), S='https://fieldhockeyinsider.co.uk';
+  fetch(S+'/wp-json/wp/v2/tags?slug=goalkeeping').then(function(r){return r.json();}).then(function(t){
+    if(!t.length) return;
+    return fetch(S+'/wp-json/wp/v2/posts?tags='+t[0].id+'&per_page=6&_embed=wp:featuredmedia').then(function(r){return r.json();}).then(function(ps){
+      if(!ps.length) return;
+      feed.innerHTML='';
+      ps.forEach(function(p){
+        var a=document.createElement('a');a.href=p.link;
+        var im=document.createElement('div');im.className='im';
+        var m=p._embedded&&p._embedded['wp:featuredmedia']&&p._embedded['wp:featuredmedia'][0];
+        if(m&&m.source_url) im.style.backgroundImage='url('+m.source_url+')';
+        var h=document.createElement('h3');var d=document.createElement('div');d.innerHTML=p.title.rendered;h.textContent=d.textContent;
+        a.appendChild(im);a.appendChild(h);feed.appendChild(a);
+      });
+    });
+  }).catch(function(){});
+})();
+</script>

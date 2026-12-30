@@ -55,8 +55,22 @@ def tag_for(title, desc):
 
 
 def feed(cid):
-    x = requests.get("https://www.youtube.com/feeds/videos.xml", params={"channel_id": cid},
-                     headers=UA, timeout=30)
+    # YouTube's feed often answers 5xx for a few minutes; retry, then give up quietly
+    # (the videos already on the site stay), so a failed run means a real problem.
+    import time
+    x = None
+    for attempt in range(4):
+        try:
+            x = requests.get("https://www.youtube.com/feeds/videos.xml", params={"channel_id": cid},
+                             headers=UA, timeout=30)
+            if x.status_code < 500:
+                break
+        except requests.RequestException as err:
+            print("Feed error:", err)
+        time.sleep(20 * (attempt + 1))
+    if x is None or x.status_code >= 500:
+        print("YouTube feed unavailable; keeping the current videos")
+        sys.exit(0)
     x.raise_for_status()
     root = ET.fromstring(x.content)
     out = []

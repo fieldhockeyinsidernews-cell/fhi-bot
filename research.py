@@ -35,7 +35,7 @@ SCHEMA = """{
         "handle": "instagram handle without @, or \"\" if you didn't find it",
         "handle_source": "the page where you SAW the link to instagram.com/<handle>, ideally the club's own website (not Instagram itself)"}]}
   ],
-  "cta": {"headline": "THAT'S YOUR DAILY 5", "question": "Which story are you most hyped about? Comment 1–5", "follow": "Follow for the five biggest stories in British hockey, every day."},
+  "cta": {"headline": "THAT'S YOUR DAILY 5", "question": "<=60 chars, one easy question about today's lead story that any club player can answer from experience, e.g. Would you play a final on a Sunday night?", "follow": "Follow for the five biggest stories in British hockey, every day."},
   "story_poll": {"question": "<=60 chars, a fun or debate question for an Instagram Story poll, tied to one of today's stories",
                  "options": ["<=24 chars", "<=24 chars"],   // 2-4 short answers, e.g. "Stick in hand 🏑" / "Run it 🏃"
                  "story": 1-5},
@@ -89,7 +89,7 @@ STEPS
    Write in your own words; never copy sentences from articles.
 6. Caption rules: hook line under 110 chars that teases story 1 (this shows before "more"), then
    "Today's hockey news in 5 slides 🏑👇", one line per story starting 1️⃣..5️⃣ with a fitting flag or emoji,
-   a comment prompt ("Which one are you most hyped about? Drop the number in the comments 👇"), then
+   a comment prompt that repeats the cta question word for word and ends with 👇 (never "comment 1-5"), then
    "🔖 Save this to stay up to speed", "📲 Send it to your teammates",
    "➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day",
    then a blank line and EXACTLY 5 hashtags (Instagram's limit): always #hockey and #fieldhockeyinsider, plus the 3 most
@@ -187,7 +187,7 @@ def research(today_label, history):
     hist = "; ".join(recent) or "(nothing yet)"
     import tagging
     book = tagging.load()
-    handles = ", ".join(f"{n} @{h}" for sec in ("official", "learned") for n, h in book.get(sec, {}).items()) or "(none yet)"
+    handles = ", ".join(f"{n} @{h}" for sec in ("official", "clubs", "learned") for n, h in book.get(sec, {}).items()) or "(none yet)"
     prompt = RESEARCH_PROMPT.format(today=today_label, history=hist, schema=SCHEMA, handles=handles,
                                     cutoff=cutoff.strftime("%-d %B %Y"), window=window)
     feedback = ""

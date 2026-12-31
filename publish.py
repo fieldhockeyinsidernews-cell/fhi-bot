@@ -89,9 +89,9 @@ def publish_carousel(image_urls, caption, slide_tags=None):
 
 
 def publish_reel(video_url, caption):
-    """Post a Reel (also shown in the main grid). Videos take a minute or two to process."""
+    """Post a Reel to the Reels tab only: the carousel already covers the main grid. Videos take a minute or two to process."""
     ig = os.environ["IG_USER_ID"]
-    c = _post(f"{ig}/media", media_type="REELS", video_url=video_url, caption=caption, share_to_feed="true")
+    c = _post(f"{ig}/media", media_type="REELS", video_url=video_url, caption=caption, share_to_feed="false")
     _wait_ready(c["id"], tries=72)
     return _post(f"{ig}/media_publish", creation_id=c["id"])["id"]
 

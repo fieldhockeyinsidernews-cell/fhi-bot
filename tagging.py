@@ -2,6 +2,7 @@
 
 Accounts are only @-tagged when the handle is known to be right:
 - handles.json "official": checked by hand on each organisation's own website.
+- handles.json "clubs": club accounts opened and checked by hand on Instagram.
 - handles.json "learned": club/player handles the bot confirmed earlier.
 - a new handle the research found: the bot opens the page it came from (e.g. the club's own website)
   and only tags it if that page really links to instagram.com/<handle>. Confirmed handles are saved
@@ -35,7 +36,7 @@ def _clean(h):
 
 
 def _key(name):
-    return re.sub(r"[^a-z0-9]", "", (name or "").lower().replace("hockey club", "hc"))
+    return re.sub(r"[^a-z0-9]", "", (name or "").lower().replace("&", "and").replace("hockey club", "hc"))
 
 
 def _page_links_handle(url, handle):
@@ -55,7 +56,7 @@ def resolve(data):
     """Decide which accounts are safe to tag. Adds story["tags"] (confirmed handles) and returns the DM list."""
     book = load()
     known, by_name = {}, {}
-    for section in ("official", "learned"):
+    for section in ("official", "clubs", "learned"):
         for name, h in book.get(section, {}).items():
             known[h.lower()] = name
             by_name[_key(name)] = h.lower()

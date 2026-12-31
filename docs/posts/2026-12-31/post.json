@@ -1,0 +1,348 @@
+{
+ "date_label": "THU 31 DEC 2026",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "EuroChamps27 ticket prices: finals day £100 for a family",
+   "why": "Euros in London, 209 days away; new ticket-price angle on a covered topic",
+   "scores": {
+    "reach": 7,
+    "emotion": 5,
+    "freshness": 3,
+    "shareability": 8,
+    "visual_hook": 9
+   },
+   "total": 32,
+   "picked": true
+  },
+  {
+   "title": "Hockey India League starts 3 Jan with English and Scottish players",
+   "why": "UK players abroad; new start-date countdown",
+   "scores": {
+    "reach": 7,
+    "emotion": 5,
+    "freshness": 5,
+    "shareability": 6,
+    "visual_hook": 7
+   },
+   "total": 30,
+   "picked": true
+  },
+  {
+   "title": "Fleet & Ewshot HC centenary",
+   "why": "Grassroots club milestone, 1926 founding",
+   "scores": {
+    "reach": 4,
+    "emotion": 6,
+    "freshness": 2,
+    "shareability": 6,
+    "visual_hook": 8
+   },
+   "total": 26,
+   "picked": true
+  },
+  {
+   "title": "Hockey Wales winter camps and Hockey 5s",
+   "why": "Grassroots participation dates in Jan/Feb",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 3,
+    "shareability": 7,
+    "visual_hook": 6
+   },
+   "total": 25,
+   "picked": true
+  },
+  {
+   "title": "England age-group squads: how selection works",
+   "why": "Pathway explainer linking clubs to England",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 3,
+    "shareability": 6,
+    "visual_hook": 5
+   },
+   "total": 25,
+   "picked": true
+  },
+  {
+   "title": "GB men's Rourkela Pro League block preview",
+   "why": "Very close to the 22 Dec GB 23 Feb story",
+   "scores": {
+    "reach": 7,
+    "emotion": 5,
+    "freshness": 2,
+    "shareability": 5,
+    "visual_hook": 5
+   },
+   "total": 24,
+   "picked": false
+  },
+  {
+   "title": "Wales men's £40,000 World Cup appeal",
+   "why": "Old news, well before 30 Dec",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 0,
+    "shareability": 4,
+    "visual_hook": 5
+   },
+   "total": 19,
+   "picked": false
+  },
+  {
+   "title": "Fred Newbold on inspiring Wales' next generation",
+   "why": "Written months ago; Euros already heavily covered",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 1,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 18,
+   "picked": false
+  },
+  {
+   "title": "Scotland women's World Cup squad named",
+   "why": "July 2026 news, not fresh",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 0,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 17,
+   "picked": false
+  },
+  {
+   "title": "Special Olympics GB and England Hockey World Games team",
+   "why": "Old announcement, freshness zero",
+   "scores": {
+    "reach": 3,
+    "emotion": 5,
+    "freshness": 0,
+    "shareability": 3,
+    "visual_hook": 2
+   },
+   "total": 13,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY 5",
+  "headline": "FINALS DAY FOR A FAMILY: £100",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "kind": "feature",
+   "event_date": "2026-01-29",
+   "tag": "COUNTDOWN · EUROCHAMPS27",
+   "headline": "FINALS DAY: £100 A FAMILY",
+   "body": "A family of four can catch EuroChamps27 finals day for £100, and day tickets cover up to six matches. London hosts 12 men's and 12 women's teams from 28 July to 8 August 2027, 209 days from today.",
+   "stat": "£100",
+   "stat_label": "Family of four, finals day",
+   "source": "Sport on Spec · EuroChamps27 · Yahoo Sports",
+   "source_urls": [
+    "https://www.sportonspec.co.uk/event/hockey-eurochamps27-tickets/",
+    "https://eurochamps27.com/eurochamps27-set-to-light-up-london-in-summer-2027/",
+    "https://uk.sports.yahoo.com/news/london-to-host-eurohockey-championships-in-the-summer-of-2027-with-final-at-twickenham-stoop-173105224.html"
+   ],
+   "tag_accounts": [
+    {
+     "name": "EuroHockey",
+     "kind": "official",
+     "handle": "eurohockeyorg",
+     "handle_source": "known handle"
+    },
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": "known handle"
+    }
+   ],
+   "tags": [
+    "eurohockeyorg",
+    "englandhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-21",
+   "tag": "PREVIEW · HIL, MOHALI",
+   "headline": "BRITS HEAD TO MOHALI",
+   "body": "The Hockey India League starts in Mohali on Sunday 3 January. England's James Mazarelo and Sam Hooper and Scotland's Struan Walker were bought at the auction; women finish 17 Jan, men 24 Jan.",
+   "stat": "3 JAN",
+   "stat_label": "HIL 2027 starts in Mohali",
+   "source": "Olympics.com · Tribune India",
+   "source_urls": [
+    "https://www.olympics.com/en/news/hockey-india-league-2027-schedule-fixtures-matches-list",
+    "https://www.tribuneindia.com/news/sports/mohali-to-host-mens-womens-hockey-india-league-matches-from-january-3",
+    "https://www.tribuneindia.com/news/sports/hil-auction-apl-pipers-secure-two-time-olympic-medallist-hardik-singh-for-rs-54-lakh-felice-albers-for-rs-25-lakh"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Sam Hooper",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "James Mazarelo",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Struan Walker",
+     "kind": "player",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "Scottish Hockey",
+     "kind": "official",
+     "handle": "scottishhockey",
+     "handle_source": "known handle"
+    }
+   ],
+   "tags": [
+    "scottishhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-31",
+   "tag": "PREVIEW · HOCKEY WALES",
+   "headline": "WALES' WINTER CAMPS",
+   "body": "Hockey Wales lists Hwyl Hoci camps for 8 Feb (Brecon), 9 Feb (Ystradgynlais) and 12 Feb (Cwmbran), each 10am-2pm. A boys-only Hockey 5s Festival is at Rydal Penrhos, Colwyn Bay, on 25 Jan.",
+   "stat": "3",
+   "stat_label": "Hwyl Hoci camps in Feb",
+   "source": "Hockey Wales",
+   "source_urls": [
+    "https://www.hockeywales.org.uk/calendar-of-events"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Hockey Wales",
+     "kind": "official",
+     "handle": "hockey_wales",
+     "handle_source": "known handle"
+    }
+   ],
+   "tags": [
+    "hockey_wales"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-05-20",
+   "tag": "FEATURE · FLEET, HAMPSHIRE",
+   "headline": "FLEET HC: 100 YEARS",
+   "body": "Fleet HC began in 1926 and Ewshot HC in 1976, before the two merged in 2007. The north Hampshire club marked its centenary with events in April 2026, using heritage items loaned by The Hockey Museum.",
+   "stat": "1926",
+   "stat_label": "Year Fleet HC was founded",
+   "source": "The Hockey Museum",
+   "source_urls": [
+    "https://hockeymuseum.org/centenary-fleet-ewshot-hc/"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Fleet & Ewshot Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    },
+    {
+     "name": "The Hockey Museum",
+     "kind": "event",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-11-17",
+   "tag": "EXPLAINER · PATHWAY",
+   "headline": "ROUTES TO ENGLAND YOUTH",
+   "body": "England's 2026/27 age-group squads were picked via the Talent Academy Cup, past age-group involvement and open nomination. A few players are still being assessed, with final squads due in January 2027.",
+   "stat": "JAN",
+   "stat_label": "Final age-group squads confirmed",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/media/news/england-age-group-squad-announcement-2026-27"
+   ],
+   "tag_accounts": [
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": "known handle"
+    }
+   ],
+   "tags": [
+    "englandhockey"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY 5",
+  "question": "Which story are you most hyped about? Comment 1–5",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "story_poll": {
+  "question": "EuroChamps27: where would you be?",
+  "options": [
+   "Finals day at the Stoop",
+   "Pool games at Lee Valley"
+  ],
+  "story": 1
+ },
+ "caption": "A family of four can see EuroChamps27 finals day for £100 🎟️\nToday's hockey news in 5 slides 🏑👇\n1️⃣ 🎟️ EuroChamps27 finals day: £100 for a family of four @eurohockeyorg @englandhockey\n2️⃣ 🇬🇧 Brits head to Mohali as the Hockey India League starts 3 Jan @scottishhockey\n3️⃣ 🏴󠁧󠁢󠁷󠁬󠁳󠁿 Hockey Wales' winter camps and Hockey 5s festival @hockey_wales\n4️⃣ 🌳 Fleet HC: 100 years of club hockey\n5️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 How England age-group squads are picked @englandhockey\nWhich one are you most hyped about? Drop the number in the comments 👇\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #eurochamps27 #grassrootshockey #englandhockey",
+ "verification_notes": "All five stories are kind 'feature', so the 30 Dec stale rule does not apply and none is dropped. Story 1: the £100 family finals-day price, up to six matches per day, 12 men's and 12 women's teams, 28 Jul-8 Aug 2027 and the Stoop/Lee Valley venues are confirmed by Sport on Spec and EuroChamps27.com. 209 days from 31 Dec 2026 to 28 Jul 2027 is correct. The second source URL was a Fred Newbold Yahoo piece that does not support the ticket claim, so I replaced it with the EuroChamps27 announcement page and the Yahoo report of the announcement. event_date corrected from 2026-12-31 to 2026-01-29, when the £100 price was first announced. The same announcement was widely reported on 29-30 Jan 2026. Story 2: all facts check out. HIL 2027 is in Mohali from 3 Jan to 24 Jan, women's final 17 Jan, men's end 24 Jan. 3 Jan 2027 is a Sunday. Mazarelo (England), Hooper (England) and Walker (Scotland) are in the APL Pipers squad from the 7 Dec 2026 auction. The Kiosk News URL could not be verified, so I replaced it with Tribune India (PTI/ANI) pages. event_date corrected to 2026-12-21, when Hockey India announced the Mohali venue and the 3-24 Jan dates. Story 3: all dates, venues and times match the Hockey Wales calendar. The three Feb camps are 8 Feb Brecon, 9 Feb Ystradgynlais and 12 Feb Cwmbran, each 10am-2pm. The boys-only Hockey 5s Festival is at Rydal Penrhos on 25 Jan. The live calendar page shows no publication date, so event_date is left at 2026-12-31 as the listing date. Story 4: the dates 1926, 1976 and 2007 and the April 2026 events are correct. The Museum loaned heritage items. The Hockey Museum article is dated 20 May 2026, so event_date corrected to 2026-05-20. The club was formed in 2007, so 'Fleet & Ewshot: 100 years' overstated its age. Headline and caption changed to 'Fleet HC: 100 years'. Story 5: the England Hockey announcement is dated 17 Nov 2026. Routes (Talent Academy Cup, previous age-group involvement, Open Nomination) are confirmed. A small number of players remain under assessment, with final squads to be confirmed in January 2027. event_date corrected to 2026-11-17. Tag accounts, poll and CTA are unchanged. Everyone tagged appears in their story.",
+ "dm_list": [
+  {
+   "story": 2,
+   "name": "Sam Hooper",
+   "handle": "",
+   "headline": "BRITS HEAD TO MOHALI",
+   "kind": "player"
+  },
+  {
+   "story": 2,
+   "name": "James Mazarelo",
+   "handle": "",
+   "headline": "BRITS HEAD TO MOHALI",
+   "kind": "player"
+  },
+  {
+   "story": 2,
+   "name": "Struan Walker",
+   "handle": "",
+   "headline": "BRITS HEAD TO MOHALI",
+   "kind": "player"
+  },
+  {
+   "story": 4,
+   "name": "Fleet & Ewshot Hockey Club",
+   "handle": "",
+   "headline": "FLEET HC: 100 YEARS",
+   "kind": "club"
+  },
+  {
+   "story": 4,
+   "name": "The Hockey Museum",
+   "handle": "",
+   "headline": "FLEET HC: 100 YEARS",
+   "kind": "event"
+  }
+ ]
+}

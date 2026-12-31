@@ -1,0 +1,11 @@
+{
+ "widget": "custom_html-6",
+ "ops": [
+  {
+   "type": "insert_after_li",
+   "match": ">Keeper's Corner<",
+   "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/indoor-hockey/\">Indoor Hockey</a></li>",
+   "when_published": "indoor-hockey"
+  }
+ ]
+}

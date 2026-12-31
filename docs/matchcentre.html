@@ -68,7 +68,7 @@
  </div>
  <div id="out"><div class="empty">Loading…</div></div>
  <div class="foot" id="upd"></div>
- <div class="foot">Results come from official league sources and from clubs. Spotted a mistake? <a href="https://ig.me/m/fieldhockeyinsider" target="_blank" rel="noopener">Message us</a>.<br>Follow <a href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">@fieldhockeyinsider</a> for the Daily 5</div>
+ <div class="foot">We check every result before it goes up. Spotted a mistake? <a href="https://ig.me/m/fieldhockeyinsider" target="_blank" rel="noopener">Message us</a>.<br>Follow <a href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">@fieldhockeyinsider</a> for the Daily 5</div>
 </div>
 <script>
 (() => {
@@ -127,7 +127,7 @@
  }
  function emptyState(kind) {
   const ls = D.leagues.filter(lgOK).filter(l => l.url).slice(0, 12);
-  return `<div class="empty">We're still connecting the official ${kind} feeds for every league, so nothing to show here yet for this search. Meanwhile, here's where to find them, or <a href="#" data-go="submit">submit your club's result</a>.</div><div style="height:10px"></div>`
+  return `<div class="empty">We don't have ${kind} for this search yet. Meanwhile, here's where to find them, or <a href="#" data-go="submit">submit your club's result</a>.</div><div style="height:10px"></div>`
    + ls.map(l => `<div class="lg"><b>${esc(l.name)}</b><small>${esc(l.region)}</small><br><a href="${esc(l.url)}" target="_blank" rel="noopener">Official fixtures &amp; results ↗</a></div>`).join('');
  }
  function renderSubmit() {

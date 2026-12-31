@@ -1,5 +1,5 @@
 {
- "_note": "Instagram handles the bot may tag. 'official' were checked on each organisation's own website (23 Dec 2026). 'learned' fills itself as the bot confirms club and player handles. Add or fix any by hand: name on the left, handle (no @) on the right.",
+ "_note": "Instagram handles the bot may tag. 'official' and 'clubs' were checked by hand ('clubs' and Horsham were opened on Instagram, 31 Dec 2026). 'learned' fills itself as the bot confirms club and player handles. Add or fix any by hand: name on the left, handle (no @) on the right.",
  "official": {
   "England Hockey": "englandhockey",
   "GB Hockey": "gbhockey",
@@ -7,8 +7,39 @@
   "Hockey Wales": "hockey_wales",
   "EuroHockey": "eurohockeyorg",
   "FIH": "fihockey",
-  "Horsham HC": "horshamhockeyclub",
+  "Horsham HC": "therealhorshamhockeyclub",
   "UK Hockey Photos": "ukhockeyphotos"
+ },
+ "clubs": {
+  "Barnes HC": "barneshockeyclub",
+  "Ben Rhydding HC": "benrhyddinghc",
+  "Bowdon HC": "bowdonhc",
+  "Bristol Firebrands HC": "firebrandshockeyclub",
+  "Buckingham HC": "buckingham_hc",
+  "Cardiff & Met HC": "cardiffandmethockey",
+  "Clifton Robinsons HC": "cliftonrobbies",
+  "Ealing HC": "ealinghockey",
+  "East Grinstead HC": "eastgrinsteadhc",
+  "Gloucester City HC": "gloucestercityhc",
+  "Guildford HC": "guildfordhockeyclub",
+  "Hampstead & Westminster HC": "hwhcofficial",
+  "Harborne HC": "harborne_hockey_club",
+  "Holcombe HC": "holcombehc",
+  "Leek HC": "leekhockeyclub",
+  "Leicester City HC": "leicestercityhc",
+  "Old Georgians HC": "ogs_hockey",
+  "Old Loughtonians HC": "oldloughtshc",
+  "Oxted HC": "oxtedhc",
+  "Poole HC": "poolehockeyclub",
+  "Reading HC": "readinghockeyclub",
+  "Repton HC": "reptonhockeyclub",
+  "Richmond HC": "richmondhockeyclub",
+  "Sevenoaks HC": "sevenoakshc",
+  "Southgate HC": "southgatehockeyclub",
+  "Surbiton HC": "surbitonhc",
+  "Team Bath Buccaneers HC": "tbb_hc",
+  "Teddington HC": "teddingtonhockey",
+  "Wimbledon HC": "wimbledonhc"
  },
  "learned": {
   "Guernsey Hockey": "guernseyhockey"

@@ -1,0 +1,15 @@
+{
+ "slug": "history-and-rules",
+ "ops": [
+  {
+   "type": "replace_text",
+   "from": "Four quarters, 2-minute breaks after the 1st and 3rd, and 10 minutes at half-time.",
+   "to": "Internationals: four quarters, 2-minute breaks after the 1st and 3rd, and 10 minutes at half-time. In England, the England Hockey League and area Premier Divisions play 4 x 17½ min as standard. Other adult area leagues play 2 x 35 min."
+  },
+  {
+   "type": "replace_text",
+   "from": "<td>4 x 15 min</td>",
+   "to": "<td>4 x 15 min for internationals. Club leagues vary: see above</td>"
+  }
+ ]
+}

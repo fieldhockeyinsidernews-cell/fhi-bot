@@ -1,5 +1,6 @@
 """Landscape 1920x1080 featured image for articles, with hockey pitch lines.
 Themes (article JSON "feature_theme"): "opinion" = lime background (default), "general" = white background.
+A ready-made picture can be used instead: article JSON "feature_image": "articles/name.jpg".
 Daily Five images are made by feature.py (dark blue).
 
 Usage: python opinion_feature.py article.json out.jpg
@@ -110,6 +111,10 @@ body{{margin:0;width:{W}px;height:{H}px}}
 
 def main(article_path, out_path):
     a = json.loads(pathlib.Path(article_path).read_text())
+    if a.get("feature_image"):  # a ready-made picture (path in this repo) instead of one built from the headline
+        data = pathlib.Path(a["feature_image"]).read_bytes()
+        pathlib.Path(out_path).write_bytes(data)
+        return out_path
     tmp = pathlib.Path(tempfile.mkdtemp())
     f = tmp / "o.html"
     f.write_text(photo_page(a) if a.get("feature_photos") else page(a), encoding="utf-8")

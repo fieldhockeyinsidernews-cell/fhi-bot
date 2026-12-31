@@ -1,0 +1,11 @@
+{
+ "widget": "custom_html-7",
+ "ops": [
+  {
+   "type": "insert_after_li",
+   "match": ">Send us a story<",
+   "html": "<li><a href=\"https://fieldhockeyinsider.co.uk/send-us-your-clips/\">Send us your clips</a></li>",
+   "when_published": "send-us-your-clips"
+  }
+ ]
+}

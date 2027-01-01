@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31",
- "label": "THU 31 DEC 2026",
+ "date": "2027-01-01",
+ "label": "FRI 01 JAN 2027",
  "images": [
   "01_cover.jpg",
   "02_story.jpg",
@@ -10,14 +10,14 @@
   "06_story.jpg",
   "07_follow.jpg"
  ],
- "caption": "A family of four can see EuroChamps27 finals day for £100 🎟️\nToday's hockey news in 5 slides 🏑👇\n1️⃣ 🎟️ EuroChamps27 finals day: £100 for a family of four @eurohockeyorg @englandhockey\n2️⃣ 🇬🇧 Brits head to Mohali as the Hockey India League starts 3 Jan @scottishhockey\n3️⃣ 🏴󠁧󠁢󠁷󠁬󠁳󠁿 Hockey Wales' winter camps and Hockey 5s festival @hockey_wales\n4️⃣ 🌳 Fleet HC: 100 years of club hockey\n5️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 How England age-group squads are picked @englandhockey\nWhich one are you most hyped about? Drop the number in the comments 👇\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #eurochamps27 #grassrootshockey #englandhockey",
+ "caption": "209 days until England v Germany at EuroChamps27 🏑\n\nToday's hockey news in 5 slides 🏑👇\n1️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England v Germany at Lee Valley on 29 July @englandhockey @eurohockeyorg\n2️⃣ 🏗️ Adel HC's new pitchside changing block and clubroom\n3️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 K Sports are now Kings Hill HC, with a new pitch plan\n4️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish Grand Finals: 1-2 May @scottishhockey\n5️⃣ 🏑 Masters coaches named for 2025-27 @englandhockey\n\nWould you go to a 7.30pm Thursday hockey match? 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #eurochamps27 #englandhockey #grassrootshockey",
  "reel": "reel.mp4",
- "reel_caption": "A family of four can see EuroChamps27 finals day for £100 🎟️\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily 5 every morning\n\n#hockey #fieldhockeyinsider #eurochamps27 #grassrootshockey #englandhockey",
+ "reel_caption": "209 days until England v Germany at EuroChamps27 🏑\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily 5 every morning\n\n#hockey #fieldhockeyinsider #eurochamps27 #englandhockey #grassrootshockey",
  "story_poll": {
-  "question": "EuroChamps27: where would you be?",
+  "question": "England v Germany at the Euros: who wins?",
   "options": [
-   "Finals day at the Stoop",
-   "Pool games at Lee Valley"
+   "England 🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "Germany"
   ],
   "story": 1
  },
@@ -25,43 +25,19 @@
  "dm_list": [
   {
    "story": 2,
-   "name": "Sam Hooper",
+   "name": "Adel Hockey Club",
    "handle": "",
-   "headline": "BRITS HEAD TO MOHALI",
-   "kind": "player",
-   "message": "Hi! 👋 We featured Sam Hooper in today's Daily 5 on @fieldhockeyinsider (\"Brits Head To Mohali\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
-  },
-  {
-   "story": 2,
-   "name": "James Mazarelo",
-   "handle": "",
-   "headline": "BRITS HEAD TO MOHALI",
-   "kind": "player",
-   "message": "Hi! 👋 We featured James Mazarelo in today's Daily 5 on @fieldhockeyinsider (\"Brits Head To Mohali\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
-  },
-  {
-   "story": 2,
-   "name": "Struan Walker",
-   "handle": "",
-   "headline": "BRITS HEAD TO MOHALI",
-   "kind": "player",
-   "message": "Hi! 👋 We featured Struan Walker in today's Daily 5 on @fieldhockeyinsider (\"Brits Head To Mohali\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
-  },
-  {
-   "story": 4,
-   "name": "Fleet & Ewshot Hockey Club",
-   "handle": "",
-   "headline": "FLEET HC: 100 YEARS",
+   "headline": "ADEL'S NEW PITCHSIDE BASE",
    "kind": "club",
-   "message": "Hi! 👋 We featured Fleet & Ewshot Hockey Club in today's Daily 5 on @fieldhockeyinsider (\"Fleet Hc: 100 Years\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Adel Hockey Club in today's Daily 5 on @fieldhockeyinsider (\"Adel'S New Pitchside Base\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   },
   {
-   "story": 4,
-   "name": "The Hockey Museum",
+   "story": 3,
+   "name": "Kings Hill Hockey Club",
    "handle": "",
-   "headline": "FLEET HC: 100 YEARS",
-   "kind": "event",
-   "message": "Hi! 👋 We featured The Hockey Museum in today's Daily 5 on @fieldhockeyinsider (\"Fleet Hc: 100 Years\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "headline": "K SPORTS BECOME KINGS HILL",
+   "kind": "club",
+   "message": "Hi! 👋 We featured Kings Hill Hockey Club in today's Daily 5 on @fieldhockeyinsider (\"K Sports Become Kings Hill\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   }
  ]
 }

@@ -1,0 +1,298 @@
+{
+ "date_label": "FRI 01 JAN 2027",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "ENGLAND v GERMANY, 29 JULY",
+   "why": "Euros schedule feature with a firm date and a big-name opponent",
+   "scores": {
+    "reach": 9,
+    "emotion": 7,
+    "freshness": 5,
+    "shareability": 8,
+    "visual_hook": 8
+   },
+   "total": 37,
+   "picked": true
+  },
+  {
+   "title": "ADEL'S NEW PITCHSIDE BASE",
+   "why": "Grassroots club building a new changing block and clubroom",
+   "scores": {
+    "reach": 5,
+    "emotion": 5,
+    "freshness": 4,
+    "shareability": 6,
+    "visual_hook": 5
+   },
+   "total": 25,
+   "picked": true
+  },
+  {
+   "title": "K SPORTS BECOME KINGS HILL",
+   "why": "Grassroots club rebrand with a new-pitch target",
+   "scores": {
+    "reach": 5,
+    "emotion": 6,
+    "freshness": 4,
+    "shareability": 6,
+    "visual_hook": 5
+   },
+   "total": 26,
+   "picked": true
+  },
+  {
+   "title": "SCOTS FINALS: 1-2 MAY",
+   "why": "Countdown to Scottish Grand Finals weekend",
+   "scores": {
+    "reach": 6,
+    "emotion": 5,
+    "freshness": 5,
+    "shareability": 6,
+    "visual_hook": 7
+   },
+   "total": 29,
+   "picked": true
+  },
+  {
+   "title": "MASTERS: THE 2025-27 COACHES",
+   "why": "Masters coaching line-up, useful for the Masters community",
+   "scores": {
+    "reach": 4,
+    "emotion": 4,
+    "freshness": 4,
+    "shareability": 5,
+    "visual_hook": 4
+   },
+   "total": 21,
+   "picked": true
+  },
+  {
+   "title": "Precious OBE and Hart BEM in New Year Honours",
+   "why": "Lovely story, but the list was published on the evening of 30 December, so it is not fresh news",
+   "scores": {
+    "reach": 8,
+    "emotion": 9,
+    "freshness": 0,
+    "shareability": 8,
+    "visual_hook": 6
+   },
+   "total": 31,
+   "picked": false
+  },
+  {
+   "title": "Hockey India League 2027 rosters",
+   "why": "Already covered on 25 and 31 December with no new development found",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 1,
+    "shareability": 4,
+    "visual_hook": 4
+   },
+   "total": 18,
+   "picked": false
+  },
+  {
+   "title": "Brighton & Hove January fixtures",
+   "why": "Already covered on 28 December",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 1,
+    "shareability": 3,
+    "visual_hook": 3
+   },
+   "total": 13,
+   "picked": false
+  },
+  {
+   "title": "EuroHockey Club Cup indoor, Vienna 12-14 Feb",
+   "why": "Unclear British involvement from the page read",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 3,
+    "shareability": 3,
+    "visual_hook": 3
+   },
+   "total": 15,
+   "picked": false
+  },
+  {
+   "title": "EuroHockey U21 indoor championships, January",
+   "why": "No British teams in the listed line-ups",
+   "scores": {
+    "reach": 2,
+    "emotion": 3,
+    "freshness": 3,
+    "shareability": 2,
+    "visual_hook": 3
+   },
+   "total": 13,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY 5",
+  "headline": "ENGLAND v GERMANY: 209 DAYS",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "kind": "feature",
+   "event_date": "2026-09-17",
+   "tag": "PREVIEW · EUROCHAMPS27",
+   "headline": "ENGLAND v GERMANY, 29 JULY",
+   "body": "England's men face World Cup champions Germany at 7.30pm on Thursday 29 July, at Lee Valley. It's part of 12 days of hockey in London, with 24 men's and women's teams and 42 matches at Lee Valley alone.",
+   "stat": "209",
+   "stat_label": "days until England v Germany",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/media/news/kettle-eurohockey-eurochamps27-match-schedule-announced"
+   ],
+   "tag_accounts": [
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": "known handle"
+    },
+    {
+     "name": "EuroHockey",
+     "kind": "official",
+     "handle": "eurohockeyorg",
+     "handle_source": "known handle"
+    }
+   ],
+   "tags": [
+    "englandhockey",
+    "eurohockeyorg"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-07-21",
+   "tag": "FEATURE · ADEL, LEEDS",
+   "headline": "ADEL'S NEW PITCHSIDE BASE",
+   "body": "Adel HC in North Leeds says construction on a new pitchside changing block and clubroom, with four changing rooms, was due to begin in September 2026. The club is targeting completion in 2027.",
+   "stat": "4",
+   "stat_label": "new pitchside changing rooms",
+   "source": "Adel Hockey Club",
+   "source_urls": [
+    "https://adelhockey.co.uk/club-information/facilities-and-clubhouse/"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Adel Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-06-25",
+   "tag": "FEATURE · KINGS HILL, KENT",
+   "headline": "K SPORTS BECOME KINGS HILL",
+   "body": "In June 2026, Kent's K Sports HC announced its rebrand as Kings Hill HC, in white, royal blue, yellow and navy. The aim is a new pitch at Kings Hill Sports Park by the 2027-28 season, once planning is submitted, though funding is still needed.",
+   "stat": "27-28",
+   "stat_label": "target season for the new pitch",
+   "source": "Kent Online",
+   "source_urls": [
+    "https://www.kentonline.co.uk/malling/news/we-re-on-the-brink-of-taking-off-sports-club-s-rebrand-af-341869/"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Kings Hill Hockey Club",
+     "kind": "club",
+     "handle": "",
+     "handle_source": ""
+    }
+   ],
+   "tags": []
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-06-09",
+   "tag": "COUNTDOWN · SCOTLAND",
+   "headline": "SCOTS FINALS: 1-2 MAY",
+   "body": "Scottish Hockey's Playoffs and Grand Finals 2027 are set for 1-2 May. The men's leagues kicked off on 19 September and the women's on 26 September, so the run-in is on.",
+   "stat": "120",
+   "stat_label": "days until the Grand Finals",
+   "source": "Scottish Hockey",
+   "source_urls": [
+    "https://scottish-hockey.org.uk/events/playoffs-grand-finals-2027/",
+    "https://scottish-hockey.org.uk/key-dates-for-the-2026-27-season/"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Scottish Hockey",
+     "kind": "official",
+     "handle": "scottishhockey",
+     "handle_source": "known handle"
+    }
+   ],
+   "tags": [
+    "scottishhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2025-07-22",
+   "tag": "FEATURE · MASTERS",
+   "headline": "MASTERS: 2025-27 COACHES",
+   "body": "England Hockey Masters named head coaches for the 2025-27 cycle, including Andy Fairbrother (W035), Sue Sutton (W045) and Katie Ridewood (W070). M080 is led by David Gill.",
+   "stat": "2027",
+   "stat_label": "end of the current coaching cycle",
+   "source": "England Hockey Masters",
+   "source_urls": [
+    "https://masters.englandhockey.co.uk/england-hockey-masters-announce-new-head-coaches-for-2025-2027"
+   ],
+   "tag_accounts": [
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": "known handle"
+    }
+   ],
+   "tags": [
+    "englandhockey"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY 5",
+  "question": "Would you go to a 7.30pm Thursday hockey match?",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "story_poll": {
+  "question": "England v Germany at the Euros: who wins?",
+  "options": [
+   "England 🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "Germany"
+  ],
+  "story": 1
+ },
+ "caption": "209 days until England v Germany at EuroChamps27 🏑\n\nToday's hockey news in 5 slides 🏑👇\n1️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England v Germany at Lee Valley on 29 July @englandhockey @eurohockeyorg\n2️⃣ 🏗️ Adel HC's new pitchside changing block and clubroom\n3️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 K Sports are now Kings Hill HC, with a new pitch plan\n4️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish Grand Finals: 1-2 May @scottishhockey\n5️⃣ 🏑 Masters coaches named for 2025-27 @englandhockey\n\nWould you go to a 7.30pm Thursday hockey match? 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #eurochamps27 #englandhockey #grassrootshockey",
+ "verification_notes": "All five stories are kind 'feature', so none is stale under the news rule and none is dropped. Every event_date was wrong (set to 2027-01-01, which is in the future) and has been corrected from the sources. 1) England v Germany: confirmed by the England Hockey, Lee Valley Park and EuroHockey pages. Germany v England is Thursday 29 July 2027 at 7.30pm at Lee Valley. Germany are the men's World Cup champions. The event runs 28 July-8 August (12 days) with 24 teams and 42 matches at Lee Valley. The 209-day count from 1 Jan 2027 is correct. The schedule was announced on 17 September 2026, so event_date is 2026-09-17. 2) Adel: the club page says construction 'begins in September 2026', targeting full completion in 2027, with 4 changing rooms and a clubroom. It does not say work has started. Adel's own Sept 2026 'What can you do?' update says only that it hoped to move forward 'very soon' with initial works and still needed about £300k of a £900k budget. I changed 'work began' to 'was due to begin'. Please check with the club before publishing whether work has actually started. The page is undated, so event_date 2026-07-21 is an approximation from the page's crawl age. 3) Kings Hill: Kent Online published this on 25 June 2026, and the club's own rebrand post is dated 23 June 2026. Colours (white, royal blue, yellow, navy blue) and the 2027-28 target are confirmed. The target is conditional on a planning application being submitted, and the club still needs significant funding. I changed 'Last summer' to 'In June 2026' and added the planning condition. 4) Scottish Hockey: the Playoffs/Grand Finals are 1-2 May 2027. Men's leagues started 19 Sept and women's on 26 Sept. 1 May is 120 days from 1 Jan 2027. The key-dates page is undated, so event_date 2026-06-09 is approximate and is set before the 17 June competition entry opening it lists. The Scottish Hockey events listing also shows Cup Finals on 1-2 May, while the key-dates post has Cup Finals on 24/25 April, so the date is worth a final check. 5) Masters: head coaches confirmed (Fairbrother W035, Sutton W045, Ridewood W070, Gill M080). The announcement was dated 22 July 2025, so event_date is 2025-07-22, and the cycle runs to 2027. This is old, so consider whether it is worth a slot. tag_accounts, story_poll, cover and caption checked and left unchanged; the caption lines are consistent with the corrected bodies.",
+ "dm_list": [
+  {
+   "story": 2,
+   "name": "Adel Hockey Club",
+   "handle": "",
+   "headline": "ADEL'S NEW PITCHSIDE BASE",
+   "kind": "club"
+  },
+  {
+   "story": 3,
+   "name": "Kings Hill Hockey Club",
+   "handle": "",
+   "headline": "K SPORTS BECOME KINGS HILL",
+   "kind": "club"
+  }
+ ]
+}

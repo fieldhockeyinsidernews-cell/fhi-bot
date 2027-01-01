@@ -2,7 +2,7 @@ name: Daily Five
 
 on:
   schedule:
-    # 07:07 UTC every day = 07:07 UK in winter, 08:07 in summer: the morning commute.
+    # Built early, then held until 08:00 UK time (see "Wait until 8am").
     - cron: "7 5 * * *"   # three tries each morning: GitHub's timer can run late or skip.
     - cron: "7 6 * * *"   # Whichever runs first builds the day's post; the others see it's done and stop.
     - cron: "7 7 * * *"
@@ -23,7 +23,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 240
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -35,6 +35,8 @@ jobs:
       REBUILD: ${{ inputs.rebuild }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # the newest main, not the one from when the run was queued: otherwise a queued run could post twice
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -61,6 +63,12 @@ jobs:
           git diff --cached --quiet || git commit -m "Daily Five $(date -u +%F)"
           git push
 
+      - name: Wait until 8am UK time
+        if: ${{ github.event_name == 'schedule' }}   # running it by hand posts straight away
+        run: |
+          WAIT=$(( $(TZ=Europe/London date -d '08:00' +%s) - $(date +%s) ))
+          if [ "$WAIT" -gt 0 ]; then echo "Holding the post for $((WAIT / 60)) minutes"; sleep "$WAIT"; fi
+
       - name: Post to Instagram
         run: python run_daily.py publish
 
@@ -78,4 +86,9 @@ jobs:
         run: |
           git add history.json docs handles.json
           git diff --cached --quiet || git commit -m "Published $(date -u +%F)"
-          git push
+          # Other workflows may have pushed while this one was waiting for 8am, so catch up first.
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push && exit 0
+            sleep 10
+          done
+          exit 1

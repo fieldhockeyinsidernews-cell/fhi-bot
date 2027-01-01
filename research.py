@@ -65,9 +65,12 @@ FRESHNESS (the most important rule)
   record, fundraising total, decision) MUST have happened or been first announced on or after {cutoff}
   ({window}). event_date is when it HAPPENED, not when someone wrote about it: a 4 December match written up on
   20 December is a 4 December story and is NOT allowed.
+- Prefer news from yesterday and today. Use news from two days ago only if it is not in the already covered list.
 - A "feature" story is evergreen: a preview of an upcoming event, a countdown, an explainer, a profile, "on this day",
   or a "what we know" round-up. Use every genuine fresh news story you find first, then fill the remaining slots
   with features. Never dress an old result up as new: if a feature mentions a past result, say when it happened.
+- A feature must still be useful or interesting to read TODAY: something coming up, something still going on, or an
+  anniversary. An appointment, selection or announcement from months ago is old news, not a feature.
 - Quiet days (e.g. the Christmas break) are normal: fill them with good features (fixtures to look forward to,
   countdowns, explainers), not with old results.
 
@@ -146,10 +149,11 @@ FEATURE_TAGS = ("FEATURE", "PREVIEW", "COUNTDOWN", "EXPLAINER", "ON THIS DAY", "
 
 
 def news_window(today):
-    """News must be from yesterday or today; on Mondays, from Friday (covers weekend fixtures)."""
-    days = 3 if today.weekday() == 0 else 1
+    """News must be from the last two days; on Mondays, from Friday (covers weekend fixtures).
+    Two days, because news released in the evening misses both the morning before and the morning after otherwise."""
+    days = 3 if today.weekday() == 0 else 2
     cutoff = today - dt.timedelta(days=days)
-    words = "Friday, the weekend or today" if days == 3 else "yesterday or today"
+    words = "Friday, the weekend or today" if days == 3 else "the last two days"
     return cutoff, f"{words}, i.e. {cutoff.strftime('%-d %B')} onwards"
 
 

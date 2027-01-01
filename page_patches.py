@@ -69,11 +69,12 @@ def patch(path):
             print("Words not found, skipped:", op["id"])
             continue
         end = content.find("</p>", i)
-        if end < 0:
-            print("Paragraph end not found, skipped:", op["id"])
-            continue
-        end += len("</p>")
-        content = content[:end] + "\n" + armour(op["html"]) + content[end:]
+        if end >= 0:
+            end += len("</p>")
+        else:   # classic pages store no <p> tags: a blank line, or the end of the page, closes the paragraph
+            gap = re.search(r"\r?\n[ \t]*\r?\n", content[i:])
+            end = i + gap.start() if gap else len(content)
+        content = content[:end] + "\n\n" + armour(op["html"]) + content[end:]
         changed = True
         print("Added:", op["id"])
     if changed:

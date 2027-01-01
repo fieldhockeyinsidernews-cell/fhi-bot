@@ -9,7 +9,12 @@
   {
    "type": "replace_text",
    "from": "<div class=\"pr\">£63.23</div><div class=\"where\">Decathlon (sold by MR Hockey)</div><a class=\"b\" href=\"https://www.decathlon.co.uk/p/mp/hockey-home-shooter/0d542ed3-e7bd-4fe5-a36f-c005bcc5b04c/novar\" target=\"_blank\" rel=\"noopener\">View at Decathlon</a>",
-   "to": "<div class=\"pr\">See shop for price</div><div class=\"where\">Total Hockey</div><a class=\"b\" href=\"https://www.total-hockey.com/products/home-shooter-indoor-game\" target=\"_blank\" rel=\"noopener\">View at Total Hockey</a>"
+   "to": "<div class=\"pr\">Check with Y1 for stock</div><div class=\"where\">Y1 Sport</div><a class=\"b\" href=\"https://y1sport.com/\" target=\"_blank\" rel=\"noopener\">Visit Y1 Sport</a>"
+  },
+  {
+   "type": "replace_text",
+   "from": "<div class=\"pr\">See shop for price</div><div class=\"where\">Total Hockey</div><a class=\"b\" href=\"https://www.total-hockey.com/products/home-shooter-indoor-game\" target=\"_blank\" rel=\"noopener\">View at Total Hockey</a>",
+   "to": "<div class=\"pr\">Check with Y1 for stock</div><div class=\"where\">Y1 Sport</div><a class=\"b\" href=\"https://y1sport.com/\" target=\"_blank\" rel=\"noopener\">Visit Y1 Sport</a>"
   }
  ]
 }

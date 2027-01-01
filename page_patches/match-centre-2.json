@@ -15,6 +15,12 @@
    "type": "replace_text",
    "from": "We&#8217;re working on bringing you fixtures, results and tables from across UK hockey.",
    "to": "England's adult leagues are live and update automatically. We're working on Scotland, Wales and Northern Ireland."
+  },
+  {
+   "type": "insert_after_paragraph",
+   "id": "club-memory",
+   "match": "Open the Match Centre full screen",
+   "html": "<script data-fhi=\"club-memory\">(function(){\n // Remembers the visitor's starred club on this site, because Safari wipes what the embedded Match Centre saves.\n var KEY='fhi_myclub',HOST='https://fieldhockeyinsidernews-cell.github.io',f=document.querySelector('iframe[src*=\"/matchcentre.html\"]');\n if(!f){return;}\n function clean(v){return String(v||'').slice(0,80);}\n function saved(){try{var s=localStorage.getItem(KEY);if(s){return s;}}catch(e){}return new URLSearchParams(location.search).get('club')||'';}\n function tell(){if(f.contentWindow){f.contentWindow.postMessage({fhi:'club',club:clean(saved())},HOST);}}\n window.addEventListener('message',function(e){\n  if(e.origin!==HOST||e.source!==f.contentWindow||!e.data){return;}\n  if(e.data.fhi==='club?'){tell();}\n  if(e.data.fhi==='save'){\n   var c=clean(e.data.club),u=new URL(location.href);\n   try{if(c){localStorage.setItem(KEY,c);}else{localStorage.removeItem(KEY);}}catch(x){}\n   if(c){u.searchParams.set('club',c);}else{u.searchParams.delete('club');}\n   try{history.replaceState(history.state,'',u);}catch(x){}\n  }\n });\n f.addEventListener('load',tell);tell();\n})();\n</script>"
   }
  ]
 }

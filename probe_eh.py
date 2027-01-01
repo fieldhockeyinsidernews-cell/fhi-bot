@@ -1,13 +1,21 @@
-import re,sys
+import json
 from playwright.sync_api import sync_playwright
 B="https://www.englandhockey.co.uk/competitions/2026-2027-4733302-eh-adult-ehl-open---mens-group-4733802-open---mens-premier-division"
+def shape(x,d=0):
+    if isinstance(x,dict): return {k:shape(v,d+1) for k,v in x.items()}
+    if isinstance(x,list): return [len(x)]+([shape(x[0],d+1)] if x else [])
+    return x if not isinstance(x,str) else x[:90]
 with sync_playwright() as p:
-    b=p.chromium.launch(); pg=b.new_page(viewport={"width":1280,"height":1400})
-    pg.on("response",lambda r:"ehdw" in r.url and print("XHR",r.status,r.url,len(r.body() if r.ok else b"")))
+    b=p.chromium.launch()
     for s in ("/table","/fixtures"):
-        pg.goto(B+s,wait_until="networkidle"); pg.wait_for_timeout(2500)
-        print("=====",s); print(pg.inner_text("main")[:5000])
-        h=pg.evaluate("()=>{const m=document.querySelector('main').cloneNode(true);m.querySelectorAll('script,svg,picture,style,option,.c-modal').forEach(x=>x.remove());return m.innerHTML}")
-        h=re.sub(r'data-url-key="[^"]*"','',h); h=re.sub(r"\s+"," ",h)
-        i=h.find("js-filters-form"); print("-----HTML"); print(h[i:i+9000])
+        pg=b.new_page(viewport={"width":1280,"height":1400}); got=[]
+        pg.on("response",lambda r:"ehdwapi" in r.url and got.append(r))
+        pg.goto(B+s,wait_until="domcontentloaded"); pg.wait_for_timeout(7000)
+        print("=====",s)
+        for r in got:
+            try: j=r.json()
+            except Exception as e: print(r.status,r.url,"ERR"); continue
+            print("XHR",r.request.method,r.url); print(json.dumps(shape(j))[:3500])
+        print("TEXT",pg.inner_text("main")[:2500])
+        pg.close()
     b.close()

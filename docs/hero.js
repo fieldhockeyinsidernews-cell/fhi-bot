@@ -1,6 +1,7 @@
 /* Field Hockey Insider homepage hero.
    Usage on the website: <div id="fhi-hero"></div><script src="https://fieldhockeyinsidernews-cell.github.io/fhi-bot/hero.js" defer></script>
-   Edit the SLIDES list below to change the words, links or order. */
+   Edit the SLIDES list below to change the words, links or order.
+   In a title, the words after <br> are highlighted on a second line; add oneline: true to keep them on the same line. */
 (function () {
   'use strict';
   var mount = document.getElementById('fhi-hero');
@@ -18,7 +19,7 @@
       cta: ['See the photos', SITE + '/5-shots-horsham-v-guernsey-lbg/'], cta2: ['All 5 Frames', SITE + '/category/5-shots/'],
       chips: [], art: 'none' },
     { key: 'five', tab: 'DAILY 5', theme: 'navy', kicker: 'EVERY MORNING',
-      title: 'THE DAILY<br>5', sub: 'The five biggest stories in British hockey, from grassroots to GB. Read in two minutes, before your first coffee.',
+      title: 'THE DAILY<br>5', oneline: true, sub: 'The five biggest stories in British hockey, from grassroots to GB. Read in two minutes, before your first coffee.',
       cta: ['Read the Daily 5', SITE + '/category/daily-five/'], cta2: ['Follow on Instagram', 'https://www.instagram.com/fieldhockeyinsider'],
       chips: ['5 stories', 'New every day', 'Always free'], art: 'five' },
     { key: 'opinion', tab: 'OPINION', theme: 'lime', kicker: 'HAVE YOUR SAY',
@@ -198,7 +199,7 @@
   var html = '<style>' + CSS + '</style><section class="hero" role="region" aria-roledescription="carousel" aria-label="Field Hockey Insider highlights" style="--dur:' + DUR + 'ms">';
   SLIDES.forEach(function (s, i) {
     var t = s.title.split('<br>');
-    var title = esc(t[0]) + (t[1] ? '<br><span class="hl">' + esc(t[1]) + '</span>' : '');
+    var title = esc(t[0]) + (t[1] ? (s.oneline ? '\u00a0' : '<br>') + '<span class="hl">' + esc(t[1]) + '</span>' : '');
     html += '<div class="slide ' + s.theme + (i === 0 ? ' on' : '') + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + SLIDES.length + ': ' + esc(s.tab) + '"' + (i === 0 ? '' : ' aria-hidden="true"') + '>' + (s.bg ? '<div class="bgp" style="background-image:url(' + esc(s.bg) + ')' + (s.bgfallback ? ',url(' + esc(s.bgfallback) + ')' : '') + ';background-position:' + (s.bgpos || 'center') + '"></div>' : pitch()) +
       '<div class="wrap"><div class="txt"><span class="kicker">' + esc(s.kicker) + '</span><h2>' + title + '</h2><p>' + esc(s.sub) + '</p>' +
       '<div class="chips">' + s.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' +

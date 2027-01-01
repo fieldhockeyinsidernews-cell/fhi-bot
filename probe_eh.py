@@ -1,21 +1,23 @@
 import json
 from playwright.sync_api import sync_playwright
 B="https://www.englandhockey.co.uk/competitions/2026-2027-4733302-eh-adult-ehl-open---mens-group-4733802-open---mens-premier-division"
-def shape(x,d=0):
-    if isinstance(x,dict): return {k:shape(v,d+1) for k,v in x.items()}
-    if isinstance(x,list): return [len(x)]+([shape(x[0],d+1)] if x else [])
-    return x if not isinstance(x,str) else x[:90]
 with sync_playwright() as p:
-    b=p.chromium.launch()
-    for s in ("/table","/fixtures"):
-        pg=b.new_page(viewport={"width":1280,"height":1400}); got=[]
-        pg.on("response",lambda r:"ehdwapi" in r.url and got.append(r))
-        pg.goto(B+s,wait_until="domcontentloaded"); pg.wait_for_timeout(7000)
-        print("=====",s)
+    b=p.chromium.launch(); pg=b.new_page(viewport={"width":1280,"height":1400}); got=[]
+    pg.on("response",lambda r:"ehdwapi" in r.url and got.append(r))
+    def dump(t,n=5000):
+        print("#####",t,pg.url)
         for r in got:
-            try: j=r.json()
-            except Exception as e: print(r.status,r.url,"ERR"); continue
-            print("XHR",r.request.method,r.url); print(json.dumps(shape(j))[:3500])
-        print("TEXT",pg.inner_text("main")[:2500])
-        pg.close()
+            u=r.url.split("/api/")[1]
+            try: body=r.text()
+            except Exception: body="ERR"
+            print("XHR",r.status,len(body),u); 
+            if any(k in u for k in("match","fixture")): print("   ",body[:2600])
+        got.clear(); print("TEXT",pg.inner_text("main")[600:600+n])
+    pg.goto(B+"/fixtures",wait_until="domcontentloaded"); pg.wait_for_timeout(6000); dump("premier",300)
+    print("OPTS",pg.evaluate("()=>[...document.querySelectorAll('select')].map(s=>[s.name,s.offsetParent!==null,[...s.options].slice(0,3).map(o=>[o.text,o.value])])"))
+    pg.evaluate("()=>{const c=document.querySelector('.c-cookie,[class*=cookie]');c&&c.remove()}")
+    print("DAYS",pg.evaluate("()=>{const e=[...document.querySelectorAll('main *')].filter(x=>/^SEPT?$|26 SEPT?/i.test(x.textContent.trim()));return e.slice(0,2).map(x=>x.parentElement.parentElement.outerHTML.slice(0,1200))}"))
+    s=pg.locator("select[name=competition]:visible"); 
+    print("n",s.count()); s.first.select_option(label="All Competitions")
+    pg.locator("main button:visible",has_text="Apply").first.click(); pg.wait_for_timeout(6000); dump("all",3000)
     b.close()

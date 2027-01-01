@@ -1,0 +1,50 @@
+name: England Hockey results
+
+# Reads England Hockey's public adult league pages for the Match Centre (see gms.py).
+on:
+  schedule:                          # times are UTC
+    - cron: "10 17,19,21 * * 6,0"    # Saturday and Sunday evenings, as scores come in
+    - cron: "35 9 * * *"             # every morning, for late scores and corrections
+    - cron: "40 1 * * 3"             # Wednesday night: the whole season again, for rearranged matches
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Read the whole season again, not just recent and coming match days"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: england-hockey
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q playwright      # uses the Chrome already on GitHub's machine
+      - name: Read the league pages
+        id: read
+        continue-on-error: true             # save the leagues that did work before reporting a failure
+        run: python gms.py ${{ (inputs.full || github.event.schedule == '40 1 * * 3') && 'full' || '' }}
+      - name: Publish
+        run: |
+          git config user.name "fhi-bot"
+          git config user.email "fhi-bot@users.noreply.github.com"
+          git add docs/mc
+          git diff --cached --quiet && exit 0
+          git commit -qm "Match Centre: England Hockey update"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1
+      - name: Report any league that failed
+        if: steps.read.outcome == 'failure'
+        run: exit 1

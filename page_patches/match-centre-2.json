@@ -3,8 +3,18 @@
  "ops": [
   {
    "type": "replace_text",
-   "from": "connecting official league data from England Hockey, Scottish Hockey, Hockey Wales and Ulster Hockey.",
-   "to": "working on bringing you fixtures, results and tables from across UK hockey."
+   "from": "We're working on bringing you fixtures, results and tables from across UK hockey.",
+   "to": "England's adult leagues are live and update automatically. We're working on Scotland, Wales and Northern Ireland."
+  },
+  {
+   "type": "replace_text",
+   "from": "We’re working on bringing you fixtures, results and tables from across UK hockey.",
+   "to": "England's adult leagues are live and update automatically. We're working on Scotland, Wales and Northern Ireland."
+  },
+  {
+   "type": "replace_text",
+   "from": "We&#8217;re working on bringing you fixtures, results and tables from across UK hockey.",
+   "to": "England's adult leagues are live and update automatically. We're working on Scotland, Wales and Northern Ireland."
   }
  ]
 }

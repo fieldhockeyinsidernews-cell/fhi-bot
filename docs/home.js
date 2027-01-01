@@ -45,6 +45,17 @@
     '.b3{background:var(--ball);color:var(--ink)}',
     'a:focus-visible,button:focus-visible{outline:3px solid var(--turf);outline-offset:3px}',
 
+    /* Match Centre strip, full width, straight under the hero */
+    '.mc{display:block;background:var(--ball);color:var(--ink)}',
+    '.mc .in{display:flex;align-items:center;justify-content:center;gap:10px 26px;padding-top:14px;padding-bottom:14px}',
+    '.mc b{font:400 clamp(28px,3.1vw,42px)/1.05 FHIAnton,Anton,Impact,sans-serif;letter-spacing:.01em;white-space:nowrap}',
+    '.mc .t{font-size:18px;font-weight:500;line-height:1.35;text-wrap:balance}',
+    '.mc .nf{flex:none;background:var(--turf);color:#fff;font:800 13px/1 FHIInter,Inter,sans-serif;letter-spacing:.12em;padding:8px 12px;border-radius:999px;white-space:nowrap}',
+    '.mc .btn{background:var(--ink);color:#fff;white-space:nowrap;flex:none}.mc:hover .btn{background:var(--turf)}',
+    '.mc:focus-visible{outline-offset:-5px}',
+    '@media (max-width:1100px){.mc .t{display:none}}',
+    '@media (max-width:720px){.mc .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;padding-top:13px;padding-bottom:13px}.mc .nf{justify-self:start;font-size:11px;padding:6px 10px}.mc b{white-space:normal;grid-column:1/3}.mc .t{display:block;font-size:15px;grid-column:1}.mc .btn{align-self:center;padding:12px 15px;font-size:13px}}',
+
     /* intro */
     '.intro{padding:clamp(40px,5vw,60px) 0 0}',
     '.intro .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:end}',
@@ -184,6 +195,9 @@
   var thumb = function (id, hq) { return 'https://i.ytimg.com/vi/' + id + '/' + (hq ? 'maxresdefault' : 'mqdefault') + '.jpg'; };
 
   var html = '<style>' + CSS + '</style>' +
+    // MATCH CENTRE STRIP
+    '<a class="mc" href="' + SITE + '/match-centre-2/"><div class="in"><span class="nf">NEW FEATURE</span><b>DO YOU PLAY IN ENGLAND?</b>' +
+    '<span class="t">Look up your fixtures, results and table.</span><span class="btn">Find your team \u2192</span></div></a>' +
     // INTRO
     '<section class="intro"><div class="in"><div class="grid"><div>' +
     '<span class="k">WELCOME TO FHI</span>' +

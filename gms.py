@@ -106,14 +106,13 @@ def match(f):
          "h": tidy(h.get("teamName")), "a": tidy(a.get("teamName")), "hc": tidy(h.get("clubName")), "ac": tidy(a.get("clubName"))}
     if f.get("venue"):
         m["v"] = tidy(f["venue"])
-    if f.get("isResult"):
+    status = tidy(f.get("statusDescription") or f.get("statusCode"))      # "Postponed" also arrives as a 0-0 "result"
+    if status in ("Result", "Walkover"):       # a walkover goes down as 5-0 and counts in the table
         m["hs"], m["as"] = f["homeTeamScoreAsInt"], f["awayTeamScoreAsInt"]
         if f.get("homeTeamShootoutScore") or f.get("awayTeamShootoutScore"):
             m["so"] = [f["homeTeamShootoutScore"], f["awayTeamShootoutScore"]]
-    if f.get("statusCode") not in ("R", "F", "", None):
-        m["st"] = tidy(f.get("statusDescription") or f["statusCode"])
-    if f.get("walkover"):
-        m["wo"] = tidy(str(f["walkover"]))
+    if status not in ("Result", "Active"):
+        m["st"] = status
     return m
 
 
@@ -144,7 +143,7 @@ def save(key, region, sex, entry, tables, days, dates, seen):
     if {k: v for k, v in old.items() if k != "updated"} != data:
         data["updated"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
         path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
-    print(f"{key}: {len(comps)} leagues, {len(matches)} matches, {sum('hs' in m for m in matches)} results, {len(tabs)} tables")
+    print(f"{key}: {len(comps)} leagues, {len(matches)} matches, {sum('hs' in m for m in matches)} scores, {len(tabs)} tables")
 
 
 def index():

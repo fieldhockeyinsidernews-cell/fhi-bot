@@ -17,7 +17,8 @@
  h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1;margin:4px 0 6px;color:var(--ink)}
  .sub{color:var(--muted);margin:0 0 14px}
  .controls{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
- @media(min-width:640px){.controls{grid-template-columns:2fr 1fr 1fr}}
+ @media(min-width:640px){.controls{grid-template-columns:1fr 1fr}}
+ @media(min-width:900px){.controls{grid-template-columns:2fr 1fr 1fr 1.5fr}}
  input,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:11px 12px}
  input:focus,select:focus{outline:none;border-color:var(--turf)}
  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
@@ -32,7 +33,10 @@
  .m .sc{font-family:Anton,Impact,sans-serif;font-size:20px;color:var(--ink);min-width:64px;text-align:center}
  .m .sc.fx{font:800 13px Inter,sans-serif;color:var(--muted)}
  .m .meta{grid-column:1/-1;font-size:12px;color:var(--muted);text-align:center}
- .m.star{background:var(--ball)}
+ .comp{font-weight:800;font-size:13px;color:var(--ink);margin:12px 0 5px}
+ .m.star{background:var(--ball)} .m.star .meta,.m.star .sc.fx{color:var(--ink)}
+ .more{display:block;margin:14px auto}
+ .tw{overflow-x:auto}
  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:14px;font-size:14px}
  caption{text-align:left;font-weight:800;color:var(--ink);padding:0 0 6px}
  th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)} th{color:var(--muted);font-size:12px}
@@ -58,7 +62,8 @@
  <div class="controls">
   <input id="q" type="search" placeholder="Search a club or league" aria-label="Search clubs or leagues">
   <select id="region" aria-label="Region"><option value="">All regions</option></select>
-  <select id="sex" aria-label="Competition"><option value="">Men's, women's &amp; mixed</option><option value="men">Men's / Open</option><option value="women">Women's</option><option value="mixed">Mixed</option></select>
+  <select id="sex" aria-label="Competition"><option value="">Men's &amp; women's</option><option value="men">Men's / Open</option><option value="women">Women's</option></select>
+  <select id="comp" aria-label="League"><option value="">All leagues</option></select>
  </div>
  <p class="note" style="margin:-2px 0 10px">Tip: type your club and press Enter to make it your ⭐ club. We'll highlight it everywhere.</p>
  <div class="mine" id="mine"><span>⭐ My club: <b id="mineName"></b></span><button class="act ghost" id="mineClear">Change</button></div>
@@ -68,71 +73,120 @@
  </div>
  <div id="out"><div class="empty">Loading…</div></div>
  <div class="foot" id="upd"></div>
- <div class="foot">We check every result before it goes up. Spotted a mistake? <a href="https://ig.me/m/fieldhockeyinsider" target="_blank" rel="noopener">Message us</a>.<br>Follow <a href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">@fieldhockeyinsider</a> for the Daily 5</div>
+ <div class="foot">England fixtures, results and tables are collected from <a href="https://www.englandhockey.co.uk/competitions-and-events/competitions" target="_blank" rel="noopener">England Hockey</a>'s public league pages. This isn't an official England Hockey service, so check their site before you travel. Results clubs send us are checked before they go up. Spotted a mistake? <a href="https://ig.me/m/fieldhockeyinsider" target="_blank" rel="noopener">Message us</a>.<br>Follow <a href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">@fieldhockeyinsider</a> for the Daily 5</div>
 </div>
 <script>
 (() => {
  const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const store = { get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
- let D = {leagues: [], matches: [], tables: {}}, tab = 'fixtures', mine = store.get('fhi_myclub');
+ let D = {leagues: [], matches: [], tables: {}}, IDX = {groups: []}, tab = 'fixtures', mine = store.get('fhi_myclub'), limit = 150;
+ const G = {};          // league groups loaded so far, by key
  const params = new URLSearchParams(location.search);
  if (params.get('club')) $('q').value = params.get('club');
  if (params.get('tab')) tab = params.get('tab');
 
- const league = id => D.leagues.find(l => l.id === id) || {};
- const norm = s => String(s || '').toLowerCase();
- function lgOK(l) {
-  const r = $('region').value, x = $('sex').value;
-  return (!r || l.region === r) && (!x || !l.sex || l.sex === x || l.sex === 'all');
- }
- function matchOK(m) {
-  const l = league(m.league); if (!lgOK(l)) return false;
-  const q = norm($('q').value).trim(); if (!q) return true;
-  return [m.home, m.away, l.name, l.region, m.venue].some(v => norm(v).includes(q));
- }
+ const NAT = 'National (England & Wales)';
+ const norm = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
+ const query = () => norm($('q').value);
+ // Before anyone searches, areas outside the national leagues show only the visitor's own club.
+ const groupQuery = g => query() || (!$('region').value && g.region !== NAT ? norm(mine) : '');
+ const regionOK = r => !$('region').value || $('region').value === r;
+ const sexOK = x => !$('sex').value || !x || x === 'all' || x === $('sex').value;
  const isMine = (...names) => mine && names.some(n => norm(n).includes(norm(mine)));
- const dayLabel = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'});
- const today = new Date().toISOString().slice(0, 10);
+ const dayLabel = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+ const today = new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/London'});
+ const names = m => [m.h, m.a, m.hc, m.ac];
 
- function renderMatches(results) {
-  let ms = D.matches.filter(matchOK).filter(m => results ? m.hs != null : m.hs == null && m.date >= today);
-  ms.sort((a, b) => results ? (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')) : (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
-  ms = ms.slice(0, 300);
-  if (!ms.length) return emptyState(results ? 'results' : 'fixtures');
-  let html = '', last = '';
-  for (const m of ms) {
-   if (m.date !== last) { html += `<div class="day">${esc(dayLabel(m.date))}</div>`; last = m.date; }
-   const l = league(m.league);
-   const sc = m.hs != null ? `<div class="sc">${esc(m.hs)} – ${esc(m.as)}</div>` : `<div class="sc fx">${esc(m.time || 'TBC')}</div>`;
-   html += `<div class="m${isMine(m.home, m.away) ? ' star' : ''}"><div class="h t">${esc(m.home)}</div>${sc}<div class="t">${esc(m.away)}</div>`
-    + `<div class="meta">${esc(l.name || '')}${m.venue ? ' · ' + esc(m.venue) : ''}${m.source === 'club' ? ' · reported by club' : ''}</div></div>`;
+ // Which groups this view needs. With no region and no search we show the national leagues.
+ function wanted() {
+  const q = query(), r = $('region').value;
+  return IDX.groups.filter(g => sexOK(g.sex) && (r ? g.region === r
+   : q.length > 2 ? g._s.includes(q) : g.region === NAT || (mine && g._s.includes(norm(mine)))));
+ }
+ async function need(gs) {
+  await Promise.all(gs.filter(g => !G[g.key]).map(g => fetch(`mc/${g.key}.json?${encodeURIComponent(g.updated)}`).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+   d.by = Object.fromEntries(d.comps.map(c => [c.id, c])); G[g.key] = d;
+  })));
+ }
+ const compName = (g, c) => g.region === NAT ? 'England Hockey League: ' + c.name.replace(/^Open - /, '') : c.name;
+ const title = (name, url) => `<div class="comp">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)} ↗</a>` : esc(name)}</div>`;
+
+ // Every match in view, in one shape, whether it came from England Hockey or from a club.
+ function rows(gs) {
+  const pick = $('comp').value, out = []; let q;
+  for (const g of gs) for (const m of (q = groupQuery(g), G[g.key].matches)) {
+   const c = G[g.key].by[m.c]; if (!c || (pick && pick !== c.id)) continue;
+   const name = compName(g, c);
+   if (q && !names(m).some(v => norm(v).includes(q)) && !norm(name).includes(q)) continue;
+   out.push({...m, name, url: c.url});
   }
-  return html;
+  q = query();
+  if (!pick) for (const m of D.matches) {
+   const l = D.leagues.find(x => x.id === m.league) || {};
+   if (!regionOK(l.region) || !sexOK(l.sex) || (q && ![m.home, m.away, l.name].some(v => norm(v).includes(q)))) continue;
+   out.push({d: m.date, t: m.time || '', h: m.home, a: m.away, hs: m.hs, as: m.as, v: m.venue, name: l.name || '', url: l.url, club: m.source === 'club'});
+  }
+  return out;
  }
- function renderTables() {
-  const ids = Object.keys(D.tables).filter(id => lgOK(league(id)));
-  const q = norm($('q').value).trim();
-  const shown = ids.filter(id => !q || norm(league(id).name).includes(q) || D.tables[id].some(r => norm(r.team).includes(q)));
-  if (!shown.length) return emptyState('tables');
-  return shown.map(id => `<table><caption>${esc(league(id).name)}</caption><tr><th></th><th style="text-align:left">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>`
-   + D.tables[id].map((r, i) => `<tr class="${isMine(r.team) ? 'star' : ''}"><td>${i + 1}</td><td class="tm">${esc(r.team)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gd > 0 ? '+' : ''}${r.gd}</td><td><b>${r.pts}</b></td></tr>`).join('')
-   + '</table>').join('');
+ function renderMatches(gs, results) {
+  let ms = rows(gs).filter(m => results ? m.hs != null || (m.st && m.d < today) : m.hs == null && m.d >= today);
+  const s = results ? -1 : 1;
+  ms.sort((a, b) => s * a.d.localeCompare(b.d) || a.name.localeCompare(b.name, 'en', {numeric: true}) || a.t.localeCompare(b.t) || a.h.localeCompare(b.h));
+  if (!ms.length) return emptyState(results ? 'results' : 'fixtures');
+  const total = ms.length; ms = ms.slice(0, limit);
+  let html = '', day = '', comp = '';
+  for (const m of ms) {
+   if (m.d !== day) { html += `<div class="day">${esc(dayLabel(m.d))}</div>`; day = m.d; comp = ''; }
+   if (m.name !== comp) { html += title(m.name, m.url); comp = m.name; }
+   const sc = m.hs != null ? `<div class="sc">${esc(m.hs)} – ${esc(m.as)}</div>` : `<div class="sc fx">${esc(m.st || (m.t && m.t !== '00:00' ? m.t : 'TBC'))}</div>`;
+   const meta = [m.v, m.so ? `Shootout ${m.so[0]}–${m.so[1]}` : '', m.hs != null && m.st ? m.st : '', m.club ? 'reported by club' : ''].filter(Boolean);
+   html += `<div class="m${isMine(...names(m)) ? ' star' : ''}"><div class="h t">${esc(m.h)}</div>${sc}<div class="t">${esc(m.a)}</div>`
+    + (meta.length ? `<div class="meta">${esc(meta.join(' · '))}</div>` : '') + '</div>';
+  }
+  return html + (total > limit ? `<button class="act more" data-more="1">SHOW MORE (${total - limit} LEFT)</button>` : '');
  }
+ function table(name, url, rs) {
+  return title(name, url) + `<div class="tw"><table><tr><th></th><th style="text-align:left">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>`
+   + rs.map((r, i) => `<tr class="${isMine(r[0]) ? 'star' : ''}"><td>${i + 1}</td><td class="tm">${esc(r[0])}${r[9] ? ' *' : ''}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[7] > 0 ? '+' : ''}${r[7]}</td><td><b>${r[8]}</b></td></tr>`).join('')
+   + '</table></div>' + (rs.some(r => r[9]) ? '<p class="note">* Includes a points adjustment.</p>' : '');
+ }
+ function renderTables(gs) {
+  const pick = $('comp').value; let html = '', q;
+  for (const g of gs) for (const c of (q = groupQuery(g), G[g.key].comps)) {
+   const rs = G[g.key].tables[c.id], name = compName(g, c);
+   if (!rs || !rs.length || (pick && pick !== c.id)) continue;
+   if (q && !norm(name).includes(q)) {          // a team in this table, or one whose club matches
+    const t = new Set(G[g.key].matches.filter(m => m.c === c.id).flatMap(m => [[m.h, m.hc], [m.a, m.ac]]).filter(x => x.some(v => norm(v).includes(q))).map(x => x[0]));
+    if (!rs.some(r => norm(r[0]).includes(q) || t.has(r[0]))) continue;
+   }
+   html += table(name, c.url, rs);
+  }
+  q = query();
+  if (!pick) for (const id in D.tables) {
+   const l = D.leagues.find(x => x.id === id) || {};
+   if (regionOK(l.region) && sexOK(l.sex) && (!q || norm(l.name).includes(q) || D.tables[id].some(r => norm(r.team).includes(q))))
+    html += table(l.name, l.url, D.tables[id].map(r => [r.team, r.p, r.w, r.d, r.l, r.gf, r.ga, r.gd, r.pts, 0]));
+  }
+  return html || emptyState('tables');
+ }
+ const card = (name, region, url) => `<div class="lg"><b>${esc(name)}</b><small>${esc(region)}</small>` + (url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">Official fixtures &amp; results ↗</a>` : '') + '</div>';
  function renderLeagues() {
-  const q = norm($('q').value).trim();
-  const ls = D.leagues.filter(lgOK).filter(l => !q || [l.name, l.region, l.note].some(v => norm(v).includes(q)));
-  if (!ls.length) return '<div class="empty">No leagues match that search. Try a region instead.</div>';
-  return ls.map(l => `<div class="lg"><b>${esc(l.name)}</b><small>${esc(l.region)}${l.note ? ' · ' + esc(l.note) : ''}</small><br>`
-   + (l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">Official fixtures &amp; results ↗</a>` : '') + '</div>').join('');
+  const q = query(), out = [];
+  for (const g of IDX.groups) if (regionOK(g.region) && sexOK(g.sex)) for (const [n, u] of g.comps) {
+   const name = compName(g, {name: n}); if (!q || norm(name + ' ' + g.region).includes(q)) out.push(card(name, g.region, u));
+  }
+  for (const l of D.leagues) if (regionOK(l.region) && sexOK(l.sex) && (!q || [l.name, l.region, l.note].some(v => norm(v).includes(q)))) out.push(card(l.name, l.region + (l.note ? ' · ' + l.note : ''), l.url));
+  return out.join('') || '<div class="empty">No leagues match that search. Try a region instead.</div>';
  }
  function emptyState(kind) {
-  const ls = D.leagues.filter(lgOK).filter(l => l.url).slice(0, 12);
-  return `<div class="empty">We don't have ${kind} for this search yet. Meanwhile, here's where to find them, or <a href="#" data-go="submit">submit your club's result</a>.</div><div style="height:10px"></div>`
-   + ls.map(l => `<div class="lg"><b>${esc(l.name)}</b><small>${esc(l.region)}</small><br><a href="${esc(l.url)}" target="_blank" rel="noopener">Official fixtures &amp; results ↗</a></div>`).join('');
+  const ls = D.leagues.filter(l => regionOK(l.region) && sexOK(l.sex) && l.url).slice(0, 12);
+  return `<div class="empty">We don't have ${kind} for this search yet.` + (ls.length ? ` Here's where to find other leagues, or <a href="#" data-go="submit">submit your club's result</a>.` : '') + '</div><div style="height:10px"></div>'
+   + ls.map(l => card(l.name, l.region, l.url)).join('');
  }
  function renderSubmit() {
   const opts = D.leagues.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');
   return `<form id="sf"><b style="color:#0A0F1C">Send us your club's result</b>
+   <span class="note">England Hockey adult league results update by themselves, so there's no need to send those.</span>
    <select name="league" required><option value="">League…</option>${opts}<option value="other">Other league / friendly</option></select>
    <input name="date" type="date" required max="${today}">
    <div class="row"><input name="home" placeholder="Home team" required><input name="hs" type="number" min="0" max="99" placeholder="0" required></div>
@@ -141,29 +195,49 @@
    <button class="act" type="submit">COPY RESULT &amp; MESSAGE US</button>
    <span class="note">This copies your result and opens a message to @fieldhockeyinsider on Instagram: just paste and send. We check every result before it goes up.</span></form>`;
  }
- function render() {
+ function fillComps(gs) {          // the league menu follows the region and men's/women's choice
+  const was = $('comp').value, show = gs.length && $('region').value;
+  const os = show ? gs.flatMap(g => G[g.key].comps.map(c => [c.id, compName(g, c)])) : [];
+  $('comp').innerHTML = '<option value="">All leagues</option>' + os.map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join('');
+  if (os.some(o => o[0] === was)) $('comp').value = was;
+ }
+ let turn = 0;
+ async function render() {
+  const me = ++turn;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   $('mine').classList.toggle('on', !!mine); $('mineName').textContent = mine;
-  $('out').innerHTML = tab === 'fixtures' ? renderMatches(false) : tab === 'results' ? renderMatches(true)
-   : tab === 'tables' ? renderTables() : tab === 'leagues' ? renderLeagues() : renderSubmit();
+  let gs = [];
+  if (tab === 'fixtures' || tab === 'results' || tab === 'tables') {
+   gs = wanted();
+   if (gs.some(g => !G[g.key])) $('out').innerHTML = '<div class="empty">Loading…</div>';
+   try { await need(gs); } catch (e) { gs = gs.filter(g => G[g.key]); }
+   if (me !== turn) return;          // something newer was asked for while this was loading
+   fillComps(gs);
+   const u = gs.map(g => G[g.key].updated).sort().pop();
+   $('upd').textContent = u ? 'Last change ' + new Date(u).toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
+  }
+  const hint = gs.length && !query() && !$('region').value ? '<p class="note">Showing the national leagues. Pick a region or search for your club to see area leagues.</p>' : '';
+  $('out').innerHTML = hint + (tab === 'fixtures' ? renderMatches(gs, false) : tab === 'results' ? renderMatches(gs, true)
+   : tab === 'tables' ? renderTables(gs) : tab === 'leagues' ? renderLeagues() : renderSubmit());
   if (tab === 'submit') $('sf').onsubmit = e => {
    e.preventDefault(); const f = new FormData(e.target);
-   const lname = f.get('league') === 'other' ? 'Other' : league(f.get('league')).name;
+   const lname = f.get('league') === 'other' ? 'Other' : (D.leagues.find(l => l.id === f.get('league')) || {}).name;
    const txt = `RESULT for the FHI Match Centre\n${lname}, ${f.get('date')}\n${f.get('home')} ${f.get('hs')} – ${f.get('as')} ${f.get('away')}` + (f.get('scorers') ? `\nScorers: ${f.get('scorers')}` : '');
    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).catch(() => {}).finally(() => window.open('https://ig.me/m/fieldhockeyinsider', '_blank'));
    e.target.querySelector('button').textContent = 'COPIED ✓ NOW PASTE IT IN THE MESSAGE';
   };
  }
- $('tabs').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; render(); } };
- $('out').addEventListener('click', e => { if (e.target.dataset.go) { e.preventDefault(); tab = e.target.dataset.go; render(); } });
- ['q', 'region', 'sex'].forEach(id => $(id).addEventListener('input', render));
+ $('tabs').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; limit = 150; render(); } };
+ $('out').addEventListener('click', e => { if (e.target.dataset.more) { limit += 300; render(); return; } if (e.target.dataset.go) { e.preventDefault(); tab = e.target.dataset.go; render(); } });
+ let wait; $('q').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { limit = 150; render(); }, 250); });
+ ['region', 'sex', 'comp'].forEach(id => $(id).addEventListener('input', () => { limit = 150; render(); }));
  $('q').addEventListener('keydown', e => { if (e.key === 'Enter' && $('q').value.trim()) { mine = $('q').value.trim(); store.set('fhi_myclub', mine); render(); } });
  $('mineClear').onclick = () => { mine = ''; store.set('fhi_myclub', ''); $('q').value = ''; $('q').focus(); render(); };
 
- fetch('matches.json?' + Date.now()).then(r => r.json()).then(d => {
-  D = d;
-  [...new Set(D.leagues.map(l => l.region))].forEach(r => $('region').insertAdjacentHTML('beforeend', `<option>${esc(r)}</option>`));
-  if (d.updated) $('upd').textContent = 'Updated ' + new Date(d.updated).toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+ Promise.all(['matches.json', 'mc/index.json'].map(u => fetch(u + '?' + Date.now()).then(r => r.json()))).then(([d, x]) => {
+  D = d; IDX = x;
+  IDX.groups.forEach(g => { g._s = norm(g.teams.join(' | ') + ' ' + g.comps.map(c => compName(g, {name: c[0]})).join(' ') + ' ' + g.region); });
+  [...new Set([...IDX.groups.map(g => g.region), ...D.leagues.map(l => l.region)])].forEach(r => $('region').insertAdjacentHTML('beforeend', `<option>${esc(r)}</option>`));
   if (!mine && params.get('club')) { mine = params.get('club'); }
   render();
  }).catch(() => { $('out').innerHTML = '<div class="empty">The Match Centre is taking a breather. Try again in a minute.</div>'; });

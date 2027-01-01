@@ -6,9 +6,6 @@ on:
     - cron: "10 17,19,21 * * 6,0"    # Saturday and Sunday evenings, as scores come in
     - cron: "35 9 * * *"             # every morning, for late scores and corrections
     - cron: "40 1 * * 3"             # Wednesday night: the whole season again, for rearranged matches
-  push:
-    branches: [claude/project-thread-ixxuug]
-    paths: [gms.py]
   workflow_dispatch:
     inputs:
       full:
@@ -27,6 +24,8 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

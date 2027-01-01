@@ -81,6 +81,18 @@
  const store = { get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
  let D = {leagues: [], matches: [], tables: {}}, IDX = {groups: []}, tab = 'fixtures', mine = store.get('fhi_myclub'), limit = 150;
  const G = {};          // league groups loaded so far, by key
+ // On fieldhockeyinsider.co.uk the page around us remembers the club, because Safari wipes an embedded page's own storage.
+ const SITES = ['https://fieldhockeyinsider.co.uk', 'https://www.fieldhockeyinsider.co.uk'], framed = window.parent !== window;
+ const ask = o => { if (framed) SITES.forEach(s => { try { window.parent.postMessage(o, s); } catch (e) {} }); };
+ let heard = false;
+ const keep = () => { heard = true; store.set('fhi_myclub', mine); ask({fhi: 'save', club: mine}); };
+ let ready = false;
+ window.addEventListener('message', e => {
+  if (e.source !== window.parent || !SITES.includes(e.origin) || !e.data || e.data.fhi !== 'club' || heard) return;
+  heard = true;                     // only the first answer counts: after that, this visitor's own clicks decide
+  const c = String(e.data.club || '').slice(0, 80);
+  if (c && c !== mine) { mine = c; if (ready) render(); } else if (!c && mine) keep();
+ });
  const params = new URLSearchParams(location.search);
  if (params.get('club')) $('q').value = params.get('club');
  if (params.get('tab')) tab = params.get('tab');
@@ -231,15 +243,16 @@
  $('out').addEventListener('click', e => { if (e.target.dataset.more) { limit += 300; render(); return; } if (e.target.dataset.go) { e.preventDefault(); tab = e.target.dataset.go; render(); } });
  let wait; $('q').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { limit = 150; render(); }, 250); });
  ['region', 'sex', 'comp'].forEach(id => $(id).addEventListener('input', () => { limit = 150; render(); }));
- $('q').addEventListener('keydown', e => { if (e.key === 'Enter' && $('q').value.trim()) { mine = $('q').value.trim(); store.set('fhi_myclub', mine); render(); } });
- $('mineClear').onclick = () => { mine = ''; store.set('fhi_myclub', ''); $('q').value = ''; $('q').focus(); render(); };
+ $('q').addEventListener('keydown', e => { if (e.key === 'Enter' && $('q').value.trim()) { mine = $('q').value.trim(); keep(); render(); } });
+ $('mineClear').onclick = () => { mine = ''; keep(); $('q').value = ''; $('q').focus(); render(); };
 
+ ask({fhi: 'club?'});
  Promise.all(['matches.json', 'mc/index.json'].map(u => fetch(u + '?' + Date.now()).then(r => r.json()))).then(([d, x]) => {
   D = d; IDX = x;
   IDX.groups.forEach(g => { g._s = norm(g.teams.join(' | ') + ' ' + g.comps.map(c => compName(g, {name: c[0]})).join(' ') + ' ' + g.region); });
   [...new Set([...IDX.groups.map(g => g.region), ...D.leagues.map(l => l.region)])].forEach(r => $('region').insertAdjacentHTML('beforeend', `<option>${esc(r)}</option>`));
   if (!mine && params.get('club')) { mine = params.get('club'); }
-  render();
+  ready = true; render();
  }).catch(() => { $('out').innerHTML = '<div class="empty">The Match Centre is taking a breather. Try again in a minute.</div>'; });
 })();
 </script>

@@ -7,7 +7,8 @@
 
 "insert_after_paragraph" finds the paragraph holding "match" and adds "html" straight after it.
 Each op is safe to run again: it does nothing if an element with data-fhi="<id>" is already on the page,
-or if the words aren't found. Only the pages listed here are touched, and only by adding.
+or if the words aren't found. "replace_text" swaps one piece of text or a link for another.
+Only the pages listed here are touched. Add "kind": "posts" to patch a news post instead of a page.
 Env: WP_URL, WP_USER, WP_APP_PASSWORD.
 """
 import base64
@@ -45,7 +46,8 @@ def armour(html):
 def patch(path):
     spec = json.loads(pathlib.Path(path).read_text())
     api, s = _api()
-    r = s.get(f"{api}/pages", params={"slug": spec["slug"], "context": "edit"}, timeout=30)
+    kind = spec.get("kind", "pages")
+    r = s.get(f"{api}/{kind}", params={"slug": spec["slug"], "context": "edit"}, timeout=30)
     r.raise_for_status()
     found = r.json()
     if not found:
@@ -78,9 +80,9 @@ def patch(path):
         changed = True
         print("Added:", op["id"])
     if changed:
-        r = s.post(f"{api}/pages/{page['id']}", json={"content": content}, timeout=60)
+        r = s.post(f"{api}/{kind}/{page['id']}", json={"content": content}, timeout=60)
         r.raise_for_status()
-        print("Saved page", page["id"])
+        print("Saved", kind, page["id"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,11 @@
+{
+ "kind": "posts",
+ "slug": "daily-five-31-december-2026",
+ "ops": [
+  {
+   "type": "replace_text",
+   "from": ", <a href=\"https://uk.sports.yahoo.com/news/london-to-host-eurohockey-championships-in-the-summer-of-2027-with-final-at-twickenham-stoop-173105224.html\" target=\"_blank\" rel=\"noopener\">uk.sports.yahoo.com</a>",
+   "to": ""
+  }
+ ]
+}

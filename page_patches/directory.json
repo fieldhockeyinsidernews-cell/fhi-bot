@@ -1,0 +1,25 @@
+{
+ "slug": "directory",
+ "ops": [
+  {
+   "type": "replace_text",
+   "from": "href=\"https://www.adidas.co.uk/hockey\"",
+   "to": "href=\"https://www.adidas.co.uk/men-field_hockey\""
+  },
+  {
+   "type": "replace_text",
+   "from": "href=\"https://osaka-world.com/\"",
+   "to": "href=\"https://osakaworld.com/\""
+  },
+  {
+   "type": "replace_text",
+   "from": "href=\"https://www.nakedhockey.com/\"",
+   "to": "href=\"https://www.total-hockey.com/collections/naked-hockey-sticks\""
+  },
+  {
+   "type": "replace_text",
+   "from": "href=\"https://samurai-sports.com/pages/hockey-teamwear\"",
+   "to": "href=\"https://samurai-sports.com/\""
+  }
+ ]
+}

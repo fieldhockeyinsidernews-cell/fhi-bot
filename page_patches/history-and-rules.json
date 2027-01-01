@@ -10,6 +10,16 @@
    "type": "replace_text",
    "from": "<td>4 x 15 min</td>",
    "to": "<td>4 x 15 min for internationals. Club leagues vary: see above</td>"
+  },
+  {
+   "type": "replace_text",
+   "from": "https://www.englandhockey.co.uk/play/help-me-choose",
+   "to": "https://www.englandhockey.co.uk/play/how-and-where-to-play"
+  },
+  {
+   "type": "replace_text",
+   "from": "England Hockey: Quicksticks and ways to play",
+   "to": "England Hockey: how and where to play"
   }
  ]
 }

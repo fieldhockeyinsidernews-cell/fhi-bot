@@ -1,0 +1,11 @@
+{
+ "kind": "posts",
+ "slug": "daily-five-23-december-2026",
+ "ops": [
+  {
+   "type": "replace_text",
+   "from": "<a href=\"https://sports.yahoo.com/articles/wales-beat-malaysia-finish-15th-113430039.html\" target=\"_blank\" rel=\"noopener\">sports.yahoo.com</a>, ",
+   "to": ""
+  }
+ ]
+}

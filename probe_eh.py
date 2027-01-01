@@ -9,7 +9,7 @@ def find(x):
     elif isinstance(x,list):
         for v in x: yield from find(v)
 with sync_playwright() as p:
-    b=p.chromium.launch(); pg=b.new_page(viewport={"width":1280,"height":1400})
+    b=p.chromium.launch(channel="chrome"); pg=b.new_page(viewport={"width":1280,"height":1400})
     with pg.expect_response(lambda r:"/matchdays/2026-11-29" in r.url) as r: pg.goto(U,wait_until="domcontentloaded")
     j=r.value.json(); ms=list(find(j)); print("#####",len(ms),list(j)[:20])
     def red(m): return {k:("<hidden>" if any(w in k.lower() for w in("umpire","official","player","scorer","person")) else (v if not isinstance(v,(dict,list)) else (list(v) if isinstance(v,dict) else ["list",len(v)]+([list(v[0])] if v and isinstance(v[0],dict) else [])))) for k,v in m.items()}

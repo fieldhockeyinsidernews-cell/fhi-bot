@@ -1,0 +1,67 @@
+/* Copy of the block in WordPress > Customise > Additional CSS. Changing this file alone does not change the site. */
+/* FHI floating menu: START. Delete from here to END to go back to the old menu */
+/* Computer */
+@media (min-width:960px){
+#header.header-v1{background:transparent!important;box-shadow:none!important;border:0!important;height:90px;pointer-events:none}
+#header.header-v1:not(.stuck){position:sticky;top:0;z-index:9999}
+#header.header-v1>.container{pointer-events:auto;box-sizing:border-box;position:relative;width:calc(100% - 48px)!important;max-width:1240px!important;height:66px;margin:0 auto!important;padding:0 6px!important;top:12px;background:#111A2E;border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:0 12px 32px rgba(10,15,28,.28)}
+#header #logo-navigation{width:100%!important;margin:0!important;padding:0!important;height:64px;display:flex;align-items:center;justify-content:space-between;float:none}
+#header .logo{margin:0!important;float:none}
+#header .logo img{content:url('https://fieldhockeyinsidernews-cell.github.io/fhi-bot/logo-round.svg');height:52px!important;width:auto!important;display:block}
+#header .logo a:has(img[class*=retina]),#header .logo a:has(.logo_transparent){display:none}
+#header #navigation{display:flex!important;align-items:center;float:none;height:64px;flex:1}
+#header #navigation>ul{display:flex;align-items:center;float:none;flex:1;justify-content:center;margin:0}
+#header #navigation>ul>li{height:64px!important;padding:0!important;float:none;display:flex;align-items:center}
+#header .header-icons{order:2;float:none;height:64px;display:flex;align-items:center}
+#header .header-icons-divider{display:none}
+#header #search-btn{float:none;margin:0 12px 0 14px;line-height:64px!important}
+#header #search-btn i{color:#fff}
+#header #nav .sub-menu{top:74px!important;border-radius:22px!important;border:1px solid rgba(255,255,255,.14)!important}
+/* invisible bridge so the dropdown does not close in the gap */
+#header #nav .sub-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+/* Match Centre becomes the lime button */
+#header #nav>li.menu-item-87{order:9;margin-left:auto}
+#header #nav>li:not(.menu-item-87):first-child{margin-left:auto}
+#header #nav>li.menu-item-87>a{background:#D4FF3F;color:#0A0F1C!important;padding:13px 20px;border-radius:999px}
+#header #nav>li.menu-item-87>a:hover{background:#fff}
+#header #search-top{width:calc(100% - 64px)!important;margin:0 32px!important;height:64px!important}
+#header #search-top input{height:64px!important;font-size:24px;color:#fff!important}
+#header #close-search-btn{line-height:64px!important}
+/* home: photo runs up behind the bar */
+body.home .sticky-wrapper,body.home>.site-wrapper>#header{margin-bottom:-90px}
+}
+/* Phone and small tablet */
+@media (max-width:959px){
+#mobile-header{position:sticky!important;top:8px;height:56px!important;width:calc(100% - 24px)!important;margin:8px 12px 0!important;background:#111A2E!important;border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:0 8px 24px rgba(10,15,28,.3)!important;box-sizing:border-box;z-index:9998}
+#mobile-header .container,#mobile-header .columns{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;height:54px;box-sizing:border-box}
+#mobile-header .columns{display:flex;align-items:center;justify-content:space-between;padding:0 5px!important}
+#mobile-header .logo{margin:0!important;float:none}
+#mobile-header .logo img{content:url('https://fieldhockeyinsidernews-cell.github.io/fhi-bot/logo-round.svg');height:44px!important;width:auto!important;display:block}
+#mobile-header .logo a:has(.logo_retina){display:none}
+#mobile-navigation-btn{float:none;width:44px;height:44px;line-height:44px!important;text-align:center;border-radius:50%;background:#D4FF3F;color:#0A0F1C!important}
+#mobile-navigation{position:fixed;top:72px;left:12px;right:12px;z-index:9997;background:#0A0F1C!important;border:1px solid rgba(255,255,255,.14);border-radius:24px;max-height:calc(100dvh - 92px);overflow:auto!important;box-shadow:0 24px 48px rgba(0,0,0,.45);box-sizing:border-box}
+#mobile-navigation .container,#mobile-navigation .columns{width:100%!important;margin:0!important;box-sizing:border-box}
+#mobile-navigation .container{padding:4px 20px!important}#mobile-navigation .columns{padding:0!important}
+#mobile-navigation ul li a{font-size:16px!important;font-weight:700!important;color:#fff!important}
+body.home #mobile-header{margin-bottom:-64px!important}
+}
+@media (max-width:959px){#mobile-header .columns,#mobile-header .container{float:none!important}body.home #page-wrap{clear:none}
+.fhc-bar{position:static!important}}
+@media (min-width:960px){.fhc-bar{top:90px!important}
+#header #nav>li:not(.menu-item-87):hover>a,#header #nav>li.sfHover:not(.menu-item-87)>a{color:#D4FF3F!important}}
+#search-top input::placeholder{color:#9AA3B8!important;opacity:1!important}
+
+/* round two: links centred, then search, then Match Centre at the far right */
+@media (min-width:960px){
+#header #navigation>ul{display:contents}
+#header #nav>li:first-child{margin-left:auto}
+#header .header-icons{order:8;margin-left:auto}
+#header #search-btn{margin:0 16px 0 0}
+#header #nav>li.menu-item-87{order:9;margin:0}
+#header #nav>li.menu-item-87>a{box-sizing:border-box;height:52px;line-height:52px;padding:0 24px!important}
+}
+@media (min-width:960px){#header #search-btn{display:flex;align-items:center;height:64px;line-height:1!important}#header #search-btn i{line-height:1;display:block}#header #search-btn i::before{display:block;line-height:1}}
+/* room for the bar in the homepage slides (read by hero.js) */
+body.home{--fhi-bar:64px;--fhi-bar-pad:84px}
+@media (max-width:959px){body.home{--fhi-bar:40px}}
+/* FHI floating menu: END */

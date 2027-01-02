@@ -1,0 +1,311 @@
+{
+ "date_label": "SAT 02 JAN 2027",
+ "handle": "@fieldhockeyinsider",
+ "shortlist": [
+  {
+   "title": "Super 6s squad registration closes noon Monday 4 Jan",
+   "why": "Fresh, useful countdown from the Super 6s regulations: registration deadline, plus two extra under-23 England/GB-eligible players per team. It's a feature because the rules were published in October.",
+   "scores": {
+    "reach": 7,
+    "emotion": 5,
+    "freshness": 7,
+    "shareability": 6,
+    "visual_hook": 7
+   },
+   "total": 32,
+   "picked": true
+  },
+  {
+   "title": "Hoci Cymru January dates: Club Forum and U16 Qualifiers",
+   "why": "Grassroots-friendly Welsh dates that are still to come (27 and 31 Jan).",
+   "scores": {
+    "reach": 5,
+    "emotion": 4,
+    "freshness": 7,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 28,
+   "picked": true
+  },
+  {
+   "title": "Surbiton to host Hockey ID opening rounds at EuroChamps27",
+   "why": "A club venue linked to a major Euros event in August, and a new angle on a covered topic.",
+   "scores": {
+    "reach": 6,
+    "emotion": 6,
+    "freshness": 5,
+    "shareability": 6,
+    "visual_hook": 5
+   },
+   "total": 28,
+   "picked": true
+  },
+  {
+   "title": "New club umpiring pathway from September 2027",
+   "why": "Useful explainer for every club and umpire. Grassroots-facing, and nothing like it in the covered list.",
+   "scores": {
+    "reach": 6,
+    "emotion": 3,
+    "freshness": 5,
+    "shareability": 6,
+    "visual_hook": 6
+   },
+   "total": 26,
+   "picked": true
+  },
+  {
+   "title": "KETTLE named EuroChamps27 title partner",
+   "why": "The Euros are coming to London, 24 teams over 12 days. Topic already covered, so it is the lowest-ranked pick.",
+   "scores": {
+    "reach": 7,
+    "emotion": 4,
+    "freshness": 4,
+    "shareability": 5,
+    "visual_hook": 6
+   },
+   "total": 26,
+   "picked": true
+  },
+  {
+   "title": "Precious OBE and Hart BEM in New Year Honours",
+   "why": "Lovely story, but the honours list was published on 30 December, before the 31 December cut-off, so it can't run as news. Our earlier copy also got a fact wrong, so it is dropped.",
+   "scores": {
+    "reach": 7,
+    "emotion": 9,
+    "freshness": 0,
+    "shareability": 8,
+    "visual_hook": 5
+   },
+   "total": 29,
+   "picked": false
+  },
+  {
+   "title": "Hockey India League starts in Mohali on 3 Jan",
+   "why": "Already covered on 31 Dec ('Brits head to Mohali') and 25 Dec, with no new British angle.",
+   "scores": {
+    "reach": 6,
+    "emotion": 4,
+    "freshness": 5,
+    "shareability": 4,
+    "visual_hook": 4
+   },
+   "total": 23,
+   "picked": false
+  },
+  {
+   "title": "Lee Valley awarded EuroHockey 2027 hosting rights",
+   "why": "Older news and the topic is already heavily covered.",
+   "scores": {
+    "reach": 5,
+    "emotion": 3,
+    "freshness": 1,
+    "shareability": 3,
+    "visual_hook": 4
+   },
+   "total": 16,
+   "picked": false
+  },
+  {
+   "title": "Welsh National Schools Championships 2026/27",
+   "why": "Entries closed on 31 Dec and the page gives no dates or results, so there is little to say.",
+   "scores": {
+    "reach": 3,
+    "emotion": 3,
+    "freshness": 2,
+    "shareability": 3,
+    "visual_hook": 2
+   },
+   "total": 13,
+   "picked": false
+  },
+  {
+   "title": "Thomas eyes dream GB debut",
+   "why": "About 25 days old, so stale.",
+   "scores": {
+    "reach": 5,
+    "emotion": 6,
+    "freshness": 0,
+    "shareability": 4,
+    "visual_hook": 3
+   },
+   "total": 18,
+   "picked": false
+  }
+ ],
+ "cover": {
+  "kicker": "THE DAILY 5",
+  "headline": "SUPER 6S SQUADS LOCK IN MONDAY",
+  "sub": "+ 4 more stories British hockey is talking about"
+ },
+ "stories": [
+  {
+   "kind": "feature",
+   "event_date": "2026-10-01",
+   "tag": "COUNTDOWN · SUPER 6S",
+   "headline": "SUPER 6S SQUADS LOCK IN",
+   "body": "Clubs must register every player and team official on TMS by 12 noon on Monday 4 January. Teams can also field two extra players who had not turned 23 before 1 January 2027 and are eligible for England or GB.",
+   "stat": "4 JAN",
+   "stat_label": "Super 6s registration deadline, noon",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://assets-eu-01.kc-usercontent.com/d66c6a48-e05a-01b8-e0ec-59ee93833239/47ebae7d-c9f6-4ccf-83e5-7c863a9fbb29/Super%206s%20Regulations%202026-27%20Final%20%20%28Oct%202026%29.pdf"
+   ],
+   "tag_accounts": [
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": "editor's known handle list"
+    }
+   ],
+   "tags": [
+    "englandhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2027-01-27",
+   "tag": "PREVIEW · HOCKEY WALES",
+   "headline": "WALES' JANUARY DATES",
+   "body": "Hoci Cymru's free National Club Forum is on Teams on Wednesday 27 January, a chance for clubs to share insights and raise questions. The U16 Qualifiers follow on Sunday 31 January at venues across Wales.",
+   "stat": "27 JAN",
+   "stat_label": "Hoci Cymru National Club Forum",
+   "source": "Hockey Wales",
+   "source_urls": [
+    "https://www.hockeywales.org.uk/event-details/club-forum-national-2",
+    "https://www.hockeywales.org.uk/event-details/u16-qualifiers-2"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Hockey Wales",
+     "kind": "official",
+     "handle": "hockey_wales",
+     "handle_source": "editor's known handle list"
+    }
+   ],
+   "tags": [
+    "hockey_wales"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-12-15",
+   "tag": "PREVIEW · SURBITON",
+   "headline": "SURBITON HOSTS HOCKEY ID",
+   "body": "Surbiton HC will stage the opening rounds of the Hockey ID championship at EuroChamps27 on 4-5 August 2027, before the finals at The Twickenham Stoop on 6 August. It is a mixed-gender, six-a-side event, and Hockey ID has been part of the Euros since 2011.",
+   "stat": "SIX",
+   "stat_label": "a side in Hockey ID at Surbiton",
+   "source": "EuroHockey",
+   "source_urls": [
+    "https://eurohockey.org/surbiton-announced-as-venue-for-kettle-eurochamp27-hockey-id-championship"
+   ],
+   "tag_accounts": [
+    {
+     "name": "Surbiton Hockey Club",
+     "kind": "club",
+     "handle": "surbitonhc",
+     "handle_source": "editor's known handle list"
+    },
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": "editor's known handle list"
+    },
+    {
+     "name": "EuroHockey",
+     "kind": "official",
+     "handle": "eurohockeyorg",
+     "handle_source": "editor's known handle list"
+    }
+   ],
+   "tags": [
+    "surbitonhc",
+    "englandhockey",
+    "eurohockeyorg"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-10-16",
+   "tag": "EXPLAINER · CLUB UMPIRING",
+   "headline": "NEW CLUB UMPIRE PATHWAY",
+   "body": "A new five-grade umpiring pathway starts in September 2027, splitting club umpiring into three grades. Clubs will appoint all Grade 5 and Grade 4 games, while the NPUA will appoint umpires to all Grade 1 hockey.",
+   "stat": "3",
+   "stat_label": "grades of club umpiring",
+   "source": "EHO",
+   "source_urls": [
+    "https://assets-eu-01.kc-usercontent.com/d66c6a48-e05a-01b8-e0ec-59ee93833239/ae0ed0ac-1368-4b8a-9d75-d57fd856bca8/New%20Umpire%20Pathway.pdf",
+    "https://www.englandhockey.co.uk/deliver/officiate/umpire/new-officiating-pathways"
+   ],
+   "tag_accounts": [
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": "editor's known handle list"
+    }
+   ],
+   "tags": [
+    "englandhockey"
+   ]
+  },
+  {
+   "kind": "feature",
+   "event_date": "2026-09-16",
+   "tag": "COUNTDOWN · EUROCHAMPS27",
+   "headline": "KETTLE EUROCHAMPS27",
+   "body": "KETTLE is title partner of the EuroHockey Championships, which are officially the KETTLE EuroHockey EuroChamps27. London welcomes 24 men's and women's teams plus Hockey ID over 12 days, 28 July to 8 August 2027.",
+   "stat": "24",
+   "stat_label": "teams heading to London, plus ID",
+   "source": "England Hockey",
+   "source_urls": [
+    "https://www.englandhockey.co.uk/media/news/kettle-named-title-partner-of-the-eurohockey-championships-2027",
+    "https://eurohockey.org/kettle-named-title-partner-of-eurohockey-championships-2027"
+   ],
+   "tag_accounts": [
+    {
+     "name": "England Hockey",
+     "kind": "official",
+     "handle": "englandhockey",
+     "handle_source": "editor's known handle list"
+    },
+    {
+     "name": "EuroHockey",
+     "kind": "official",
+     "handle": "eurohockeyorg",
+     "handle_source": "editor's known handle list"
+    }
+   ],
+   "tags": [
+    "englandhockey",
+    "eurohockeyorg"
+   ]
+  }
+ ],
+ "cta": {
+  "headline": "THAT'S YOUR DAILY 5",
+  "question": "Does your team ever leave squad lists to the last day?",
+  "follow": "Follow for the five biggest stories in British hockey, every day."
+ },
+ "story_poll": {
+  "question": "Super 6s: youth or experience?",
+  "options": [
+   "Young guns 🔥",
+   "Old heads 🧠"
+  ],
+  "story": 1
+ },
+ "caption": "Super 6s squads lock in at noon on Monday. Is yours sorted? 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🏑 Super 6s squad registration closes at noon on Monday 4 Jan @englandhockey\n2️⃣ 🏴󠁧󠁢󠁷󠁬󠁳󠁿 Hoci Cymru's January dates: Club Forum and U16 Qualifiers @hockey_wales\n3️⃣ ♿ Surbiton to host the Hockey ID opening rounds at EuroChamps27 @surbitonhc @englandhockey @eurohockeyorg\n4️⃣ 🟨 A new club umpiring pathway starts in September 2027 @englandhockey\n5️⃣ 🇪🇺 KETTLE is the EuroChamps27 title partner @englandhockey @eurohockeyorg\n\nDoes your team ever leave squad lists to the last day? 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #indoorhockey #englandhockey #hockeywales",
+ "verification_notes": "No story is dropped. All five are features, so the 31 Dec staleness rule does not apply. Every date and weekday was checked: Mon 4 Jan, Wed 27 Jan, Sun 31 Jan 2027. The search tool could not show the underlying pages' publication dates directly, so event_date values marked approximate below rest on page metadata.\n\nStory 1 (Super 6s): Confirmed in the Super 6s Regulations 2026-27 (Oct 2026). Players and team officials must be registered on TMS by 1200 hrs on Monday 4 Jan 2027. A team may field a further two players who comply with reg 7.1.5: not reached age 23 before 1 Jan 2027, and eligible for England and/or GB. I reworded 'were under 23 on 1 January 2027' to match the regulation. event_date changed from 2027-01-04 (the deadline) to 2026-10-01. The regulations are dated October 2026, but no exact day is given, so the day is approximate.\n\nStory 2 (Hockey Wales): Confirmed on the Hockey Wales event pages. The Club Forum is on Wed 27 Jan 2027 on Microsoft Teams, with a £0.00 ticket. The U16 Qualifiers are on Sun 31 Jan 2027, 10:00-16:00, at various locations in Wales. I removed 'open to clubs, volunteers and stakeholders'. That wording comes from the earlier May Club Forum page. The January page only says it is a chance for clubs to share insights and raise questions. The pages show no announcement date, so event_date stays as the first event date, 27 Jan.\n\nStory 3 (Surbiton): Confirmed by the EuroHockey article dated 15/12/2026. Surbiton hosts the opening rounds on 4-5 Aug 2027, and the finals are at The Twickenham Stoop on Fri 6 Aug. The event is mixed-gender and six-a-side, and Hockey ID has been in the Euros since 2011. event_date changed from 2027-08-04 (the event) to 2026-12-15 (the announcement). I added the Stoop finals to the body. The caption now says 'opening rounds', because Surbiton does not host the whole event.\n\nStory 4 (umpiring): Confirmed in the EHO New Umpiring Pathway PDF and on the England Hockey page. The pathway starts in Sept 2027. All Grade 5 and Grade 4 hockey is appointed by clubs, and the NPUA appoints to all Grade 1 hockey. The PDF says club umpiring is split into 3 grades, but the pathway as a whole has five grades, so I added 'five-grade' to avoid confusion. event_date changed from 2027-09-01 (the start) to about 2026-10-16. That date is approximate, taken from the England Hockey page metadata (about 78 days before today). I added the England Hockey page as a second source.\n\nStory 5 (KETTLE): Confirmed by the EuroHockey article dated 16/09/2026. KETTLE is title partner, and the event is the KETTLE EuroHockey EuroChamps27. London welcomes 24 men's and women's teams plus Hockey ID for 12 days, 28 Jul to 8 Aug 2027. event_date changed from 2027-07-28 (the tournament start) to 2026-09-16 (the announcement). I replaced 'is now title partner' with 'is title partner', because the announcement was in September. I added the EuroHockey source.\n\nTag accounts: All kept. England Hockey, EuroHockey and Surbiton are each named in the sources for the stories they are tagged on.\n\nShortlist: The score totals add up. I changed the Surbiton title to say 'opening rounds'. I did not re-verify the unpicked items (honours list, Hockey India League, Lee Valley, Welsh Schools, Thomas). They are not in the carousel.",
+ "dm_list": [
+  {
+   "story": 3,
+   "name": "Surbiton Hockey Club",
+   "handle": "surbitonhc",
+   "headline": "SURBITON HOSTS HOCKEY ID",
+   "kind": "club"
+  }
+ ]
+}

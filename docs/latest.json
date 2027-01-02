@@ -1,6 +1,6 @@
 {
- "date": "2027-01-01",
- "label": "FRI 01 JAN 2027",
+ "date": "2027-01-02",
+ "label": "SAT 02 JAN 2027",
  "images": [
   "01_cover.jpg",
   "02_story.jpg",
@@ -10,34 +10,26 @@
   "06_story.jpg",
   "07_follow.jpg"
  ],
- "caption": "209 days until England v Germany at EuroChamps27 🏑\n\nToday's hockey news in 5 slides 🏑👇\n1️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England v Germany at Lee Valley on 29 July @englandhockey @eurohockeyorg\n2️⃣ 🏗️ Adel HC's new pitchside changing block and clubroom\n3️⃣ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 K Sports are now Kings Hill HC, with a new pitch plan\n4️⃣ 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scottish Grand Finals: 1-2 May @scottishhockey\n5️⃣ 🏑 Masters coaches named for 2025-27 @englandhockey\n\nWould you go to a 7.30pm Thursday hockey match? 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #eurochamps27 #englandhockey #grassrootshockey",
+ "caption": "Super 6s squads lock in at noon on Monday. Is yours sorted? 🏑\n\nToday's hockey news in 5 slides 🏑👇\n\n1️⃣ 🏑 Super 6s squad registration closes at noon on Monday 4 Jan @englandhockey\n2️⃣ 🏴󠁧󠁢󠁷󠁬󠁳󠁿 Hoci Cymru's January dates: Club Forum and U16 Qualifiers @hockey_wales\n3️⃣ ♿ Surbiton to host the Hockey ID opening rounds at EuroChamps27 @surbitonhc @englandhockey @eurohockeyorg\n4️⃣ 🟨 A new club umpiring pathway starts in September 2027 @englandhockey\n5️⃣ 🇪🇺 KETTLE is the EuroChamps27 title partner @englandhockey @eurohockeyorg\n\nDoes your team ever leave squad lists to the last day? 👇\n\n🔖 Save this to stay up to speed\n📲 Send it to your teammates\n➕ Follow @fieldhockeyinsider for the 5 biggest stories in British hockey, every day\n\n#hockey #fieldhockeyinsider #indoorhockey #englandhockey #hockeywales",
  "reel": "reel.mp4",
- "reel_caption": "209 days until England v Germany at EuroChamps27 🏑\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily 5 every morning\n\n#hockey #fieldhockeyinsider #eurochamps27 #englandhockey #grassrootshockey",
+ "reel_caption": "Super 6s squads lock in at noon on Monday. Is yours sorted? 🏑\n\nToday's 5 biggest stories in British hockey in 15 seconds 🏑\nFull stories in today's carousel on our page 👆\n\n➕ Follow @fieldhockeyinsider for the Daily 5 every morning\n\n#hockey #fieldhockeyinsider #indoorhockey #englandhockey #hockeywales",
  "story_poll": {
-  "question": "England v Germany at the Euros: who wins?",
+  "question": "Super 6s: youth or experience?",
   "options": [
-   "England 🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-   "Germany"
+   "Young guns 🔥",
+   "Old heads 🧠"
   ],
   "story": 1
  },
  "story": "story.jpg",
  "dm_list": [
   {
-   "story": 2,
-   "name": "Adel Hockey Club",
-   "handle": "",
-   "headline": "ADEL'S NEW PITCHSIDE BASE",
-   "kind": "club",
-   "message": "Hi! 👋 We featured Adel Hockey Club in today's Daily 5 on @fieldhockeyinsider (\"Adel'S New Pitchside Base\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
-  },
-  {
    "story": 3,
-   "name": "Kings Hill Hockey Club",
-   "handle": "",
-   "headline": "K SPORTS BECOME KINGS HILL",
+   "name": "Surbiton Hockey Club",
+   "handle": "surbitonhc",
+   "headline": "SURBITON HOSTS HOCKEY ID",
    "kind": "club",
-   "message": "Hi! 👋 We featured Kings Hill Hockey Club in today's Daily 5 on @fieldhockeyinsider (\"K Sports Become Kings Hill\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
+   "message": "Hi! 👋 We featured Surbiton Hockey Club in today's Daily 5 on @fieldhockeyinsider (\"Surbiton Hosts Hockey Id\"). Feel free to share it to your story 🏑 And if you've got news, results or milestones coming up, send them our way. We'd love to cover them!"
   }
  ]
 }

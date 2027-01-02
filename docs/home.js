@@ -56,6 +56,21 @@
     '@media (max-width:1100px){.mc .t{display:none}}',
     '@media (max-width:720px){.mc .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;padding-top:13px;padding-bottom:13px}.mc .nf{justify-self:start;font-size:11px;padding:6px 10px}.mc b{white-space:normal;grid-column:1/3}.mc .t{display:block;font-size:15px;grid-column:1}.mc .btn{align-self:center;padding:12px 15px;font-size:13px}}',
 
+    /* Brand strip: links to the Kit & Shops directory */
+    '.brands{padding:0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}',
+    '.brands .bh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-top:26px}',
+    '.brands h2{font-size:clamp(26px,2.8vw,34px)}',
+    '.brands .pz{border:0;background:none;cursor:pointer;color:var(--muted);font:800 13px/1 FHIInter,Inter,sans-serif;padding:12px 4px}',
+    '.brands .bv{display:block;overflow:hidden;padding:22px 0 20px}.brands .bv:focus-visible{outline-offset:-4px}',
+    '.brands .bt{display:flex;width:max-content;animation:bs 70s linear infinite}',
+    '.brands .bv:hover .bt,.brands .bv:focus-visible .bt,.brands.off .bt{animation-play-state:paused}',
+    '.brands .bg{display:flex;align-items:center;flex:none}',
+    '.brands .bi{display:flex;align-items:center;justify-content:center;height:52px;padding:0 clamp(20px,2.6vw,36px);font:400 27px/1 FHIAnton,Anton,Impact,sans-serif;color:var(--ink);white-space:nowrap}',
+    '.brands .bi img{display:block;max-height:46px;max-width:150px;width:auto;height:auto}',
+    '.brands .fn{font-size:13px;line-height:1.5;color:var(--muted);margin:0;padding-bottom:22px}',
+    '@keyframes bs{to{transform:translateX(-50%)}}',
+    '@media (prefers-reduced-motion:reduce){.brands .bt{animation:none;width:auto}.brands .bg{flex-wrap:wrap;justify-content:center;flex:1}.brands .bg+.bg,.brands .pz{display:none}}',
+
     /* intro */
     '.intro{padding:clamp(40px,5vw,60px) 0 0}',
     '.intro .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:end}',
@@ -194,6 +209,19 @@
   }
   var thumb = function (id, hq) { return 'https://i.ytimg.com/vi/' + id + '/' + (hq ? 'maxresdefault' : 'mqdefault') + '.jpg'; };
 
+  // Brands in the directory, same order as the page. Add logo: 'file.svg' (in docs/brands/) to show a logo instead of the name.
+  var BRANDS = [
+    { name: 'adidas Hockey' }, { name: 'Byte Hockey' }, { name: 'Grays' }, { name: 'Gryphon' }, { name: 'Kookaburra' },
+    { name: 'Mercian' }, { name: 'Osaka' }, { name: 'Ritual Hockey' }, { name: 'STX' }, { name: 'The Indian Maharadja' },
+    { name: 'TK Hockey' }, { name: 'Y1' }, { name: 'Balling Hockey' }, { name: 'Mazon' }, { name: 'Naked Hockey' },
+    { name: 'Longstreth' }, { name: 'JDH' }, { name: 'Dita' }, { name: 'OBO' }
+  ];
+  function brandRow() {
+    return '<div class="bg" aria-hidden="true">' + BRANDS.map(function (b) {
+      return '<span class="bi">' + (b.logo ? '<img src="' + PAGES + '/brands/' + b.logo + '" alt="">' : esc(b.name)) + '</span>';
+    }).join('') + '</div>';
+  }
+
   var html = '<style>' + CSS + '</style>' +
     // MATCH CENTRE STRIP
     '<a class="mc" href="' + SITE + '/match-centre-2/"><div class="in"><span class="nf">NEW FEATURE</span><b>DO YOU PLAY IN ENGLAND?</b>' +
@@ -220,6 +248,11 @@
     '<div class="vid"><video id="rv" muted loop playsinline preload="metadata"></video><button class="snd" id="snd" aria-label="Turn sound on">\u266A Sound on</button></div>' +
     '<div class="rf"><a class="btn b3" href="https://www.instagram.com/fieldhockeyinsider" target="_blank" rel="noopener">Follow on Instagram</a></div></aside>' +
     '</div></div></section>' +
+    // BRAND STRIP
+    '<section class="brands" id="brands" aria-label="Hockey brands in our directory"><div class="in bh"><h2>FIND YOUR KIT</h2>' +
+    '<button class="pz" id="bpz" type="button">Pause</button></div>' +
+    '<a class="bv" href="' + SITE + '/directory/#brands" aria-label="See every hockey brand in our Kit and Shops directory"><div class="bt">' + brandRow() + brandRow() + '</div></a>' +
+    '<div class="in"><p class="fn">Brands listed in our free, independent directory. They don\u2019t sponsor or endorse FHI.</p></div></section>' +
     // LATEST
     '<section class="latest"><div class="in">' +
     '<div class="head"><div><span class="k">LATEST FROM FHI</span><h2>NEWS &amp; OPINION</h2></div>' +
@@ -260,6 +293,10 @@
   var root = mount.attachShadow ? mount.attachShadow({ mode: 'open' }) : mount;
   root.innerHTML = html;
   var $ = function (id) { return root.getElementById ? root.getElementById(id) : root.querySelector('#' + id); };
+
+  $('bpz').addEventListener('click', function () {
+    this.textContent = $('brands').classList.toggle('off') ? 'Play' : 'Pause';
+  });
 
   // ---------- Email sign-up (Kit, double opt-in) ----------
   [].forEach.call(root.querySelectorAll('form.fhi-su'), function (f) {
